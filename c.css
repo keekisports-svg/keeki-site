@@ -593,6 +593,46 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root #prod_selected_options .opt_block.total p{display:flex;justify-content:space-between;align-items:baseline}
 .kkc-root #prod_selected_options .opt_block.total .body_font_color_70{text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--g2)!important}
 .kkc-root #prod_selected_options .total_price{font-weight:var(--w-strong);font-size:15px!important}
+
+/* 12-07 대표: 목록 카테고리 줄 — 잘리면 옆으로 밀어 끝까지 보기 */
+.kkc-root #ftabs,.kkc-root .sec-h .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;max-width:100%;scroll-snap-type:x proximity}
+.kkc-root #ftabs::-webkit-scrollbar,.kkc-root .sec-h .tabs::-webkit-scrollbar{display:none}
+.kkc-root #ftabs a,.kkc-root .sec-h .tabs a{flex:0 0 auto;scroll-snap-align:start}
+@media (max-width:768px){.kkc-root .sec-h{min-width:0}.kkc-root .sec-h .tabs{align-self:stretch;margin-right:calc(-1 * var(--page-pad));padding-right:var(--page-pad)}}
+/* 12-07 대표: 고른 옵션 줄의 아임웹 점선 삭제 */
+.kkc-root #prod_selected_options .holder:before,.kkc-root #prod_selected_options .holder:after,.kkc-root #prod_selected_options .opt_block:before,.kkc-root #prod_selected_options .opt_block:after{border:0!important;display:none!important}
+/* 12-07 대표: 배송·교환 탭 앞 네모 삭제 — 줄로만 나눔 */
+.kkc-root .pt-list.pt-ship li{padding:12px 0!important;border-bottom:var(--line) solid var(--g5);line-height:var(--lh-body)}
+.kkc-root .pt-list.pt-ship li:before{display:none!important;content:none!important}
+.kkc-root .pt-list.pt-ship li:first-child{padding-top:0!important}
+/* 12-07 대표: 구매평 — 설명 문단 삭제, 톤앤매너(남색·노랑 포인트·0 라운드·Clash 대문자 제목)로 */
+.kkc-root #kkc-rev .prod_review_guide.margin-bottom-xxxl{display:none!important}
+.kkc-root #kkc-rev .prod_detail_badge{font-family:var(--f-en-title)!important;font-size:22px!important;font-weight:500!important;text-transform:uppercase;letter-spacing:0;color:var(--navy);display:flex;align-items:baseline;gap:6px;margin:0 0 var(--sp3)!important}
+.kkc-root #kkc-rev .prod_detail_badge{font-size:0!important}
+.kkc-root #kkc-rev .prod_detail_badge:before{content:'Reviews';font-size:22px}
+.kkc-root #kkc-rev .prod_detail_badge .badge{background:none!important;color:var(--g3)!important;font-family:var(--f-body)!important;font-size:13px!important;font-weight:400!important;padding:0!important}
+.kkc-root #kkc-rev .prod_review_guide{margin:0 0 var(--sp3)!important}
+.kkc-root #kkc-rev .m-special-btn{display:flex!important;align-items:center;justify-content:center;width:100%;height:48px;background:#fff!important;color:var(--navy)!important;border:var(--line) solid var(--navy)!important;border-radius:0!important;font-size:13px!important;font-weight:500!important;letter-spacing:.04em;box-shadow:none!important}
+.kkc-root #kkc-rev .review_top{border-bottom:var(--line) solid var(--navy)!important;margin-top:0!important;padding:8px 0 12px!important;align-items:center!important;font-size:12px}
+.kkc-root #kkc-rev .review_top>a{color:var(--g2)!important;display:flex;align-items:center;gap:6px;font-size:12px}
+.kkc-root #kkc-rev .select-star{border:var(--line) solid var(--g4)!important;border-radius:0!important;height:36px!important;padding:0 10px!important;font-size:12px!important;gap:16px;color:var(--navy)!important}
+.kkc-root #kkc-rev .dropdown-menu{border-radius:0!important;border:var(--line) solid var(--g4)!important;box-shadow:none!important}
+.kkc-root #kkc-rev .list_review_inner{border-bottom:var(--line) solid var(--g5)!important;padding:var(--sp4) 0!important;margin:0!important}
+.kkc-root #kkc-rev .bt-star{color:var(--g4)!important}
+.kkc-root #kkc-rev .bt-star.active{color:var(--navy)!important}
+.kkc-root #kkc-rev .star_point_wrap{margin-bottom:8px!important;font-size:12px}
+.kkc-root #kkc-rev .use_summary{font-size:12px!important;color:var(--g3)!important;margin-bottom:8px!important}
+.kkc-root #kkc-rev .use_summary *{color:inherit!important}
+.kkc-root #kkc-rev .prod_option,.kkc-root #kkc-rev .text-13.margin-bottom-xl{font-size:12px!important;color:var(--g2)!important;margin-bottom:10px!important}
+.kkc-root #kkc-rev ._review_body,.kkc-root #kkc-rev .txt{font-size:14px!important;line-height:1.7!important;color:var(--navy)!important;word-break:keep-all}
+.kkc-root #kkc-rev .review_best{background:var(--navy)!important;color:var(--point)!important;border:0!important;border-radius:0!important;font-family:var(--f-en-title)!important;font-size:10px!important;font-weight:500!important;letter-spacing:.06em;padding:3px 6px!important;margin-right:6px;vertical-align:2px}
+.kkc-root #kkc-rev .thumb_img_wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:var(--sp3)!important}
+.kkc-root #kkc-rev .thumb-wrap{margin:0!important;float:none!important}
+.kkc-root #kkc-rev .board_thumb{width:88px!important;height:88px!important;border-radius:0!important;object-fit:cover;background-size:cover}
+.kkc-root #kkc-rev .more,.kkc-root #kkc-rev .more-underline{font-size:12px!important;color:var(--g2)!important}
+.kkc-root #kkc-rev .fold.cmt{font-size:12px!important;color:var(--g2)!important;margin-top:var(--sp3)!important}
+.kkc-root #kkc-rev .text-brand{color:var(--navy)!important}
+.kkc-root #kkc-rev .pagination a,.kkc-root #kkc-rev .pagination span{border-radius:0!important;color:var(--navy)!important}
 /* 사이즈 탭 모델 착용 = 사이즈 파인더와 같은 모양 */
 .kkc-root .pt-pane .kk-sf-mf{margin-top:var(--sp3)}
 /* 4단계(12-06): About 사진 고정 — 바깥 가로 넘침을 clip 으로 */
@@ -652,9 +692,7 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 /* 12-06 대표: About 노란 글씨 아래 Back yourself. BRING IT ON! (영문 제목 글꼴, 왼쪽 정렬, 같은 노랑) */
 .kkc-root .ab-ov .ab-byb{font-family:var(--f-en-title);font-weight:600;text-transform:none;font-size:clamp(26px,7vw,44px);line-height:1.04;letter-spacing:-.01em;text-align:left;margin:14px 0 0;color:var(--point)}
 /* 12-06 대표: 컴뱃클럽 맨 위 = 가로 사진 한 장씩(3:2) */
-.kkc-root .cc-s .trk{grid-auto-columns:100%;gap:0}
-.kkc-root .cc-s figure{aspect-ratio:3/2}
-@media (min-width:769px){.kkc-root .cc-s .trk{grid-auto-columns:calc((100% - var(--grid-gap))/2);gap:var(--grid-gap)}}
+@media (min-width:769px){.kkc-root .cc-s.hero-full .trk{grid-auto-columns:calc((100% - 2*var(--grid-gap))/3);gap:var(--grid-gap)}}
 /* 12-06 대표: 썸네일 크기 개별 조정(목록·메인·추천 카드) — 가방 많이, 후드 3종 아주 조금 키움, 하프넥·스트릭트 라인 나시 살짝 줄임 */
 .kkc-root .card .ph img{transform-origin:50% 50%}
 .kkc-root .card[href$="idx=72"] .ph img{transform:scale(1.32)}
@@ -775,7 +813,10 @@ html.kkc-s #oms-shop-payment strong,html.kkc-s #oms-shop-payment [style*="font-w
 html.kkc-s #oms-shop-payment input:not([type=radio]):not([type=checkbox]),html.kkc-s #oms-shop-payment select{border:var(--line) solid var(--g4)!important;background:#fff!important;font-size:14px!important;min-height:46px;box-shadow:none!important}
 html.kkc-s #oms-shop-payment input:not([type=radio]):not([type=checkbox]):focus,html.kkc-s #oms-shop-payment select:focus{border-color:var(--navy)!important;outline:none}
 html.kkc-s #oms-shop-payment input[type=checkbox]{accent-color:var(--navy)}
-html.kkc-s #oms-shop-payment button{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important;font-size:12px!important;letter-spacing:.04em}
+/* 12-07: 남색 채움은 짧은 동작 버튼(주소 찾기·적용 등, JS 가 kc-pbtn 표시)만 — 로그인 주문서의 '구매자 정보' 접는 칸(이름·번호 들어간 큰 버튼)은 바탕 없이 */
+html.kkc-s #oms-shop-payment button.kc-pbtn{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important;font-size:12px!important;letter-spacing:.04em}
+html.kkc-s #oms-shop-payment button.kc-pacc{background:transparent!important;border:0!important;border-bottom:var(--line) solid var(--g4)!important;border-radius:0!important;color:var(--navy)!important;text-align:left!important;box-shadow:none!important}
+html.kkc-s #oms-shop-payment button.kc-pacc *{background:transparent!important;color:inherit!important;text-align:left!important}
 html.kkc-s #oms-shop-payment button span{background:transparent!important}
 html.kkc-s #oms-shop-payment label{font-size:13px}
 html.kkc-s #oms-shop-payment fieldset label{padding:6px 0}
