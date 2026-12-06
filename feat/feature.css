@@ -1,0 +1,75 @@
+/* 상세 기능·원단 구역 시안 v2 (2026-12-06) — A 점 찍기 + 도식 / B 원단 3D(레퍼런스 구성: 왼쪽 SPEC 목록 · 오른쪽 회색 패널 점구름)
+   톤앤매너: 남색·회색만, 노랑은 남색 칸 안에서만, 모서리 0, 선 1px, 영문 Clash 대문자 / 한글 제목 Gothic A1 / 본문 Pretendard */
+.ft-a,.ft-b{padding:var(--sp7) var(--page-pad)}
+.ft-lab{font-family:var(--f-en-title);font-size:var(--fs-label);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--g3)}
+.ft-h{font-family:var(--f-ko-title);font-size:var(--fs-name);letter-spacing:var(--ls-name);margin:var(--sp2) 0 var(--sp5)}
+
+/* A — v3: 점으로 그린 옷(상품 사진에서 뽑은 점) + 부위 고르면 확대. 틀은 B와 같고 좌우만 반대 */
+.ft-a{border-top:var(--line) solid var(--g5)}
+.ft-a .box{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--g4);min-height:640px}
+.ft-a .r{position:relative;background:var(--g5);border-right:var(--line) solid var(--g4);min-height:420px;overflow:hidden}
+.ft-a canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ft-a .l{padding:var(--sp5);display:flex;flex-direction:column}
+.ft-a .l h2{font-family:var(--f-en-title);font-weight:500;font-size:28px;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 var(--sp5)}
+.ft-a ol{list-style:none;margin:0;padding:0}
+.ft-a li{border-bottom:var(--line) solid var(--g4);padding:var(--sp4) 0;cursor:pointer}
+.ft-a li .n{font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g3)}
+.ft-a li .t{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--sp1)}
+.ft-a li b{font-size:17px;font-weight:600;letter-spacing:var(--ls-name)}
+.ft-a li .pm{font-family:var(--f-en-title);font-size:18px;font-weight:500;color:var(--navy);width:16px;text-align:center}
+.ft-a li p{display:none;margin:var(--sp3) 0 0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--g1)}
+.ft-a li.on p{display:block}
+.ft-a .st,.ft-b .st{position:absolute;left:var(--sp4);top:var(--sp4);font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);pointer-events:none}
+.ft-a .vt{position:absolute;right:var(--sp3);writing-mode:vertical-rl;font-family:var(--f-en-title);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);pointer-events:none}
+.ft-a .vt.top{top:var(--sp3)} .ft-a .vt.bot{bottom:var(--sp3)}
+.ft-a .vt.top::before{content:"";display:inline-block;width:5px;height:5px;background:var(--navy);margin-bottom:6px}
+.ft-a .hint{position:absolute;left:var(--sp4);bottom:var(--sp4);font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);pointer-events:none}
+.ft-src{font-size:12px;color:var(--g3);margin-top:auto;padding-top:var(--sp4)}
+
+/* B — 레퍼런스 구성 */
+.ft-b .box{display:grid;grid-template-columns:1fr 1fr;border:var(--line) solid var(--g4);min-height:640px}
+.ft-b .l{padding:var(--sp5);display:flex;flex-direction:column}
+.ft-b .l h2{font-family:var(--f-en-title);font-weight:500;font-size:28px;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 var(--sp5)}
+.ft-b ol{list-style:none;margin:0;padding:0}
+.ft-b li{border-bottom:var(--line) solid var(--g4);padding:var(--sp4) 0;cursor:pointer}
+.ft-b li .n{font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g3)}
+.ft-b li .t{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--sp1)}
+.ft-b li b{font-size:17px;font-weight:600;letter-spacing:var(--ls-name)}
+.ft-b li .pm{font-family:var(--f-en-title);font-size:18px;font-weight:500;color:var(--navy);width:16px;text-align:center}
+.ft-b li p{display:none;margin:var(--sp3) 0 0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--g1)}
+.ft-b li.on p{display:block}
+.ft-b li.todo b{color:var(--g3)}
+.ft-b .r{position:relative;background:var(--g5);border-left:var(--line) solid var(--g4);cursor:grab;touch-action:none;min-height:420px}
+.ft-b .r:active{cursor:grabbing}
+.ft-b canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ft-b .vt{position:absolute;right:var(--sp3);writing-mode:vertical-rl;font-family:var(--f-en-title);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);pointer-events:none}
+.ft-b .vt.top{top:var(--sp3)} .ft-b .vt.bot{bottom:var(--sp3)}
+.ft-b .vt.top::before{content:"";display:inline-block;width:5px;height:5px;background:var(--navy);margin-bottom:6px}
+.ft-b .hint{position:absolute;left:var(--sp4);bottom:var(--sp4);font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);pointer-events:none}
+.ft-b .st{position:absolute;left:var(--sp4);top:var(--sp4);font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);pointer-events:none}
+.ft-b .tmp{font-size:12px;color:var(--g3);margin-top:auto;padding-top:var(--sp4)}
+
+@media (max-width:768px){
+ .ft-a,.ft-b{padding:var(--sp6) var(--page-pad)}
+ .ft-a .box,.ft-b .box{grid-template-columns:1fr}
+ .ft-a .box{min-height:0}
+ .ft-a .l{padding:var(--sp4)}
+ .ft-a .l h2{font-size:22px}
+ .ft-a .r{border-right:0;border-bottom:var(--line) solid var(--g4);min-height:400px}
+ .ft-b .box{min-height:0}
+ .ft-b .l{padding:var(--sp4)}
+ .ft-b .l h2{font-size:22px}
+ .ft-b .r{order:-1;border-left:0;border-bottom:var(--line) solid var(--g4);min-height:340px}
+}
+/* 12-06 노랑 포인트: 지금 고른 항목 표시를 남색 칩 + 노랑 글자로 */
+.ft-a .st,.ft-b .st{background:var(--navy);color:var(--point);padding:6px 10px}
+.ft-a .st:empty,.ft-b .st:empty{display:none}
+.ft-a li.on .n,.ft-b li.on .n{display:inline-block;background:var(--navy);color:var(--point);padding:2px 6px}
+.ft-b li p .tagl{display:inline-block;margin-top:var(--sp2);font-family:var(--f-en-title);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+/* 12-06 폰: 점 옷 칸을 조금 더 높게, 안내 글씨는 숨김(옷과 겹침) */
+@media (max-width:768px){ .ft-a .r{min-height:440px} .ft-a .hint{display:none} }
+/* 12-06 v33 폰: 홀로그램은 전체 고정(번호만), 설명은 원단처럼 하나씩 펼침 */
+@media (max-width:559px){
+ .ft-a .st{display:none}
+ .ft-a .hint{display:none}
+}

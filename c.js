@@ -8,6 +8,10 @@
  /* 1단계 메인 · 2단계(12-06) 상품 목록: 전체·분류 주소 */
  var CATS={'/list':'All','/Shop_top':'Top','/65':'Training Top','/66':'Compression','/114':'Outer','/Shop_bottom':'Bottom','/95':'Pants','/401021379':'Compression','/Shop_SET':'Set','/Shop_ACC':'Acc','/50':'Limited'};
  var PAGE=(P==='/'||P==='/index')?'main':(CATS[P]?'shop':null);
+ /* 3단계(12-06): 상품 상세 — 시안이 있는 상품만(없으면 지금 화면 그대로) */
+ var PDN=[1, 101, 102, 103, 104, 24, 26, 31, 40, 41, 47, 50, 55, 63, 69, 71, 72, 73, 77, 78, 79, 80, 81, 82, 83, 84, 85, 88, 96, 99], FEATB=[55, 101, 102];
+ var PIDX=(P==='/shop_view'&&(location.search.match(/[?&]idx=(\d+)/)||[])[1])||null;
+ if(PIDX&&PDN.indexOf(+PIDX)>-1)PAGE='pd';
  var H=document.documentElement;
  function fx(s){return s.split('%%B%%').join(B)}
  function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}
@@ -91,6 +95,74 @@
    t.addEventListener('click',function(e){if(mode===1){e.preventDefault();e.stopPropagation()}},true);
   });
  }
+ /* ── 상세: 아임웹 옵션·구매 기능을 새 디자인 버튼으로 움직임(주문·결제·네이버페이는 아임웹 그대로) ── */
+ function pdBuy(root){
+  var slot=root.querySelector('#kkc-buy');if(!slot)return;
+  var po=document.getElementById('prod_options');
+  function groups(){return po?[].slice.call(po.querySelectorAll('.form-select-wrap')):[]}
+  function its(g){return [].slice.call(g.querySelectorAll('.dropdown-item')).map(function(i){var on=i.querySelector('[onclick]')||(i.getAttribute('onclick')?i:null);
+   var t=i.textContent.replace(/\s+/g,' ').trim();return {el:on,t:t,req:on&&/selectRequireOption/.test(on.getAttribute('onclick')),x:/품절|sold ?out/i.test(t)||/disabled|soldout/.test(i.className)}})}
+  function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/,'').replace(/\s+/g,' ').trim():''}
+  function isReq(g){var a=its(g);return a.some(function(x){return x.req})||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
+  var base=null;
+  function lab(t){var m=t.match(/^(.*?)\s*([\d,]+)\s*KRW\s*$/);if(!m)return esc(t);var pr=+m[2].replace(/,/g,'');if(base==null||pr===base)return esc(m[1]);return esc(m[1])+'<small>'+won(pr)+'</small>'}
+  var sel={};
+  slot.innerHTML='<div class="kb-opts"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns"><a class="btn fill" id="kb-buy">구매하기</a><a class="btn line" id="kb-cart">장바구니</a></div><div class="kb-pay"></div>';
+  var ob=slot.querySelector('.kb-opts'),er=slot.querySelector('#kb-err');
+  var so=document.getElementById('prod_selected_options');if(so)slot.querySelector('.kb-selw').appendChild(so);
+  function rows(){return so?so.querySelectorAll('.opt_block').length:0}
+  function draw(){
+   var gs=groups().filter(isReq);ob.innerHTML='';
+   gs.forEach(function(g,gi){var a=its(g).filter(function(x){return x.el});var w=document.createElement('div');w.className='kb-g';
+    w.innerHTML='<div class="lab"><span class="caps">'+esc(title(g))+'</span><span class="muted">'+(sel[gi]?esc(sel[gi]):(gi>0&&!sel[gi-1]?'':'선택'))+'</span></div><div class="chips"></div>';
+    var cw=w.querySelector('.chips');
+    if(!a.length){cw.innerHTML='<span class="muted" style="font-size:var(--fs-label)">'+esc(title(gs[gi-1]||g))+'을(를) 먼저 골라 주세요</span>'}
+    a.forEach(function(x){var c=document.createElement('a');c.className='chip'+(x.x?' x':'')+(sel[gi]===x.t.replace(/\s*[\d,]+\s*KRW\s*$/,'')?' on':'');c.innerHTML=lab(x.t);
+     c.onclick=function(){er.classList.remove('on');var before=rows();x.el.click();sel[gi]=x.t.replace(/\s*[\d,]+\s*KRW\s*$/,'');for(var k in sel)if(+k>gi)delete sel[k];
+      setTimeout(function(){if(rows()>before)sel={};draw()},350)};cw.appendChild(c)});
+    ob.appendChild(w)});
+  }
+  /* 함께 사면 좋은 상품(선택 옵션) → 구매하기 누르면 아래에서 올라오는 창 */
+  var og=groups().filter(function(g){return !isReq(g)}),bs=null,bsShown=false;
+  if(og.length){bs=document.createElement('div');bs.className='bs';bs.setAttribute('aria-hidden','true');
+   bs.innerHTML='<div class="bs-bg"></div><div class="bs-p" role="dialog" aria-label="함께 구매하기"><div class="bs-h"><b>함께 구매하면 좋아요</b><a class="bs-x" aria-label="닫기">✕</a></div><ul class="bs-l"></ul><a class="btn fill" id="bs-go">구매 계속하기</a></div>';
+   var ul=bs.querySelector('.bs-l');
+   og.forEach(function(g){its(g).filter(function(x){return x.el}).forEach(function(x){var li=document.createElement('li');
+    li.innerHTML='<span><b>'+esc(title(g))+'</b><i>'+lab(x.t)+'</i></span><a class="bs-a">담기</a>';
+    li.querySelector('.bs-a').onclick=function(){if(this.classList.contains('on'))return;x.el.click();this.classList.add('on');this.textContent='담김 ✓'};ul.appendChild(li)})});
+   slot.appendChild(bs);
+   var set=function(o){bs.classList.toggle('on',o);bs.setAttribute('aria-hidden',!o);H.style.overflow=o?'hidden':''};
+   bs.querySelector('.bs-bg').onclick=bs.querySelector('.bs-x').onclick=function(){set(false)};
+   bs.querySelector('#bs-go').onclick=function(){set(false);nat('_btn_buy')};
+   bs._set=set}
+  function nat(c){var b=document.querySelector('.buy_btns.holder.pc .'+c)||document.querySelector('.'+c);if(b)b.click()}
+  function need(){var gs=groups().filter(isReq);if(gs.length&&!rows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'옵션')+'을(를) 골라 주세요';er.classList.add('on');
+   ob.querySelectorAll('.chips').forEach(function(c){c.classList.add('field','err')});return true}return false}
+  slot.querySelector('#kb-buy').onclick=function(){if(need())return;if(bs&&!bsShown){bsShown=true;bs._set(true);return}nat('_btn_buy')};
+  slot.querySelector('#kb-cart').onclick=function(){if(need())return;nat('_btn_cart')};
+  /* 네이버페이 버튼(아임웹이 그린 것)을 구매 버튼 아래로 */
+  var pay=slot.querySelector('.kb-pay');
+  function movePay(){var sp=document.querySelector('._social_pay');if(sp&&sp.querySelector('.npay_storebtn_bx,iframe,a,table')&&sp.parentElement!==pay){pay.appendChild(sp);return true}return false}
+  if(!movePay()){var tries=0,iv=setInterval(function(){if(movePay()||++tries>20)clearInterval(iv)},500)}
+  /* 가격(실시간) */
+  live(function(m){var d=m&&m[PIDX],pe=root.querySelector('.pd .price');if(!pe)return;
+   if(!d)return;base=d.price;
+   pe.innerHTML=(d.op&&d.op>d.price?'<s class="op">'+won(d.op)+'</s>':'')+won(d.price)+(d.sold?'<span class="so">Sold Out</span>':'');pe.style.visibility='visible';draw()});
+  draw();
+ }
+ function pdMisc(root){
+  /* 이름: 대표 지정 줄바꿈 표 */
+  var h=root.querySelector('.pd h1'),q=NAMES[PIDX];if(h&&q){h.innerHTML=esc(q[0])+' '+esc(q[1])+(q[2]?' <small>'+esc(q[2])+'</small>':'');var ko=root.querySelector('.pd .nm-ko');if(ko&&q[3])ko.textContent=q[3]}
+  /* 리뷰·문의: 아임웹 것 그대로 옮김 */
+  var rv=root.querySelector('#kkc-rev');if(rv){['.detail_review_wrap','.detail_qna_wrap'].forEach(function(c){var e=document.querySelector(c);if(e)rv.appendChild(e)});
+   var n=document.querySelector('._review_count_text'),t=root.querySelector('.ptabs a[data-t=rev] .muted');if(n&&t)t.textContent=n.textContent.replace(/\D/g,'')||t.textContent}
+  /* 아임웹 알림창(장바구니 담김 등)은 화면 맨 위로 */
+  ['shop_detail_add_cart_alarm','shop_detail_add_cart_alarm_with_product_recommendation','shop_detail_confirm_order_with_cart_alarm','deliv_visit_wrap'].forEach(function(id){var e=document.getElementById(id);if(e)document.body.appendChild(e)});
+  /* 부위 설명(점 그림) */
+  function js(u,cb){var s=document.createElement('script');s.src=u;s.onload=cb;s.onerror=cb;document.body.appendChild(s)}
+  if(root.querySelector('.ft-a,.ft-b')){var q2=[B+'feat/'+PIDX+'_dots.js'];if(FEATB.indexOf(+PIDX)>-1)q2.push(B+'feat/'+PIDX+'b_dots.js');
+   (function nx(){if(q2.length)js(q2.shift(),nx);else js(B+'feat/feature.js',function(){})})()}
+ }
  function cartCount(root){var src=document.querySelector('._shop_cart_badge_cnt_wrap');var n=src?parseInt(src.textContent,10)||0:0;root.querySelectorAll('.cc').forEach(function(e){e.textContent=n})}
  function menu(root){
   var ov=document.createElement('div');ov.className='kkc-root kkc-mnu';document.body.appendChild(ov);
@@ -118,6 +190,23 @@ KK_READY.push(()=>{
  });
  const a=document.getElementById('acc');if(a){document.getElementById('acc-in').onclick=()=>{a.dataset.state='in';scrollTo(0,0)};document.getElementById('acc-out').onclick=()=>{a.dataset.state='out';scrollTo(0,0)};
   a.querySelectorAll('.acc-tab a').forEach((x,i,l)=>x.onclick=()=>{l.forEach(y=>y.classList.remove('on'));x.classList.add('on');a.querySelector('h1').textContent=i?'Join':'Login';document.getElementById('acc-in').textContent=i?'가입하기':'로그인'})}
+});
+
+// 12-06 상세페이지: 탭 · 첫 사진 번호 · 사진 크게 보기 · 사이즈 파인더 열기
+KK_READY.push(()=>{
+ document.querySelectorAll('.ptabs a[data-t]').forEach(a=>a.onclick=()=>{const w=a.closest('.info');w.querySelectorAll('.ptabs a').forEach(x=>x.classList.toggle('on',x===a));w.querySelectorAll('.pt-pane').forEach(p=>p.classList.toggle('on',p.dataset.t===a.dataset.t))});
+ document.querySelectorAll('.sf-open').forEach(b=>b.onclick=()=>{const k=document.querySelector('.kk-sf-btn');if(k)k.click()});
+ const g=document.querySelector('.pd .gal'),gn=g&&g.querySelector('.gal-n span');
+ if(g&&gn)g.addEventListener('scroll',()=>{const f=g.querySelector('figure');gn.textContent=Math.round(g.scrollLeft/(f.getBoundingClientRect().width||1))+1},{passive:true});
+ const imgs=[...document.querySelectorAll('.pd .gal img,.fx3-g img')];if(!imgs.length)return;
+ const lb=document.createElement('div');lb.className='lbx';lb.innerHTML='<span class="x">CLOSE ✕</span><span class="p">←</span><img alt=""><span class="nx">→</span><div class="c"></div>';document.body.appendChild(lb);
+ const im=lb.querySelector('img'),c=lb.querySelector('.c');let i=0;
+ const show=k=>{i=(k+imgs.length)%imgs.length;im.src=imgs[i].src;c.textContent=(i+1)+' / '+imgs.length;lb.classList.add('on');document.documentElement.style.overflow='hidden'};
+ const close=()=>{lb.classList.remove('on');document.documentElement.style.overflow=''};
+ imgs.forEach((x,k)=>x.addEventListener('click',()=>show(k)));
+ lb.querySelector('.x').onclick=close;lb.querySelector('.p').onclick=e=>{e.stopPropagation();show(i-1)};lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(i+1)};
+ lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+ let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(i+(d<0?1:-1))});
 });
 
 // 12-06 검색(전체 상품에서 이름으로 거르기) · 시안에서 화면만 있는 기능 안내 · 캘린더 등 정보 짧은 상품
@@ -155,18 +244,24 @@ KK_READY.push(()=>{
  const st=document.querySelector('.ab-stage');if(st){const f=()=>{const vh=innerHeight;const k=Math.max(0,Math.min(1,-st.getBoundingClientRect().top/(vh*.55)));st.style.setProperty('--k',k.toFixed(3))};addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',f);f()}
 });
 
+ function done(){H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}
  ready(function(){
-  if(!PAGE||!FRAG){H.dataset.kkcOk='1';H.classList.remove('kkc-wait');return}
+  if(!PAGE||!FRAG){done();return}
+  if(PAGE==='pd'){fetch(B+'pd/'+PIDX+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){build(t)}).catch(function(){H.classList.remove('kkc');done()});return}
+  build(FRAG[PAGE]);
+ });
+ function build(mid){
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
-  root.innerHTML=fx(FRAG.hd+FRAG[PAGE]+FRAG.ft);
+  root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);
   document.body.insertBefore(root,document.body.firstChild);
   H.classList.add('kkc-p');
   if(PAGE==='shop')shopBuild(root);
+  if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e)}}
   cartCount(root);menu(root);
   live(function(m){applyLive(root,m)});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
-  H.dataset.kkcOk='1';H.classList.remove('kkc-wait');
- });
+  done();
+ }
 
 })();
