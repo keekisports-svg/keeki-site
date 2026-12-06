@@ -649,9 +649,51 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 .kkc-root .bs #bs-go{width:100%}
 .kkc-root .bs .bs-skip{display:block;text-align:center;margin-top:12px;font-size:11px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--g2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
-/* 12-06 대표: About 맨 끝 문구 로고 */
-.kkc-root .ab-end{padding:var(--sp6) var(--page-pad) calc(var(--sp6) + 16px);display:flex;justify-content:center;border-top:var(--line) solid var(--g5)}
-.kkc-root .ab-end img{width:min(78vw,520px);height:auto;display:block}
+/* 12-06 대표: About 노란 글씨 아래 Back yourself. BRING IT ON! (영문 제목 글꼴, 왼쪽 정렬, 같은 노랑) */
+.kkc-root .ab-ov .ab-byb{font-family:var(--f-en-title);font-weight:600;text-transform:none;font-size:clamp(26px,7vw,44px);line-height:1.04;letter-spacing:-.01em;text-align:left;margin:14px 0 0;color:var(--point)}
+/* 12-06 대표: 컴뱃클럽 맨 위 = 가로 사진 한 장씩(3:2) */
+.kkc-root .cc-s .trk{grid-auto-columns:100%;gap:0}
+.kkc-root .cc-s figure{aspect-ratio:3/2}
+@media (min-width:769px){.kkc-root .cc-s .trk{grid-auto-columns:calc((100% - var(--grid-gap))/2);gap:var(--grid-gap)}}
+/* 12-06 대표: 썸네일 크기 개별 조정(목록·메인·추천 카드) — 가방 많이, 후드 3종 아주 조금 키움, 하프넥·스트릭트 라인 나시 살짝 줄임 */
+.kkc-root .card .ph img{transform-origin:50% 50%}
+.kkc-root .card[href$="idx=72"] .ph img{transform:scale(1.45)}
+.kkc-root .card[href$="idx=102"] .ph img,.kkc-root .card[href$="idx=99"] .ph img,.kkc-root .card[href$="idx=88"] .ph img{transform:scale(1.06)}
+.kkc-root .card[href$="idx=104"] .ph img{transform:scale(.93)}
+.kkc-root .card[href$="idx=96"] .ph img{transform:scale(.95)}
+/* 품절 칩도 눌러야 재입고 알림이 뜸 */
+.kkc-root .kb-g .chip.x{pointer-events:auto;cursor:pointer}
+.kkc-root .kb-note .kb-rs{font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-left:6px;cursor:pointer;color:var(--navy)}
+/* 네이버페이 멤버십 안내(바닥 코드 문구) — 톤 맞춤 */
+.kkc-root .kk-npay-note,html.kkc-s .kc-npn{margin:12px 0 0;padding:14px 0 0;border:0;border-top:var(--line) solid var(--g4);background:none;text-align:left;font-family:var(--f-body)}
+.kkc-root .kk-npay-note__label,html.kkc-s .kc-npn .lb{display:block;font-size:11px;font-weight:500;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+.kkc-root .kk-npay-note__label:before{display:none}
+.kkc-root .kk-npay-note__text,html.kkc-s .kc-npn .tx{font-size:12px;line-height:1.65;color:var(--g2);margin:0;word-break:keep-all}
+.kkc-root .kk-npay-note__text b,html.kkc-s .kc-npn b{color:var(--navy);font-weight:500}
+/* 장바구니 추천 = 메인 가로 목록과 같은 카드 */
+html.kkc-s .kc-rec{background:#fff;padding:40px 0 8px}
+html.kkc-s .kc-rec .big-h{margin-bottom:var(--sp3)}
+html.kkc-s magnet-shell.kc-hide{display:none!important}
+/* 로그인 창(아임웹) 톤 맞춤 */
+#cocoaModal.modal_site_login .modal-dialog{max-width:420px}
+#cocoaModal.modal_site_login .modal-content{border-radius:0!important;border:0;box-shadow:none;font-family:var(--f-body)}
+#cocoaModal.modal_site_login .modal-header{border-bottom:var(--line) solid var(--navy);padding:22px 24px 16px;text-align:left}
+#cocoaModal.modal_site_login .modal-header h2{font-family:var(--f-en-title)!important;font-weight:500!important;font-size:22px!important;text-transform:uppercase;text-align:left!important;color:var(--navy)}
+#cocoaModal.modal_site_login .modal-header h2:before{content:"Login";display:block;font-size:22px}
+#cocoaModal.modal_site_login .modal-header h2{font-size:0!important}
+#cocoaModal.modal_site_login .modal_article{padding-left:24px!important;padding-right:24px!important}
+#cocoaModal.modal_site_login .close{font-size:11px;opacity:1;color:var(--navy)}
+#cocoaModal.modal_site_login .btn{border-radius:0!important;height:50px;line-height:50px;padding:0;font-size:13px!important;font-weight:500!important;box-shadow:none!important}
+#cocoaModal.modal_site_login .btn-kakao{border:0}
+#cocoaModal.modal_site_login .btn-primary{background:var(--navy)!important;border-color:var(--navy)!important;color:var(--point)!important;letter-spacing:.04em}
+#cocoaModal.modal_site_login .non_btn{background:#fff!important;border:var(--line) solid var(--navy)!important;color:var(--navy)!important}
+#cocoaModal.modal_site_login .input_block{border-radius:0!important;border-color:var(--g4)!important}
+#cocoaModal.modal_site_login .input_block input{font-size:14px!important;height:48px}
+#cocoaModal.modal_site_login .divider{font-size:11px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--g3)}
+#cocoaModal.modal_site_login .divider .border{border-color:var(--g5)!important}
+#cocoaModal.modal_site_login .agree_tit,#cocoaModal.modal_site_login .over_h a{font-size:12px!important;color:var(--g2)!important}
+#cocoaModal.modal_site_login .checkbox input+span:before,#cocoaModal.modal_site_login .checkbox span:before{border-radius:0!important}
+
 
 /* 12-06 대표: 컴뱃클럽 현장 사진 — 누르면 크게, 옆으로 넘겨 보기 */
 .kkc-root .cc-gal .g figure{cursor:zoom-in}
@@ -703,3 +745,39 @@ html.kkc-s fo-shopping-cart aside button{height:52px!important}
 html.kkc-s fo-shopping-cart aside p{color:var(--g3)!important}
 html.kkc-s magnet-shell,html.kkc-s fo-shopping-product-recommendation{background:#fff!important;display:block}
 html.kkc-s #shop_cart_list,html.kkc-s .shop-content.cart{background:#fff!important}
+
+/* 12-06 대표: 장바구니 네이버페이 아래 문구 = 원래 쓰던 멤버십 안내(바닥 코드 MEMBERSHIP NOTE와 같은 뜻, 장바구니용) */
+html.kkc-s fo-shopping-cart aside p.text-center{font-size:0!important;line-height:0!important;text-align:left!important;border-top:var(--line) solid var(--g4);padding-top:14px;margin-top:4px}
+html.kkc-s fo-shopping-cart aside p.text-center br{display:none}
+html.kkc-s fo-shopping-cart aside p.text-center:before{content:"Membership Note";display:block;font-size:11px;line-height:1.4;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);font-weight:500;margin-bottom:6px}
+html.kkc-s fo-shopping-cart aside p.text-center:after{content:"장바구니의 네이버페이 버튼으로 구매하면 비회원 주문으로 처리돼 회원 등급·혜택에 반영되지 않아요. 등급 혜택을 받으려면 로그인 후 주문하기 → 주문서에서 결제해 주세요(주문서에서도 네이버페이를 고를 수 있어요).";display:block;font-size:12px;line-height:1.65;color:var(--g2);word-break:keep-all}
+/* 장바구니·주문서: 아임웹 바닥글은 메뉴만 숨기고 사업자 정보(법적 표시)는 남김 */
+html.kkc-s #doz_footer_wrap{display:block!important;background:#fff}
+html.kkc-s #doz_footer_wrap .foot-foot-nav,html.kkc-s #doz_footer_wrap .footer-all-nav{display:none!important}
+html.kkc-s #doz_footer_wrap .footer-section{padding:8px 16px 96px!important;text-align:left!important}
+html.kkc-s #doz_footer_wrap .footer-company-info,html.kkc-s #doz_footer_wrap .footer-company-info *{font-family:var(--f-body)!important;font-size:11px!important;line-height:1.7!important;color:var(--g3)!important;text-align:left!important}
+/* 12-06 대표: 주문서 톤앤매너 — 아임웹 주문 기능·입력칸은 그대로, 모양만 */
+html.kkc-s #oms-shop-payment,html.kkc-s #oms-shop-payment *{font-family:var(--f-body)!important;letter-spacing:0}
+html.kkc-s #oms-shop-payment *:not(input[type=radio]){border-radius:0!important}
+html.kkc-s #oms-shop-payment div{background-color:transparent!important}
+html.kkc-s #oms-shop-payment input[type=radio]{accent-color:var(--navy)}
+html.kkc-s #oms-shop-payment{max-width:720px;margin:0 auto}
+html.kkc-s body.shop_payment,html.kkc-s body.shop_payment main,html.kkc-s body.shop_payment [doz_type=section],html.kkc-s body.shop_payment .section_wrap,html.kkc-s body.shop_payment .section_bg_color{background:#fff!important}
+html.kkc-s #oms-shop-payment .kc-ph{display:block;font-size:12px!important;font-weight:400!important;color:var(--g2)!important;border-top:var(--line) solid var(--navy);padding-top:18px!important;margin-bottom:14px!important;text-align:left}
+html.kkc-s #oms-shop-payment .kc-ph *{font-size:12px!important;font-weight:400!important;color:var(--g2)!important}
+html.kkc-s #oms-shop-payment .kc-ph:before{content:attr(data-en);display:block;font-family:var(--f-en-title)!important;font-size:20px;line-height:1.1;font-weight:500;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+html.kkc-s #oms-shop-payment li{border-color:var(--g4)!important}
+html.kkc-s #oms-shop-payment li img{background:var(--g5)}
+html.kkc-s #oms-shop-payment li p:first-child{font-family:var(--f-en-title)!important;text-transform:uppercase;font-weight:500;font-size:13px!important;line-height:1.35}
+html.kkc-s #oms-shop-payment li span[class]:first-child:not(:only-child){display:none}
+html.kkc-s #oms-shop-payment strong,html.kkc-s #oms-shop-payment [style*="font-weight: 700"]{font-weight:600}
+html.kkc-s #oms-shop-payment input:not([type=radio]):not([type=checkbox]),html.kkc-s #oms-shop-payment select{border:var(--line) solid var(--g4)!important;background:#fff!important;font-size:14px!important;min-height:46px;box-shadow:none!important}
+html.kkc-s #oms-shop-payment input:not([type=radio]):not([type=checkbox]):focus,html.kkc-s #oms-shop-payment select:focus{border-color:var(--navy)!important;outline:none}
+html.kkc-s #oms-shop-payment input[type=checkbox]{accent-color:var(--navy)}
+html.kkc-s #oms-shop-payment button{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important;font-size:12px!important;letter-spacing:.04em}
+html.kkc-s #oms-shop-payment button span{background:transparent!important}
+html.kkc-s #oms-shop-payment label{font-size:13px}
+html.kkc-s #oms-shop-payment fieldset label{padding:6px 0}
+html.kkc-s .kc-paybar{background:#fff!important;border-top:var(--line) solid var(--g4)}
+html.kkc-s .kc-paybar,html.kkc-s .kc-paybar *{font-family:var(--f-body)!important}
+html.kkc-s button.kc-paybtn{background:var(--navy)!important;color:var(--point)!important;border-radius:0!important;height:54px!important;font-size:14px!important;font-weight:500!important;letter-spacing:.06em}
