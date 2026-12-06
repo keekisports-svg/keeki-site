@@ -494,7 +494,6 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .hd.sc,.kkc-root .hd{box-shadow:none!important;border-bottom:0!important}
 /* 12-06 대표: 상품 카드 이름 길이가 달라도 한 줄(가로)에 있는 카드끼리 이름·색상수·한글명·가격·색 칸 높이를 위에서부터 맞춤 */
 .kkc-root .card .vr{color:var(--g2);text-transform:none;letter-spacing:0}
-.kkc-root .card .vr:empty::before{content:" a0"}
 .kkc-root .card .nm,.kkc-root .card .ko{word-break:keep-all;overflow-wrap:break-word}
 @supports (grid-template-rows:subgrid){
  .kkc-root .grid>.card{grid-row:span 6}
