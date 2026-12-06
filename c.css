@@ -595,6 +595,28 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root #prod_selected_options .total_price{font-weight:var(--w-strong);font-size:15px!important}
 /* 사이즈 탭 모델 착용 = 사이즈 파인더와 같은 모양 */
 .kkc-root .pt-pane .kk-sf-mf{margin-top:var(--sp3)}
+/* 4단계(12-06): About 사진 고정 — 바깥 가로 넘침을 clip 으로 */
+html.kkc-p,html.kkc-p body{overflow-x:clip!important}
+/* 장바구니·마이페이지: 아임웹 기능 그대로, 머리글·바닥글·글꼴·색·버튼만 우리 것 */
+html.kkc-s #doz_header_wrap,html.kkc-s #doz_footer_wrap{display:none!important}
+/* 사업자 정보(법적 표시)는 지금 사이트 것을 새 화면 맨 아래로 옮겨 그대로 보여 줌 */
+html.kkc-p #kkc-biz [doz_type="section"],html.kkc-p #kkc-biz{display:block!important}
+#kkc-biz{background:#fff}
+html.kkc-s body{padding-top:calc(var(--header-h) + 16px);background:#fff}
+fo-shopping-cart{--site-header-height:calc(var(--header-h) + 16px);--cart-host-bg:#fff;--cart-option-card-bg:transparent;--cart-image-placeholder-bg:var(--img-bg);--cart-divider:var(--g4);--cart-border:var(--g4);--cart-counter-border:var(--g4);--cart-counter-bg:#fff;--cart-text:var(--navy)}
+html.kkc-s fo-shopping-cart,html.kkc-s fo-shopping-cart *{font-family:var(--f-body)!important;border-radius:0!important;letter-spacing:0}
+html.kkc-s fo-shopping-cart a[href*="shop_view"] span{font-family:var(--f-en-title)!important;text-transform:uppercase;font-weight:500;font-size:14px!important;line-height:1.3!important}
+html.kkc-s fo-shopping-cart .clay-label-small-bold{display:none}
+html.kkc-s fo-shopping-cart [class*="min-h-[20px]"]:has(.clay-label-small-bold){display:none}
+html.kkc-s fo-shopping-cart aside{border-top-width:var(--line)!important}
+html.kkc-s fo-shopping-cart .cart-brand-button,html.kkc-s fo-shopping-cart .cart-order-button--primary{background:var(--navy)!important;color:var(--point)!important;border-color:var(--navy)!important}
+html.kkc-s fo-shopping-cart .cart-brand-button *,html.kkc-s fo-shopping-cart .cart-order-button--primary span:first-child{color:var(--point)!important}
+html.kkc-s fo-shopping-cart .cart-action-button{background:#fff!important;border:var(--line) solid var(--g4)!important;color:var(--navy)!important}
+html.kkc-s fo-shopping-cart button:has(> span.font-semibold):not(.cart-order-button--primary):last-of-type{}
+html.kkc-s fo-shopping-cart input[type=checkbox]+span,html.kkc-s fo-shopping-cart .clay-checkbox-wrapper{border-radius:0!important}
+html.kkc-s fo-shopping-cart .kkc-gift{display:none!important}
+html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-family:var(--f-body)}
+
 .kkc-root .kb-pay ._social_pay{display:block!important}
 #kkc-page h1.nm-en small{font-size:.6em;text-transform:none;letter-spacing:0;color:var(--g2);font-weight:400}
 #kkc-page h1.nm-en{font-size:var(--fs-name);line-height:var(--lh-name-en);text-indent:0}
