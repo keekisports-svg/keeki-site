@@ -40,10 +40,10 @@
  /* 12-06 대표 지정: 상품명은 두 줄로(1줄 / 2줄), 작은 글씨는 2줄 끝에. 없는 상품은 splitName 으로 */
  var NAMES={104:['Standard Half Neck','SS Compression'],103:['Essential Logo','SS Compression'],102:['Airfoam Waffle','Zip-Up Hoodie'],
   101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],88:['Real Sports','Hoodie','5 Types'],
-  85:['Combat Club','Limited T'],84:['Signature','Base Layer Shorts'],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
+  85:['Combat Club','Limited T'],84:['Signature Base','Layer Shorts',"Women's"],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
   81:['Performance','2in1 Shorts'],80:['Signature','Logo T'],79:['BRING IT ON','Sleeveless T'],78:['Square Jacquard','Raglan T',"Women's"],
   77:['Square Jacquard','Long Sleeve'],73:['Signature Logo Shorts',''],72:['Signature Logo','Bag'],71:['CREDO Mark','SS Compression'],
-  69:['Premium Socks','SET','2 Pairs'],63:['New Symbol','T'],55:['Sports Waffle','Long Sleeve','4 Colors'],50:['100-Day','Calendar'],
+  69:['Premium Socks','SET','2 Pairs'],63:['New Symbol','T'],55:['Sports Waffle','Long Sleeve'],50:['100-Day','Calendar'],
   47:['Become A Real','Sports T','Taekwondo','비컴 어 리얼 스포츠 티 (태권도)'],
   40:['BRING IT ON','SS Compression'],41:['Larva Logo','SS Compression'],1:['BRING IT ON','LS Compression'],24:['Larva Logo','LS Compression'],
   26:['Neck Symbol','LS Compression'],31:['Strict Line','Training Pants']};
