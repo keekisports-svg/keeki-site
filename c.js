@@ -23,12 +23,25 @@
    try{sessionStorage.setItem('kkc_list',JSON.stringify({t:Date.now(),m:m}))}catch(e){}
    cb(m)}).catch(function(){cb(null)});
  }
+ /* 12-06 대표: 상품명 뒤 '(3color)'·'(Black)'·'- for Women's' 같은 꼬리는 이름에서 떼어 아래 줄(.vr)로 */
+ function splitName(n){
+  n=String(n).replace(/\s+/g,' ').trim();var sub='',m;
+  if((m=n.match(/\s*-\s*for\s+(.+)$/i))){sub=m[1].trim();n=n.slice(0,m.index).trim()}
+  if((m=n.match(/\s*\(([^)]*)\)\s*$/))&&!/^[월화수목금토일]$/.test(m[1].trim())){var x=m[1].trim(),k;n=n.slice(0,m.index).trim();
+   if((k=x.match(/^(\d+)\s*colou?rs?$/i)))x=k[1]+' Colors';
+   else if((k=x.match(/^(\d+)\s*types?$/i)))x=k[1]+' Types';
+   else if((k=x.match(/^(\d+)\s*ps$/i)))x=k[1]+' Pairs';
+   else if(x.indexOf(',')>-1)x=x.split(',').length+' Colors';
+   else x=x.charAt(0).toUpperCase()+x.slice(1);
+   sub=sub?x+' · '+sub:x}
+  return [n,sub]}
  function applyLive(root,m){
   root.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(!k)return;
    if(!m){return}                                  /* 못 읽으면 가격은 숨긴 채(틀린 가격 표시 금지) */
    var d=m[k[1]];if(!d){a.remove();return}           /* 사이트에 없는 상품은 빼기 */
    var pr=a.querySelector('.pr'),nm=a.querySelector('.nm');
-   if(nm&&d.name)nm.textContent=d.name;
+   if(nm&&d.name){var sp=splitName(d.name);nm.textContent=sp[0];var vr=a.querySelector('.vr');
+    if(!vr){vr=document.createElement('div');vr.className='vr';nm.insertAdjacentElement('afterend',vr)}vr.textContent=sp[1]}
    if(pr){pr.textContent=won(d.price);if(d.sold){a.classList.add('sold');pr.insertAdjacentHTML('beforeend',' <span class="so">Sold Out</span>')}pr.classList.add('ok')}});
  }
  function cartCount(root){var src=document.querySelector('._shop_cart_badge_cnt_wrap');var n=src?parseInt(src.textContent,10)||0:0;root.querySelectorAll('.cc').forEach(function(e){e.textContent=n})}
