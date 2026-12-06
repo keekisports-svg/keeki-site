@@ -576,6 +576,7 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .kb-pay{margin-top:var(--sp3)}
 .kkc-root .kb-pay:empty{display:none}
 .kkc-root .kb-pay ._social_pay{display:block!important}
+#kkc-page h1.nm-en small{font-size:.6em;text-transform:none;letter-spacing:0;color:var(--g2);font-weight:400}
 #kkc-page h1.nm-en{font-size:var(--fs-name);line-height:var(--lh-name-en);text-indent:0}
 .kkc-root #prod_selected_options .opt_block,.kkc-root #prod_selected_options .opt_block *{background:transparent!important}
 .kkc-root .pd .price{visibility:hidden}
