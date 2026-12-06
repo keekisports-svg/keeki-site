@@ -594,6 +594,21 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root #prod_selected_options .opt_block.total .body_font_color_70{text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--g2)!important}
 .kkc-root #prod_selected_options .total_price{font-weight:var(--w-strong);font-size:15px!important}
 
+
+/* 12-07 대표: 움직임 보강 — 카테고리 밑줄이 미끄러지듯, 탭 내용·개수 부드럽게 */
+@keyframes kkFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kkc-root .kk-fade{animation:kkFade .5s var(--ez) both}
+.kkc-root .sec-h .tabs a{position:relative;border-bottom:0!important;padding-bottom:5px;transition:color var(--t-ui) var(--ez),opacity var(--t-ui) var(--ez)}
+.kkc-root .sec-h .tabs a:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--navy);transform:scaleX(0);transform-origin:left center;transition:transform .5s var(--ez)}
+.kkc-root .sec-h .tabs a.on:after{transform:scaleX(1)}
+.kkc-root .srch input{transition:border-color var(--t-ui) var(--ez)}
+.kkc-root .pt-pane.on{animation:kkFade .45s var(--ez) both}
+.kkc-root .cc-gal figure{overflow:hidden}
+.kkc-root .cc-gal figure img{transition:transform .9s var(--ez)}
+@media (hover:hover){.kkc-root .cc-gal figure:hover img{transform:scale(1.03)}}
+.kkc-root .cc-s.hero-full figure img{transform:scale(1.06);transition:transform 7s var(--ez)}
+.kkc-root .cc-s.hero-full figure.on img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.kkc-root .kk-fade,.kkc-root .pt-pane.on{animation:none!important}.kkc-root .cc-s.hero-full figure img{transform:none!important}}
 /* 12-07 대표: 목록 카테고리 줄 — 잘리면 옆으로 밀어 끝까지 보기 */
 .kkc-root #ftabs,.kkc-root .sec-h .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;max-width:100%;scroll-snap-type:x proximity}
 .kkc-root #ftabs::-webkit-scrollbar,.kkc-root .sec-h .tabs::-webkit-scrollbar{display:none}
@@ -690,7 +705,7 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 .kkc-root .bs .bs-skip{display:block;text-align:center;margin-top:12px;font-size:11px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--g2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* 12-06 대표: About 노란 글씨 아래 Back yourself. BRING IT ON! (영문 제목 글꼴, 왼쪽 정렬, 같은 노랑) */
-.kkc-root .ab-ov .ab-byb{font-family:var(--f-en-title);font-weight:600;text-transform:none;font-size:clamp(26px,7vw,44px);line-height:1.04;letter-spacing:-.01em;text-align:left;margin:14px 0 0;color:var(--point)}
+.kkc-root .ab-ov .ab-byb{font-family:var(--f-ko-title);font-weight:700;text-transform:none;font-size:clamp(18px,1.8vw,22px);line-height:1.5;letter-spacing:0;text-align:left;margin:4px 0 0;color:var(--point)}
 /* 12-06 대표: 컴뱃클럽 맨 위 = 가로 사진 한 장씩(3:2) */
 @media (min-width:769px){.kkc-root .cc-s.hero-full .trk{grid-auto-columns:calc((100% - 2*var(--grid-gap))/3);gap:var(--grid-gap)}}
 /* 12-06 대표: 썸네일 크기 개별 조정(목록·메인·추천 카드) — 가방 많이, 후드 3종 아주 조금 키움, 하프넥·스트릭트 라인 나시 살짝 줄임 */
