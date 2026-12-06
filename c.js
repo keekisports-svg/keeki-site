@@ -101,7 +101,7 @@
   var po=document.getElementById('prod_options');
   function groups(){return po?[].slice.call(po.querySelectorAll('.form-select-wrap')):[]}
   function its(g){return [].slice.call(g.querySelectorAll('.dropdown-item')).map(function(i){var on=i.querySelector('[onclick]')||(i.getAttribute('onclick')?i:null);
-   var t=i.textContent.replace(/\s+/g,' ').trim();return {el:on,t:t,req:on&&/selectRequireOption/.test(on.getAttribute('onclick')),x:/품절|sold ?out/i.test(t)||/disabled|soldout/.test(i.className)}})}
+   var t=i.textContent.replace(/\s+/g,' ').trim();if(/선택해\s*주세요/.test(t))on=null;return {el:on,t:t,req:on&&/selectRequireOption/.test(on.getAttribute('onclick')),x:/품절|sold ?out/i.test(t)||/disabled|soldout/.test(i.className)}})}
   function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/,'').replace(/\s+/g,' ').trim():''}
   function isReq(g){var a=its(g);return a.some(function(x){return x.req})||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
   var base=null;
@@ -116,7 +116,7 @@
    gs.forEach(function(g,gi){var a=its(g).filter(function(x){return x.el});var w=document.createElement('div');w.className='kb-g';
     w.innerHTML='<div class="lab"><span class="caps">'+esc(title(g))+'</span><span class="muted">'+(sel[gi]?esc(sel[gi]):(gi>0&&!sel[gi-1]?'':'선택'))+'</span></div><div class="chips"></div>';
     var cw=w.querySelector('.chips');
-    if(!a.length){cw.innerHTML='<span class="muted" style="font-size:var(--fs-label)">'+esc(title(gs[gi-1]||g))+'을(를) 먼저 골라 주세요</span>'}
+    if(!a.length){cw.innerHTML='<span class="muted" style="font-size:var(--fs-label)">'+esc(title(gs[gi-1]||g))+' 옵션을 먼저 골라 주세요</span>'}
     a.forEach(function(x){var c=document.createElement('a');c.className='chip'+(x.x?' x':'')+(sel[gi]===x.t.replace(/\s*[\d,]+\s*KRW\s*$/,'')?' on':'');c.innerHTML=lab(x.t);
      c.onclick=function(){er.classList.remove('on');var before=rows();x.el.click();sel[gi]=x.t.replace(/\s*[\d,]+\s*KRW\s*$/,'');for(var k in sel)if(+k>gi)delete sel[k];
       setTimeout(function(){if(rows()>before)sel={};draw()},350)};cw.appendChild(c)});
@@ -136,7 +136,7 @@
    bs.querySelector('#bs-go').onclick=function(){set(false);nat('_btn_buy')};
    bs._set=set}
   function nat(c){var b=document.querySelector('.buy_btns.holder.pc .'+c)||document.querySelector('.'+c);if(b)b.click()}
-  function need(){var gs=groups().filter(isReq);if(gs.length&&!rows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'옵션')+'을(를) 골라 주세요';er.classList.add('on');
+  function need(){var gs=groups().filter(isReq);if(gs.length&&!rows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'')+' 옵션을 골라 주세요';er.classList.add('on');
    ob.querySelectorAll('.chips').forEach(function(c){c.classList.add('field','err')});return true}return false}
   slot.querySelector('#kb-buy').onclick=function(){if(need())return;if(bs&&!bsShown){bsShown=true;bs._set(true);return}nat('_btn_buy')};
   slot.querySelector('#kb-cart').onclick=function(){if(need())return;nat('_btn_cart')};

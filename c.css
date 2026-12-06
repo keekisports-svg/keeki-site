@@ -575,6 +575,9 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root #prod_selected_options .total_price_wrap,.kkc-root #prod_selected_options [class*=total]{margin-top:10px;font-weight:var(--w-strong)}
 .kkc-root .kb-pay{margin-top:var(--sp3)}
 .kkc-root .kb-pay:empty{display:none}
+.kkc-root .kb-pay ._social_pay{display:block!important}
+#kkc-page h1.nm-en{font-size:var(--fs-name);line-height:var(--lh-name-en);text-indent:0}
+.kkc-root #prod_selected_options .opt_block,.kkc-root #prod_selected_options .opt_block *{background:transparent!important}
 .kkc-root .pd .price{visibility:hidden}
 .kkc-root .pd .price .op{font-weight:400;color:var(--g3);margin-right:6px}
 .kkc-root .pd .price .so{color:var(--g3);margin-left:6px;font-weight:400}
