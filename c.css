@@ -655,18 +655,18 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 
 /* 12-06 대표: 컴뱃클럽 현장 사진 — 누르면 크게, 옆으로 넘겨 보기 */
 .kkc-root .cc-gal .g figure{cursor:zoom-in}
-.kkc-root .cl{position:fixed;inset:0;z-index:2147483001;background:rgba(16,11,24,.96);display:none;touch-action:pan-x}
-.kkc-root .cl.on{display:block;animation:pg-in .22s var(--ez) both}
-.kkc-root .cl-t{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
-.kkc-root .cl-t::-webkit-scrollbar{display:none}
-.kkc-root .cl-t figure{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
-.kkc-root .cl-t img{max-width:100%;max-height:calc(100% - 96px);object-fit:contain;display:block}
-.kkc-root .cl-x,.kkc-root .cl-c{position:absolute;color:#fff;font-size:11px;letter-spacing:var(--ls-caps);text-transform:uppercase;z-index:2}
-.kkc-root .cl-x{top:max(12px,env(safe-area-inset-top));right:8px;padding:12px;cursor:pointer}
-.kkc-root .cl-c{left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)}
-.kkc-root .cl-a{position:absolute;top:50%;transform:translateY(-50%);z-index:2;color:#fff;font-size:22px;padding:16px;cursor:pointer;user-select:none;opacity:.8}
-.kkc-root .cl-a.p{left:4px}.kkc-root .cl-a.n{right:4px}
-@media (hover:none){.kkc-root .cl-a{display:none}}
+.kkc-root .cclb{position:fixed;inset:0;z-index:2147483001;background:rgba(16,11,24,.96);display:none;touch-action:pan-x}
+.kkc-root .cclb.on{display:block;animation:pg-in .22s var(--ez) both}
+.kkc-root .cclb-t{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.kkc-root .cclb-t::-webkit-scrollbar{display:none}
+.kkc-root .cclb-t figure{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.kkc-root .cclb-t img{max-width:100%;max-height:calc(100% - 96px);object-fit:contain;display:block}
+.kkc-root .cclb-x,.kkc-root .cclb-c{position:absolute;color:#fff;font-size:11px;letter-spacing:var(--ls-caps);text-transform:uppercase;z-index:2}
+.kkc-root .cclb-x{top:max(12px,env(safe-area-inset-top));right:8px;padding:12px;cursor:pointer}
+.kkc-root .cclb-c{left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)}
+.kkc-root .cclb-a{position:absolute;top:50%;transform:translateY(-50%);z-index:2;color:#fff;font-size:22px;padding:16px;cursor:pointer;user-select:none;opacity:.8}
+.kkc-root .cclb-a.p{left:4px}.kkc-root .cclb-a.n{right:4px}
+@media (hover:none){.kkc-root .cclb-a{display:none}}
 
 /* 12-06 대표: 장바구니 톤앤매너 전면 재정리 (아임웹 기능·구조는 그대로, 보이는 모양만) */
 html.kkc-s .kc-hd{display:flex;justify-content:space-between;align-items:baseline;max-width:1440px;margin:0 auto;padding:8px 16px 14px;border-bottom:var(--line) solid var(--navy)}
