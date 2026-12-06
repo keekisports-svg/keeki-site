@@ -657,9 +657,9 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 @media (min-width:769px){.kkc-root .cc-s .trk{grid-auto-columns:calc((100% - var(--grid-gap))/2);gap:var(--grid-gap)}}
 /* 12-06 대표: 썸네일 크기 개별 조정(목록·메인·추천 카드) — 가방 많이, 후드 3종 아주 조금 키움, 하프넥·스트릭트 라인 나시 살짝 줄임 */
 .kkc-root .card .ph img{transform-origin:50% 50%}
-.kkc-root .card[href$="idx=72"] .ph img{transform:scale(1.45)}
+.kkc-root .card[href$="idx=72"] .ph img{transform:scale(1.32)}
 .kkc-root .card[href$="idx=102"] .ph img,.kkc-root .card[href$="idx=99"] .ph img,.kkc-root .card[href$="idx=88"] .ph img{transform:scale(1.06)}
-.kkc-root .card[href$="idx=104"] .ph img{transform:scale(.93)}
+.kkc-root .card[href$="idx=104"] .ph img{transform:scale(.97)}
 .kkc-root .card[href$="idx=96"] .ph img{transform:scale(.95)}
 /* 품절 칩도 눌러야 재입고 알림이 뜸 */
 .kkc-root .kb-g .chip.x{pointer-events:auto;cursor:pointer}

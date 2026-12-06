@@ -178,8 +178,13 @@
   slot.querySelector('#kb-cart').onclick=function(){if(need())return;nat('_btn_cart')};
   /* 네이버페이 버튼(아임웹이 그린 것)을 구매 버튼 아래로 */
   var pay=slot.querySelector('.kb-pay');
-  function movePay(){var sp=document.querySelector('._social_pay');if(sp&&sp.querySelector('.npay_storebtn_bx,iframe,a,table')&&sp.parentElement!==pay){pay.appendChild(sp);return true}return false}
-  if(!movePay()){var tries=0,iv=setInterval(function(){if(movePay()||++tries>20)clearInterval(iv)},500)}
+  /* 12-07: 폰에서 네이버페이 버튼이 10초 넘게 늦게 그려지면 못 옮기던 문제 — 그려진 것(여러 개면 내용 있는 것)을 찾을 때까지 계속 지켜봄(최대 60초) */
+  function filled(sp){return !!(sp&&sp.querySelector('.npay_storebtn_bx,iframe,a,table'))}
+  function movePay(){if([].slice.call(pay.querySelectorAll('._social_pay')).some(filled))return true;
+   var sp=[].slice.call(document.querySelectorAll('._social_pay')).filter(function(e){return !pay.contains(e)&&filled(e)})[0];
+   if(sp){[].slice.call(pay.querySelectorAll('._social_pay')).forEach(function(e){e.remove()});pay.appendChild(sp);return true}return false}
+  if(!movePay()){var t0=Date.now(),mo=new MutationObserver(function(){if(movePay()||Date.now()-t0>60000){mo.disconnect();clearInterval(iv)}});mo.observe(document.body,{childList:true,subtree:true});
+   var iv=setInterval(function(){if(movePay()||Date.now()-t0>60000){clearInterval(iv);mo.disconnect()}},500)}
   /* 가격(실시간) */
   live(function(m){var d=m&&m[PIDX],pe=root.querySelector('.pd .price');if(!pe)return;
    if(!d)return;base=d.price;
