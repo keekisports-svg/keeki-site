@@ -483,6 +483,10 @@ html.kkc-p body{background:#fff}
 .kkc-root .tag{display:none}
 .kkc-mnu{position:fixed;inset:0;z-index:2147482000;background:#fff;overflow:auto;display:none}
 .kkc-mnu.on{display:block}
+/* 12-06 아이폰 스크롤 때 상단바 떨림·위 틈: 따라붙기(sticky) 대신 화면 고정(fixed) + 그만큼 위 여백 */
+#kkc-page{padding-top:calc(var(--header-h) + 16px)}
+#kkc-page>.hd{position:fixed!important;top:0;left:0;right:0;z-index:1000;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .card .pr:not(.ok){visibility:hidden}
 .kkc-root .card .so{font-weight:400;color:var(--g3);margin-left:4px}
 .kkc-root .card.sold .ph{opacity:.55}
