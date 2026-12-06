@@ -669,7 +669,7 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 @media (hover:none){.kkc-root .cl-a{display:none}}
 
 /* 12-06 대표: 장바구니 톤앤매너 전면 재정리 (아임웹 기능·구조는 그대로, 보이는 모양만) */
-html.kkc-s .kc-hd{display:flex;justify-content:space-between;align-items:baseline;max-width:1440px;margin:0 auto;padding:28px 16px 14px;border-bottom:var(--line) solid var(--navy)}
+html.kkc-s .kc-hd{display:flex;justify-content:space-between;align-items:baseline;max-width:1440px;margin:0 auto;padding:8px 16px 14px;border-bottom:var(--line) solid var(--navy)}
 html.kkc-s .kc-hd h1{margin:0;font-family:var(--f-en-title);font-weight:500;font-size:26px;line-height:1;text-transform:uppercase;color:var(--navy)}
 html.kkc-s .kc-hd h1 span{font-family:var(--f-body);font-size:13px;font-weight:400;color:var(--g2);margin-left:6px;vertical-align:4px}
 html.kkc-s .kc-hd a{font-size:11px;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
@@ -679,7 +679,7 @@ html.kkc-s fo-shopping-cart .clay-label-medium{color:var(--g2)!important;font-si
 html.kkc-s fo-shopping-cart .clay-label-medium-bold{font-size:13px!important}
 html.kkc-s fo-shopping-cart .sticky{border-bottom-color:var(--g4)!important}
 html.kkc-s fo-shopping-cart .sticky .clay-label-large-bold{font-size:13px!important;font-weight:400!important}
-html.kkc-s fo-shopping-cart .cart-action-button.a433qg3{background:none!important;border:0!important;height:auto!important;min-height:0!important;padding:6px 2px!important;font-size:12px!important;font-weight:400!important;color:var(--g2)!important;text-decoration:underline;text-underline-offset:3px}
+html.kkc-s fo-shopping-cart .sticky .cart-action-button.a433qg3.a433qg0:not(.cart-brand-button){outline:none!important;box-shadow:none!important;background:none!important;border:0!important;height:auto!important;min-height:0!important;padding:6px 2px!important;font-size:12px!important;font-weight:400!important;color:var(--g2)!important;text-decoration:underline;text-underline-offset:3px}
 html.kkc-s fo-shopping-cart .clay-checkbox-wrapper{transform:scale(.82)}
 html.kkc-s fo-shopping-cart ul>li{border-bottom:var(--line) solid var(--g4)}
 html.kkc-s fo-shopping-cart ul>li a.shrink-0{width:84px!important;height:105px!important;background:var(--g5)!important}

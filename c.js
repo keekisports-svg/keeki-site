@@ -278,12 +278,14 @@ KK_READY.push(()=>{
   var bot=document.createElement('div');bot.className='kkc-root';bot.innerHTML=fx(FRAG.ft);document.body.appendChild(bot);
   cartCount(top);menu(top);
   var RS='*{font-family:"Pretendard",-apple-system,sans-serif!important;border-radius:0!important}h2{font-size:12px!important;font-weight:500!important;letter-spacing:.08em;color:#100B18!important}section{background:#fff!important}button{border-color:#C8C3BF!important;font-weight:400!important;font-size:12px!important;color:#100B18!important}';
-  function cartHd(){var c=document.querySelector('fo-shopping-cart');if(!c||document.querySelector('.kc-hd'))return;var n=(c.textContent.match(/주문하기\s*(\d+)/)||[])[1];
-   var h=document.createElement('div');h.className='kc-hd';h.innerHTML='<h1>Cart'+(n?'<span>('+n+')</span>':'')+'</h1><a href="/list">Continue Shopping</a>';c.parentNode.insertBefore(h,c)}
+  function cartHd(){var c=document.querySelector('fo-shopping-cart');if(!c)return;var h=document.querySelector('.kc-hd');
+   if(!h){h=document.createElement('div');h.className='kc-hd';h.innerHTML='<h1>Cart<span></span></h1><a href="/list">Continue Shopping</a>';c.parentNode.insertBefore(h,c)}
+   var n=c.querySelectorAll('ul>li').length,sp=h.querySelector('h1 span'),v=n?'('+n+')':'';if(sp.textContent!==v)sp.textContent=v}
+  function recWhite(r){[].slice.call(r.querySelectorAll('div')).forEach(function(d){if(d._kw)return;d._kw=1;if(getComputedStyle(d).backgroundColor==='rgb(241, 243, 245)')d.style.backgroundColor='#fff'})}
   var busy=false;function fixAll(){if(busy)return;busy=true;try{var c=document.querySelector('fo-shopping-cart')||document.body;won2(c);
-   if(SKIN==='shop_cart'){cartHd();[].slice.call(document.querySelectorAll('fo-shopping-product-recommendation')).forEach(function(e){var r=e.shadowRoot;if(r&&!r.getElementById('kkc-rs')){var st=document.createElement('style');st.id='kkc-rs';st.textContent=RS;r.appendChild(st)}})}
+   if(SKIN==='shop_cart'){cartHd();[].slice.call(document.querySelectorAll('fo-shopping-product-recommendation')).forEach(function(e){var r=e.shadowRoot;if(r&&!r.getElementById('kkc-rs')){var st=document.createElement('style');st.id='kkc-rs';st.textContent=RS;r.appendChild(st)}if(r)recWhite(r)})}
    [].slice.call(document.querySelectorAll('fo-shopping-cart button')).forEach(function(b){if(/선물하기/.test(b.textContent))b.classList.add('kkc-gift')})}finally{busy=false}}
-  fixAll();new MutationObserver(function(){fixAll()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  fixAll();new MutationObserver(function(){fixAll()}).observe(document.body,{childList:true,subtree:true,characterData:true});[1500,4000,8000].forEach(function(t){setTimeout(fixAll,t)});
  }
  function biz(host){var sec=[].slice.call(document.querySelectorAll('[doz_type=section]')).filter(function(e){return !e.closest('.kkc-root')&&/사업자|상호/.test(e.textContent)}).pop();
   if(!sec)return;var w=document.createElement('div');w.id='kkc-biz';w.appendChild(sec);host.appendChild(w)}
