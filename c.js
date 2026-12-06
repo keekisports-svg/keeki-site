@@ -88,7 +88,7 @@ KK_READY.push(()=>{
 });
 
  ready(function(){
-  if(!PAGE||!FRAG)return;
+  if(!PAGE||!FRAG){H.dataset.kkcOk='1';H.classList.remove('kkc-wait');return}
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
   root.innerHTML=fx(FRAG.hd+FRAG[PAGE]+FRAG.ft);
   document.body.insertBefore(root,document.body.firstChild);
@@ -96,6 +96,7 @@ KK_READY.push(()=>{
   cartCount(root);menu(root);
   live(function(m){applyLive(root,m)});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
+  H.dataset.kkcOk='1';H.classList.remove('kkc-wait');
  });
 
 })();
