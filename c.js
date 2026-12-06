@@ -317,7 +317,7 @@ KK_READY.push(()=>{
   /* 12-06 대표: 주문서(아임웹 새 주문서) — 구조는 그대로, 제목에 영문 라벨·결제 버튼 표시자만 붙임 */
   var PH={'주문 상품 정보':'Order','구매자 정보':'Customer','배송지 정보':'Shipping','쿠폰':'Coupon','주문 요약':'Summary','결제 수단':'Payment','이용 및 정보 제공 약관':'Terms'};
   function payDeco(){var r=document.getElementById('oms-shop-payment');if(!r)return;won2(r);
-   [].slice.call(r.querySelectorAll('header,p,span')).forEach(function(x){var tx=x.textContent.trim();if(PH[tx]&&x.children.length<2){var h=x.tagName==='SPAN'&&x.parentNode.tagName==='HEADER'?x.parentNode:x;if(!h.classList.contains('kc-ph')){h.classList.add('kc-ph');h.setAttribute('data-en',PH[tx])}}});
+   [].slice.call(r.querySelectorAll('header,p,span')).forEach(function(x){var tx=x.textContent.trim();if(PH[tx]&&x.children.length<2){var h=x.tagName==='SPAN'&&x.parentNode.tagName==='HEADER'?x.parentNode:x;if(!h.classList.contains('kc-ph')&&!h.closest('.kc-ph')&&!h.querySelector('.kc-ph')&&!r.querySelector('.kc-ph[data-en="'+PH[tx]+'"]')){h.classList.add('kc-ph');h.setAttribute('data-en',PH[tx])}}});
    [].slice.call(document.querySelectorAll('button')).forEach(function(b){if(/^결제하기$/.test(b.textContent.trim())&&!b.classList.contains('kc-paybtn')){b.classList.add('kc-paybtn');if(b.parentNode)b.parentNode.classList.add('kc-paybar')}})}
   var busy=false;function fixAll(){if(busy)return;busy=true;try{var c=document.querySelector('fo-shopping-cart')||document.body;won2(c);
    if(SKIN==='shop_payment')payDeco();
