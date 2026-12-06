@@ -575,6 +575,26 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root #prod_selected_options .total_price_wrap,.kkc-root #prod_selected_options [class*=total]{margin-top:10px;font-weight:var(--w-strong)}
 .kkc-root .kb-pay{margin-top:var(--sp3)}
 .kkc-root .kb-pay:empty{display:none}
+.kkc-root .kb-note{margin:8px 0 0;font-size:var(--fs-label);min-height:0}
+.kkc-root .kb-note:empty{display:none}
+.kkc-root .kb-rs{text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:6px}
+.kkc-root .kb-wait{font-size:var(--fs-label)}
+.kkc-root .kb-g .chip.x{opacity:.4;text-decoration:line-through;pointer-events:auto}
+/* 고른 옵션 칸 — 레퍼런스 톤: 상자 없이 줄로 */
+.kkc-root #prod_selected_options .opt_block{border:0!important;border-top:var(--line) solid var(--g4)!important;padding:14px 0!important;margin:0!important;border-radius:0!important}
+.kkc-root #prod_selected_options .area_tit{position:relative;padding-right:28px;margin-bottom:12px}
+.kkc-root #prod_selected_options .area_tit .absolute_right{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--g3);font-size:16px!important}
+.kkc-root #prod_selected_options .area_count{position:relative;display:flex;align-items:center;justify-content:space-between}
+.kkc-root #prod_selected_options .area_price{position:static!important;transform:none!important;font-weight:var(--w-strong)}
+.kkc-root #prod_selected_options .option_btn_tools{display:inline-flex;align-items:center;border:var(--line) solid var(--g4);height:32px}
+.kkc-root #prod_selected_options .option_btn_tools a{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:0!important}
+.kkc-root #prod_selected_options .option_btn_tools input{width:36px!important;height:30px!important;border:0!important;text-align:center;padding:0!important;box-shadow:none!important;border-radius:0!important}
+.kkc-root #prod_selected_options .opt_block.total{border-top:var(--line) solid var(--ink,#100B18)!important;padding-top:16px!important}
+.kkc-root #prod_selected_options .opt_block.total p{display:flex;justify-content:space-between;align-items:baseline}
+.kkc-root #prod_selected_options .opt_block.total .body_font_color_70{text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--g2)!important}
+.kkc-root #prod_selected_options .total_price{font-weight:var(--w-strong);font-size:15px!important}
+/* 사이즈 탭 모델 착용 = 사이즈 파인더와 같은 모양 */
+.kkc-root .pt-pane .kk-sf-mf{margin-top:var(--sp3)}
 .kkc-root .kb-pay ._social_pay{display:block!important}
 #kkc-page h1.nm-en small{font-size:.6em;text-transform:none;letter-spacing:0;color:var(--g2);font-weight:400}
 #kkc-page h1.nm-en{font-size:var(--fs-name);line-height:var(--lh-name-en);text-indent:0}
