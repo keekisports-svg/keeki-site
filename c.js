@@ -134,7 +134,7 @@
     if(low.length)nt.innerHTML='<span class="muted">남은 수량 적음 · '+low.join(' · ')+'</span>';
     a.forEach(function(x){var c=document.createElement('a');c.className='chip'+(x.x?' x':'')+(sel[gi]===x.nm?' on':'');c.innerHTML=lab(x);
      c.onclick=function(){er.classList.remove('on');
-      if(x.x){nt.innerHTML='<span class="muted">'+esc(x.nm)+' 품절</span>'+(x.rs?' <a class="kb-rs">재입고 알림 받기</a>':'');var r=nt.querySelector('.kb-rs');if(r)r.onclick=function(){x.rs.click();setTimeout(liftModals,300)};return}
+      if(x.x){nt.innerHTML='<span class="muted">'+esc(x.nm)+' 품절</span>'+(x.rs?' <a class="kb-rs">재입고 알림 받기</a>':'');var r=nt.querySelector('.kb-rs');if(r)r.onclick=function(){x.rs.click();[300,1000,2500].forEach(function(t){setTimeout(liftModals,t)})};return}
       var before=rows();x.el.click();sel[gi]=x.nm;for(var k in sel)if(+k>gi)delete sel[k];
       setTimeout(function(){if(rows()>before)sel={};draw()},350)};cw.appendChild(c)});
     ob.appendChild(w)});
