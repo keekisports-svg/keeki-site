@@ -108,6 +108,7 @@
    var pm=full.match(/([\d,]+)\s*KRW/),left=(full.match(/(\d+)\s*개\s*남았어요/)||[])[1];
    if(/선택해\s*주세요/.test(full))cl=null;
    return {el:cl,t:full,nm:nm,pr:pm?+pm[1].replace(/,/g,''):null,left:left?+left:0,x:/품절/.test(full)||!!i.querySelector('.btn-restock'),rs:i.querySelector('.btn-restock'),req:cl&&/selectRequireOption/.test(cl.getAttribute('onclick'))}}).filter(function(x){return x.nm})}
+  function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/,'').replace(/\s+/g,' ').trim():''}
   function isReq(g){var a=its(g);return a.some(function(x){return x.req})||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
   var base=null;
   function lab(x){return esc(x.nm)+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
