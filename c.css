@@ -753,6 +753,7 @@ html.kkc-s fo-shopping-cart aside p.text-center:before{content:"Membership Note"
 html.kkc-s fo-shopping-cart aside p.text-center:after{content:"장바구니의 네이버페이 버튼으로 구매하면 비회원 주문으로 처리돼 회원 등급·혜택에 반영되지 않아요. 등급 혜택을 받으려면 로그인 후 주문하기 → 주문서에서 결제해 주세요(주문서에서도 네이버페이를 고를 수 있어요).";display:block;font-size:12px;line-height:1.65;color:var(--g2);word-break:keep-all}
 /* 장바구니·주문서: 아임웹 바닥글은 메뉴만 숨기고 사업자 정보(법적 표시)는 남김 */
 html.kkc-s #doz_footer_wrap{display:block!important;background:#fff}
+html.kkc-s #doz_footer_wrap #doz_footer,html.kkc-s #doz_footer_wrap .footer-section,html.kkc-s #doz_footer_wrap .inside{background:#fff!important;border-top:var(--line) solid var(--g5)}
 html.kkc-s #doz_footer_wrap .foot-foot-nav,html.kkc-s #doz_footer_wrap .footer-all-nav{display:none!important}
 html.kkc-s #doz_footer_wrap .footer-section{padding:8px 16px 96px!important;text-align:left!important}
 html.kkc-s #doz_footer_wrap .footer-company-info,html.kkc-s #doz_footer_wrap .footer-company-info *{font-family:var(--f-body)!important;font-size:11px!important;line-height:1.7!important;color:var(--g3)!important;text-align:left!important}
