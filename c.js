@@ -39,7 +39,7 @@
   return [n,sub]}
  /* 12-06 대표 지정: 상품명은 두 줄로(1줄 / 2줄), 작은 글씨는 2줄 끝에. 없는 상품은 splitName 으로 */
  var NAMES={104:['Standard Half Neck','SS Compression'],103:['Essential Logo','SS Compression'],102:['Airfoam Waffle','Zip-Up Hoodie'],
-  101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],88:['Real Sports Hoodie','','5 Types'],
+  101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],88:['Real Sports','Hoodie','5 Types'],
   85:['Combat Club','Limited T'],84:['Signature','Base Layer Shorts'],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
   81:['Performance','2in1 Shorts'],80:['Signature','Logo T'],79:['BRING IT ON','Sleeveless T'],78:['Square Jacquard','Raglan T',"Women's"],
   77:['Square Jacquard','Long Sleeve'],73:['Signature Logo Shorts',''],72:['Signature Logo','Bag'],71:['CREDO Mark','SS Compression'],
@@ -64,7 +64,7 @@
  function shopBuild(root){
   var g=root.querySelector('#grid');if(!g)return;var seen={},ord=[];
   document.querySelectorAll('[data-product-properties]').forEach(function(e){if(root.contains(e))return;var d;try{d=JSON.parse(e.getAttribute('data-product-properties'))}catch(x){return}
-   if(d&&d.idx&&!seen[d.idx]){seen[d.idx]=d;ord.push(d)}});
+   if(d&&d.idx&&!seen[d.idx]){seen[d.idx]=d;if(!/^\s*컴뱃클럽/.test(d.name||''))ord.push(d)}});  /* 12-06 대표: 컴뱃클럽 회차 신청은 상품 목록에 안 보이게 */
   var have={};g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k)have[k[1]]=a});
   var fr=document.createDocumentFragment();
   ord.forEach(function(d){var a=have[d.idx];
@@ -77,6 +77,19 @@
   var cn=root.querySelector('#cnt');if(cn)cn.textContent=ord.length;
   var lb=root.querySelector('.sec-h .caps');if(lb&&lb.firstChild&&P!=='/list')lb.firstChild.nodeValue=CATS[P]+' ';
   root.querySelectorAll('#kkc-tabs a').forEach(function(a){if(a.getAttribute('href')===P)a.classList.add('on')});
+ }
+ /* 12-06 대표: 카드 사진 넘길 때 이리저리 끌리는 문제 — 브라우저 가로 스크롤 대신 직접 처리(세로는 화면 스크롤, 가로만 사진) */
+ function cardSwipe(root){
+  root.querySelectorAll('.grid .card .phs').forEach(function(t){
+   var n=t.children.length;if(n<2)return;var x0=0,y0=0,s0=0,mode=0,t0=0;
+   t.addEventListener('touchstart',function(e){var p=e.touches[0];x0=p.clientX;y0=p.clientY;s0=t.scrollLeft;mode=0;t0=Date.now();t.style.scrollBehavior='auto'},{passive:true});
+   t.addEventListener('touchmove',function(e){var p=e.touches[0],dx=p.clientX-x0,dy=p.clientY-y0;
+    if(!mode&&(Math.abs(dx)>8||Math.abs(dy)>8))mode=Math.abs(dx)>Math.abs(dy)*1.2?1:2;
+    if(mode===1){if(e.cancelable)e.preventDefault();t.scrollLeft=s0-dx}},{passive:false});
+   t.addEventListener('touchend',function(e){if(mode!==1)return;var w=t.clientWidth||1,dx=t.scrollLeft-s0,i=Math.round(s0/w),v=Math.abs(dx)/Math.max(1,Date.now()-t0);
+    if(Math.abs(dx)>w*0.18||v>0.4)i+=dx>0?1:-1;i=Math.max(0,Math.min(n-1,i));t.style.scrollBehavior='smooth';t.scrollTo({left:i*w,behavior:'smooth'})},{passive:true});
+   t.addEventListener('click',function(e){if(mode===1){e.preventDefault();e.stopPropagation()}},true);
+  });
  }
  function cartCount(root){var src=document.querySelector('._shop_cart_badge_cnt_wrap');var n=src?parseInt(src.textContent,10)||0:0;root.querySelectorAll('.cc').forEach(function(e){e.textContent=n})}
  function menu(root){
@@ -152,6 +165,7 @@ KK_READY.push(()=>{
   cartCount(root);menu(root);
   live(function(m){applyLive(root,m)});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
+  try{cardSwipe(root)}catch(e){}
   H.dataset.kkcOk='1';H.classList.remove('kkc-wait');
  });
 

@@ -500,4 +500,5 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 /* 12-06 대표: 메인 New & Best 가로 넘기기 때 이상하게 끌리는 문제 — 줄 넘기기와 카드 사진 넘기기가 겹쳐서. 메인 줄에선 카드 사진 넘기기 끔(첫 사진만) */
 .kkc-root .rw-t{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 .kkc-root .rw-t .card .phs{overflow:hidden;scroll-snap-type:none;touch-action:auto}
+.kkc-root .grid .card .phs{overflow-x:hidden;scroll-snap-type:none;touch-action:pan-y;overscroll-behavior:contain}
 .kkc-root .rw-t .card .phd,.kkc-root .rw-t .card .php,.kkc-root .rw-t .card .phn{display:none!important}
