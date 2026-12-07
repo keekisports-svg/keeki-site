@@ -318,6 +318,85 @@ KK_READY.push(()=>{
  const q=R.querySelector('#q');if(q){let t;q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(replay,150)})}
 });
 
+// 12-07 대표: 사이즈 정보 설문(사이트 안) — 문자 링크 https://keeki.kr/?fit=코드&p=상품번호_사이즈.상품번호_사이즈
+// 답은 구글 Apps Script(ENDPOINT)로 보내 시트에 한 줄씩 쌓임. ENDPOINT 비어 있으면 '준비 중' 안내만(답 버리지 않게 제출 막음).
+KK_READY.push(()=>{
+ const q=new URLSearchParams(location.search),code=(q.get('fit')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);if(!code)return;
+ const ENDPOINT='';
+ const NM={"1": "브링잇온 긴팔 컴프레션", "24": "라바 로고 긴팔 컴프레션", "26": "넥 심볼 긴팔 컴프레션", "31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "47": "비컴 어 리얼 스포츠 티(태권도)", "50": "100일 캘린더", "55": "스포츠 와플 롱슬리브", "63": "뉴 심볼 티", "69": "프리미엄 양말 세트", "71": "크레도 마크 반팔 컴프레션", "72": "시그니처 로고 백", "73": "시그니처 로고 쇼츠", "77": "스퀘어 자카드 롱슬리브", "78": "스퀘어 자카드 래글런 티(여)", "79": "브링잇온 슬리브리스 티", "80": "시그니처 로고 티", "81": "퍼포먼스 투인원 쇼츠", "82": "베이직 헤어밴드", "83": "불즈아이 긴팔 컴프레션", "84": "시그니처 베이스레이어 쇼츠(여)", "85": "컴뱃클럽 리미티드 티", "88": "리얼 스포츠 후디", "96": "스트릭트 라인 슬리브리스 티", "99": "디파이 후디", "101": "시그니처 로고 조거 팬츠", "102": "에어폼 와플 집업 후디", "103": "에센셜 로고 반팔 컴프레션", "104": "스탠다드 하프넥 반팔 컴프레션", "109": "리얼 스포츠 텐셀 티", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};
+ const items=(q.get('p')||'').split('.').map(s=>{const m=s.match(/^(\d+)_([A-Za-z0-9]{1,5})$/);return m?{no:m[1],sz:m[2].toUpperCase().replace(/^XXXL$/,'3XL').replace(/^XXL$/,'2XL'),nm:NM[m[1]]||''}:null}).filter(x=>x&&x.nm).slice(0,6);
+ const st=document.createElement('style');st.textContent=`
+#kfit{position:fixed;inset:0;z-index:2147483000;background:#fff;color:#100B18;overflow-y:auto;font-family:'Pretendard','Gothic A1',sans-serif;-webkit-font-smoothing:antialiased;animation:kfIn .5s ease both}
+@keyframes kfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#kfit .w{max-width:520px;margin:0 auto;padding:28px 22px 60px}
+#kfit .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+#kfit .lg{font-weight:800;letter-spacing:.18em;font-size:13px}
+#kfit .x{background:none;border:0;font-size:22px;line-height:1;color:#100B18;padding:4px 6px;cursor:pointer}
+#kfit .lab{font-size:11px;letter-spacing:.2em;color:#E9A220;font-weight:700;margin-bottom:10px}
+#kfit h1{font-family:'Gothic A1',sans-serif;font-weight:700;font-size:24px;line-height:1.35;margin:0 0 10px}
+#kfit .sub{font-size:13px;color:#666;line-height:1.6;margin:0 0 30px}
+#kfit .q{padding:22px 0;border-top:1px solid #eee}
+#kfit .qt{font-size:14px;font-weight:600;margin-bottom:12px}
+#kfit .qt small{font-weight:400;color:#999;margin-left:6px;font-size:12px}
+#kfit .row{display:flex;gap:10px}
+#kfit .in{flex:1;display:flex;align-items:center;border-bottom:1px solid #100B18;padding:6px 0}
+#kfit .in input{flex:1;border:0;outline:0;font-size:18px;padding:4px 0;background:none;color:#100B18;width:100%;min-width:0}
+#kfit .in span{font-size:13px;color:#999}
+#kfit .ch{display:flex;flex-wrap:wrap;gap:8px}
+#kfit .ch button{border:1px solid #dadada;background:#fff;color:#666;font-size:13px;padding:10px 14px;cursor:pointer;transition:all .2s;font-family:inherit}
+#kfit .ch button.on{border-color:#100B18;color:#100B18;font-weight:600;box-shadow:inset 0 0 0 1px #100B18}
+#kfit .it{padding:18px 0 4px}
+#kfit .it .nm{font-size:14px;font-weight:600}
+#kfit .it .nm em{font-style:normal;color:#E9A220;margin-left:6px;font-weight:700}
+#kfit .it .sl{font-size:12px;color:#999;margin:14px 0 8px}
+#kfit select{border:0;border-bottom:1px solid #100B18;font-size:15px;padding:8px 0;background:none;color:#100B18;width:100%;border-radius:0;-webkit-appearance:none;appearance:none;font-family:inherit}
+#kfit textarea{width:100%;border:1px solid #dadada;padding:12px;font-size:14px;min-height:76px;resize:vertical;font-family:inherit;box-sizing:border-box;outline:0}
+#kfit button,#kfit select,#kfit textarea,#kfit input{border-radius:0!important}
+#kfit .go{margin-top:30px;width:100%;height:54px;background:#100B18;color:#E9A220;border:0;font-size:14px;letter-spacing:.06em;font-weight:600;cursor:pointer;font-family:inherit}
+#kfit .go:disabled{opacity:.35;cursor:default}
+#kfit .err{color:#c0392b;font-size:12px;margin-top:10px;min-height:16px}
+#kfit .note{font-size:11px;color:#aaa;line-height:1.6;margin-top:16px}
+#kfit .done{text-align:center;padding-top:70px}
+#kfit .done a{display:inline-block;margin-top:26px;font-size:13px;color:#100B18;text-decoration:underline;text-underline-offset:4px}`;
+ document.head.appendChild(st);
+ const SZ=['XS','S','M','L','XL','2XL','3XL'];
+ const opt=a=>'<option value="">선택 안 함</option>'+a.map(x=>`<option>${x}</option>`).join('');
+ const ch=(k,a)=>`<div class="ch" data-k="${k}">${a.map(x=>`<button type="button">${x}</button>`).join('')}</div>`;
+ const it=items.map((x,i)=>`<div class="it"><div class="nm">${x.nm}<em>${x.sz}</em></div><div class="sl">입어 보신 핏</div>${ch('fit'+i,['작음','조금 작음','딱 맞음','조금 큼','큼'])}<div class="sl">만족도 <span style="color:#bbb">1 아쉬움 · 5 아주 좋음</span></div>${ch('sat'+i,['1','2','3','4','5'])}</div>`).join('');
+ const el=document.createElement('div');el.id='kfit';
+ el.innerHTML=`<div class="w"><div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div>
+<div class="lab">SIZE NOTE</div><h1>입어 보신 사이즈를<br>알려 주세요</h1><p class="sub">남겨 주신 정보는 비슷한 체형의 분께<br>더 정확한 사이즈를 추천하는 데만 쓰여요. 1분이면 충분해요.</p>
+<div class="q"><div class="qt">키 · 몸무게</div><div class="row"><label class="in"><input id="kf-h" inputmode="numeric" maxlength="3" placeholder="키"><span>cm</span></label><label class="in"><input id="kf-w" inputmode="numeric" maxlength="3" placeholder="몸무게"><span>kg</span></label></div></div>
+<div class="q"><div class="qt">체형</div>${ch('body',['마른','보통','근육형','통통'])}</div>
+${items.length?`<div class="q"><div class="qt">받으신 상품</div>${it}</div>`:''}
+<div class="q"><div class="qt">평소 다른 브랜드 사이즈<small>선택</small></div><div class="row"><select id="kf-ut" aria-label="상의">${opt(SZ.map(s=>'상의 '+s))}</select><select id="kf-ub" aria-label="하의">${opt(SZ.map(s=>'하의 '+s))}</select></div></div>
+<div class="q"><div class="qt">좋았던 점 · 아쉬운 점<small>선택</small></div><textarea id="kf-c" maxlength="500" placeholder="한 줄이면 충분해요"></textarea></div>
+<button class="go" type="button">보내기</button><div class="err"></div>
+<p class="note">키·몸무게·체형은 이름·연락처와 분리해 사이즈 추천 통계에만 씁니다.</p></div>`;
+ document.body.appendChild(el);document.documentElement.style.overflow='hidden';
+ const close=()=>{el.remove();document.documentElement.style.overflow=''};
+ el.querySelector('.x').onclick=close;
+ const val={};
+ el.querySelectorAll('.ch').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));val[g.dataset.k]=b.textContent}));
+ const err=el.querySelector('.err'),go=el.querySelector('.go');
+ go.onclick=async()=>{
+  const h=+el.querySelector('#kf-h').value,w=+el.querySelector('#kf-w').value;
+  if(!(h>=130&&h<=220))return err.textContent='키를 숫자로 적어 주세요 (예: 172)';
+  if(!(w>=30&&w<=200))return err.textContent='몸무게를 숫자로 적어 주세요 (예: 65)';
+  if(!val.body)return err.textContent='체형을 골라 주세요';
+  for(let i=0;i<items.length;i++)if(!val['fit'+i])return err.textContent=`${items[i].nm}의 핏을 골라 주세요`;
+  if(!ENDPOINT||ENDPOINT.indexOf('http')){err.textContent='지금은 준비 중이에요. 잠시 뒤 다시 열어 주세요.';return}
+  err.textContent='';go.disabled=true;go.textContent='보내는 중…';
+  const data={code,h,w,body:val.body,top:el.querySelector('#kf-ut').value.replace('상의 ',''),bottom:el.querySelector('#kf-ub').value.replace('하의 ',''),comment:el.querySelector('#kf-c').value.trim().slice(0,500),
+   items:items.map((x,i)=>({no:x.no,nm:x.nm,sz:x.sz,fit:val['fit'+i]||'',sat:val['sat'+i]||''})),ua:navigator.userAgent.slice(0,120)};
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+   const rv=items[0]?`<a href="/shop_view/?idx=${items[0].no}#kkc-rev">구매평으로도 남기기</a>`:'';
+   el.querySelector('.w').innerHTML=`<div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div><div class="done"><div class="lab">THANK YOU</div><h1>소중한 정보 감사합니다</h1><p class="sub">더 정확한 사이즈 추천으로 돌려드릴게요.</p>${rv}</div>`;
+   el.querySelector('.x').onclick=close;
+  }catch(e){go.disabled=false;go.textContent='보내기';err.textContent='전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+ };
+});
+
  /* 장바구니·마이페이지: 머리글·바닥글만 우리 것, ₩ 표시·선물하기 숨김 */
  function won2(root){var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),t,ch=[];while((t=tw.nextNode()))ch.push(t);
   ch.forEach(function(t){var v=t.nodeValue;if(v.indexOf('KRW')<0)return;var n=v.replace(/(-?)([\d,]+)\s*KRW/g,'$1₩$2');if(n!==v)t.nodeValue=n})}
