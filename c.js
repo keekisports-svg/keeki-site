@@ -47,7 +47,7 @@
   return [n,sub]}
  /* 12-06 대표 지정: 상품명은 두 줄로(1줄 / 2줄), 작은 글씨는 2줄 끝에. 없는 상품은 splitName 으로 */
  var NAMES={104:['Standard Half Neck','SS Compression'],103:['Essential Logo','SS Compression'],102:['Airfoam Waffle','Zip-Up Hoodie'],
-  101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],88:['Real Sports','Hoodie','5 Types'],
+  101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],109:['Real Sports','Tencel T','6 Types'],88:['Real Sports','Hoodie','5 Types'],
   85:['Combat Club','Limited T'],84:['Signature Base','Layer Shorts',"Women's"],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
   81:['Performance','2in1 Shorts'],80:['Signature','Logo T'],79:['BRING IT ON','Sleeveless T'],78:['Square Jacquard','Raglan T',"Women's"],
   77:['Square Jacquard','Long Sleeve'],73:['Signature Logo Shorts',''],72:['Signature Logo','Bag'],71:['CREDO Mark','SS Compression'],
@@ -189,8 +189,6 @@
   (function(){var on=document.querySelector('._open_noti_btn');if(!on)return;
    slot.classList.add('kb-pre');var bt=slot.querySelector('.btns');bt.className='btns pre';
    bt.innerHTML='<p class="kb-pre-t"><span class="caps">Coming Soon</span>발매 전 상품이에요. 알림을 신청하시면 발매될 때 알려 드려요.</p><a class="btn fill" id="kb-noti">발매 알림 받기</a><p class="pt-note">회원 로그인 후 신청할 수 있어요.</p>';
-   /* 발매 전엔 리뷰 탭 숨김: 아임웹이 이 상품에 종목 티(이전 상품) 구매평·Q&A를 연결해 보여 줘서 — 다른 원단·디자인 후기가 새 상품 후기처럼 보이지 않게 */
-   var rt=root.querySelector('.ptabs a[data-t="rev"]');if(rt)rt.style.display='none';
    bt.querySelector('#kb-noti').onclick=function(){on.click();[300,1000,2500].forEach(function(t){setTimeout(liftModals,t)})}})();
   /* 네이버페이 버튼(아임웹이 그린 것)을 구매 버튼 아래로 */
   var pay=slot.querySelector('.kb-pay');
