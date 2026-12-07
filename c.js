@@ -143,11 +143,12 @@
   function pickPend(gi,tr){if(pend==null)return;var g=groups().filter(isReq)[gi];if(!g)return;if(!its(g).some(function(q){return q.el||q.x})&&(tr||0)<12){setTimeout(function(){pickPend(gi,(tr||0)+1)},300);return}var z=pend;pend=null;var y=its(g).filter(function(q){return q.nm===z})[0];
    if(y&&y.el&&!y.x){var before=rows();y.el.click();sel[gi]=z;setTimeout(function(){if(rows()>before)sel={};draw()},350)}
    else{draw();var nt=ob.querySelectorAll('.kb-note')[gi];if(nt){nt.innerHTML='<span class="muted">'+esc((sel[gi-1]||'')+' '+z)+' 품절</span>'+(y&&y.rs?' <a class="kb-rs">재입고 알림 받기</a>':'');var r=nt.querySelector('.kb-rs');if(r)r.onclick=function(){y.rs.click();[300,1000,2500].forEach(function(t){setTimeout(liftModals,t)})}}}}
+  ob.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.kb-sf');if(!a)return;e.preventDefault();var b=document.querySelector('.kk-sf-btn');if(b){b.click();setTimeout(sfFix,200);setTimeout(sfFix,800)}});
   function draw(){
    var gs=groups().filter(isReq);ob.innerHTML='';
    gs.forEach(function(g,gi){var all=its(g),a=all.filter(function(x){return x.el||x.x});var w=document.createElement('div');w.className='kb-g';
     var virt=false;if(!a.length&&gi===1&&PRE){virt=true;a=PRE.sizes.map(function(z){return {nm:z,v:1,x:soldAll(z),pr:null,left:0}})}
-    w.innerHTML='<div class="lab"><span class="caps">'+esc(title(g))+'</span><span class="muted">'+(sel[gi]?esc(SZ(sel[gi])):(virt&&pend?esc(SZ(pend)):''))+'</span></div><div class="chips"></div><p class="kb-note"></p>';
+    w.innerHTML='<div class="lab"><span class="caps">'+esc(title(g))+(/사이즈|size/i.test(title(g))&&document.querySelector('.kk-sf-btn')?'<a class="kb-sf" role="button">Size Finder</a>':'')+'</span><span class="muted">'+(sel[gi]?esc(SZ(sel[gi])):(virt&&pend?esc(SZ(pend)):''))+'</span></div><div class="chips"></div><p class="kb-note"></p>';
     var cw=w.querySelector('.chips'),nt=w.querySelector('.kb-note');
     if(!a.length){cw.innerHTML='<span class="muted kb-wait">'+esc(title(gs[gi-1]||g))+' 먼저 골라 주세요</span>'}
     var low=a.filter(function(x){return x.left&&!x.x}).map(function(x){return esc(x.nm)+' '+x.left+'개'});

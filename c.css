@@ -609,6 +609,12 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .cc-s.hero-full figure img{transform:scale(1.06);transition:transform 7s var(--ez)}
 .kkc-root .cc-s.hero-full figure.on img{transform:scale(1)}
 @media (prefers-reduced-motion:reduce){.kkc-root .kk-fade,.kkc-root .pt-pane.on{animation:none!important}.kkc-root .cc-s.hero-full figure img{transform:none!important}}
+
+/* 12-07 대표: 모델 착용 칸은 전부 색 없는 칸(채움 없음) — 상세 사이즈 탭·사이즈 파인더 같이 */
+html .kk-sf-pill.on{background:transparent!important;border-color:#dadada!important;color:#666!important}
+html .kk-sf-pill.on b{color:#111!important}
+/* 12-07 대표: 구매 칸 '사이즈' 옆 작은 밑줄 Size Finder (사이즈 탭의 버튼은 그대로) */
+.kkc-root .kb-g .lab .kb-sf{margin-left:10px;font-size:11px;letter-spacing:var(--ls-caps);text-transform:none;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* 12-07 대표: 목록 카테고리 줄 — 잘리면 옆으로 밀어 끝까지 보기 */
 .kkc-root #ftabs,.kkc-root .sec-h .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;max-width:100%;scroll-snap-type:x proximity}
 .kkc-root #ftabs::-webkit-scrollbar,.kkc-root .sec-h .tabs::-webkit-scrollbar{display:none}
