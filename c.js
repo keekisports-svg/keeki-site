@@ -365,14 +365,14 @@ KK_READY.push(()=>{
  const it=items.map((x,i)=>`<div class="it"><div class="nm">${x.nm}<em>${x.sz}</em></div><div class="sl">입어 보신 핏</div>${ch('fit'+i,['작음','조금 작음','딱 맞음','조금 큼','큼'])}<div class="sl">만족도 <span style="color:#bbb">1 아쉬움 · 5 아주 좋음</span></div>${ch('sat'+i,['1','2','3','4','5'])}</div>`).join('');
  const el=document.createElement('div');el.id='kfit';
  el.innerHTML=`<div class="w"><div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div>
-<div class="lab">SIZE NOTE</div><h1>입어 보신 사이즈를<br>알려 주세요</h1><p class="sub">남겨 주신 정보는 비슷한 체형의 분께<br>더 정확한 사이즈를 추천하는 데만 쓰여요. 1분이면 충분해요.</p>
+<div class="lab">SIZE NOTE</div><h1>입어 보신 사이즈를<br>알려 주세요</h1><p class="sub">남겨 주신 이야기는 제품 개선과<br>비슷한 체형의 분께 더 정확한 사이즈를 추천하는 데 쓰여요. 1분이면 충분해요.</p>
 <div class="q"><div class="qt">키 · 몸무게</div><div class="row"><label class="in"><input id="kf-h" inputmode="numeric" maxlength="3" placeholder="키"><span>cm</span></label><label class="in"><input id="kf-w" inputmode="numeric" maxlength="3" placeholder="몸무게"><span>kg</span></label></div></div>
 <div class="q"><div class="qt">체형</div>${ch('body',['마른','보통','근육형','통통'])}</div>
 ${items.length?`<div class="q"><div class="qt">받으신 상품</div>${it}</div>`:''}
 <div class="q"><div class="qt">평소 다른 브랜드 사이즈<small>선택</small></div><div class="row"><select id="kf-ut" aria-label="상의">${opt(SZ.map(s=>'상의 '+s))}</select><select id="kf-ub" aria-label="하의">${opt(SZ.map(s=>'하의 '+s))}</select></div></div>
 <div class="q"><div class="qt">좋았던 점 · 아쉬운 점<small>선택</small></div><textarea id="kf-c" maxlength="500" placeholder="한 줄이면 충분해요"></textarea></div>
 <button class="go" type="button">보내기</button><div class="err"></div>
-<p class="note">키·몸무게·체형은 이름·연락처와 분리해 사이즈 추천 통계에만 씁니다.</p></div>`;
+<p class="note">키·몸무게·체형은 이름·연락처와 분리해 제품 개선·사이즈 추천 통계에만 씁니다.</p></div>`;
  document.body.appendChild(el);document.documentElement.style.overflow='hidden';
  const close=()=>{el.remove();document.documentElement.style.overflow=''};
  el.querySelector('.x').onclick=close;
@@ -389,11 +389,13 @@ ${items.length?`<div class="q"><div class="qt">받으신 상품</div>${it}</div>
   err.textContent='';go.disabled=true;go.textContent='보내는 중…';
   const data={code,h,w,body:val.body,top:el.querySelector('#kf-ut').value.replace('상의 ',''),bottom:el.querySelector('#kf-ub').value.replace('하의 ',''),comment:el.querySelector('#kf-c').value.trim().slice(0,500),
    items:items.map((x,i)=>({no:x.no,nm:x.nm,sz:x.sz,fit:val['fit'+i]||'',sat:val['sat'+i]||''})),ua:navigator.userAgent.slice(0,120)};
-  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-   const rv=items[0]?`<a href="/shop_view/?idx=${items[0].no}#kkc-rev">구매평으로도 남기기</a>`:'';
-   el.querySelector('.w').innerHTML=`<div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div><div class="done"><div class="lab">THANK YOU</div><h1>소중한 정보 감사합니다</h1><p class="sub">더 정확한 사이즈 추천으로 돌려드릴게요.</p>${rv}</div>`;
-   el.querySelector('.x').onclick=close;
-  }catch(e){go.disabled=false;go.textContent='보내기';err.textContent='전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}
+  const thanks=()=>{const rv=items[0]?`<a href="/shop_view/?idx=${items[0].no}#kkc-rev">구매평으로도 남기기</a>`:'';
+   el.querySelector('.w').innerHTML=`<div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div><div class="done"><div class="lab">THANK YOU</div><h1>소중한 이야기 감사합니다</h1><p class="sub">더 좋은 제품과 정확한 사이즈 추천으로 돌려드릴게요.</p>${rv}</div>`;
+   el.querySelector('.x').onclick=close};
+  const send=()=>fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  const fail=()=>{const d=el.querySelector('.done');if(!d)return;d.innerHTML=`<div class="lab">NOT SENT</div><h1>전송이 안 됐어요</h1><p class="sub">인터넷 연결을 확인하고 다시 눌러 주세요.</p><button class="go" type="button">다시 보내기</button>`;
+   d.querySelector('.go').onclick=()=>{thanks();send().catch(fail)}};
+  thanks();send().catch(fail);
  };
 });
 
