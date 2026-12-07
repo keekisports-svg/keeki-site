@@ -324,6 +324,7 @@ KK_READY.push(()=>{
  const q=new URLSearchParams(location.search),code=(q.get('fit')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);if(!code)return;
  const ENDPOINT='https://script.google.com/macros/s/AKfycbw5zvYE-DWPUQaPS34-7YXuJWm9MzEI-PNss9U9d9vBc5xW5V5D1TB6ZRjBHWahWYo6cg/exec';
  const NM={"1": "브링잇온 긴팔 컴프레션", "24": "라바 로고 긴팔 컴프레션", "26": "넥 심볼 긴팔 컴프레션", "31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "47": "비컴 어 리얼 스포츠 티(태권도)", "50": "100일 캘린더", "55": "스포츠 와플 롱슬리브", "63": "뉴 심볼 티", "69": "프리미엄 양말 세트", "71": "크레도 마크 반팔 컴프레션", "72": "시그니처 로고 백", "73": "시그니처 로고 쇼츠", "77": "스퀘어 자카드 롱슬리브", "78": "스퀘어 자카드 래글런 티(여)", "79": "브링잇온 슬리브리스 티", "80": "시그니처 로고 티", "81": "퍼포먼스 투인원 쇼츠", "82": "베이직 헤어밴드", "83": "불즈아이 긴팔 컴프레션", "84": "시그니처 베이스레이어 쇼츠(여)", "85": "컴뱃클럽 리미티드 티", "88": "리얼 스포츠 후디", "96": "스트릭트 라인 슬리브리스 티", "99": "디파이 후디", "101": "시그니처 로고 조거 팬츠", "102": "에어폼 와플 집업 후디", "103": "에센셜 로고 반팔 컴프레션", "104": "스탠다드 하프넥 반팔 컴프레션", "109": "리얼 스포츠 텐셀 티", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};
+ const PICK=["40", "55", "80", "41", "1", "104", "103", "88", "77", "26", "84", "24", "83", "78", "102", "79", "81", "47", "99", "31", "69", "72", "101", "96", "51", "82", "71"];
  const items=(q.get('p')||'').split('.').map(s=>{const m=s.match(/^(\d+)_([A-Za-z0-9]{1,5})$/);return m?{no:m[1],sz:m[2].toUpperCase().replace(/^XXXL$/,'3XL').replace(/^XXL$/,'2XL'),nm:NM[m[1]]||''}:null}).filter(x=>x&&x.nm).slice(0,6);
  const st=document.createElement('style');st.textContent=`
 #kfit{position:fixed;inset:0;z-index:2147483000;background:#fff;color:#100B18;overflow-y:auto;font-family:'Pretendard','Gothic A1',sans-serif;-webkit-font-smoothing:antialiased;animation:kfIn .5s ease both}
@@ -349,9 +350,11 @@ KK_READY.push(()=>{
 #kfit .it .nm{font-size:14px;font-weight:600}
 #kfit .it .nm em{font-style:normal;color:#E9A220;margin-left:6px;font-weight:700}
 #kfit .it .sl{font-size:12px;color:#999;margin:14px 0 8px}
-#kfit select{border:0;border-bottom:1px solid #100B18;font-size:15px;padding:8px 0;background:none;color:#100B18;width:100%;border-radius:0;-webkit-appearance:none;appearance:none;font-family:inherit}
+#kfit select{border:0;border-bottom:1px solid #100B18;font-size:15px;padding:8px 0;background:none;color:#100B18;width:100%;border-radius:0;-webkit-appearance:none;appearance:none;font-family:inherit;padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23100B18' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center}
 #kfit textarea{width:100%;border:1px solid #dadada;padding:12px;font-size:14px;min-height:76px;resize:vertical;font-family:inherit;box-sizing:border-box;outline:0}
 #kfit button,#kfit select,#kfit textarea,#kfit input{border-radius:0!important}
+#kfit .it.pk+.it.pk{border-top:1px dashed #e5e5e5;margin-top:14px}
+#kfit .kf-add{margin-top:16px;background:none;border:0;padding:0;font-size:13px;color:#100B18;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-family:inherit}
 #kfit .go{margin-top:30px;width:100%;height:54px;background:#100B18;color:#E9A220;border:0;font-size:14px;letter-spacing:.06em;font-weight:600;cursor:pointer;font-family:inherit}
 #kfit .go:disabled{opacity:.35;cursor:default}
 #kfit .err{color:#c0392b;font-size:12px;margin-top:10px;min-height:16px}
@@ -360,16 +363,18 @@ KK_READY.push(()=>{
 #kfit .done a{display:inline-block;margin-top:26px;font-size:13px;color:#100B18;text-decoration:underline;text-underline-offset:4px}`;
  document.head.appendChild(st);
  const SZ=['XS','S','M','L','XL','2XL','3XL'];
- const opt=a=>'<option value="">선택 안 함</option>'+a.map(x=>`<option>${x}</option>`).join('');
+ const opt=(a,l)=>`<option value="">${l} 선택 안 함</option>`+a.map(x=>`<option>${x}</option>`).join('');
  const ch=(k,a)=>`<div class="ch" data-k="${k}">${a.map(x=>`<button type="button">${x}</button>`).join('')}</div>`;
- const it=items.map((x,i)=>`<div class="it"><div class="nm">${x.nm}<em>${x.sz}</em></div><div class="sl">입어 보신 핏</div>${ch('fit'+i,['작음','조금 작음','딱 맞음','조금 큼','큼'])}<div class="sl">만족도 <span style="color:#bbb">1 아쉬움 · 5 아주 좋음</span></div>${ch('sat'+i,['1','2','3','4','5'])}</div>`).join('');
+ const PK=!items.length;
+ const row=i=>`<div class="it pk" data-i="${i}"><select id="kf-p${i}" aria-label="받으신 상품"><option value="">${i?'다른 상품도 남기기 (선택)':'받으신 상품을 골라 주세요'}</option>${PICK.filter(n=>NM[n]).map(n=>`<option value="${n}">${NM[n]}</option>`).join('')}</select><div class="sl">받으신 사이즈</div>${ch('sz'+i,['XS','S','M','L','XL','2XL','3XL'])}<div class="sl">입어 보신 핏</div>${ch('fit'+i,['작음','조금 작음','딱 맞음','조금 큼','큼'])}<div class="sl">만족도 <span style="color:#bbb">1 아쉬움 · 5 아주 좋음</span></div>${ch('sat'+i,['1','2','3','4','5'])}</div>`;
+ const it=PK?row(0)+'<button type="button" class="kf-add">+ 다른 상품도 남기기</button>':items.map((x,i)=>`<div class="it"><div class="nm">${x.nm}<em>${x.sz}</em></div><div class="sl">입어 보신 핏</div>${ch('fit'+i,['작음','조금 작음','딱 맞음','조금 큼','큼'])}<div class="sl">만족도 <span style="color:#bbb">1 아쉬움 · 5 아주 좋음</span></div>${ch('sat'+i,['1','2','3','4','5'])}</div>`).join('');
  const el=document.createElement('div');el.id='kfit';
  el.innerHTML=`<div class="w"><div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div>
 <div class="lab">SIZE NOTE</div><h1>입어 보신 사이즈를<br>알려 주세요</h1><p class="sub">남겨 주신 이야기는 제품 개선과<br>비슷한 체형의 분께 더 정확한 사이즈를 추천하는 데 쓰여요. 1분이면 충분해요.</p>
 <div class="q"><div class="qt">키 · 몸무게</div><div class="row"><label class="in"><input id="kf-h" inputmode="numeric" maxlength="3" placeholder="키"><span>cm</span></label><label class="in"><input id="kf-w" inputmode="numeric" maxlength="3" placeholder="몸무게"><span>kg</span></label></div></div>
 <div class="q"><div class="qt">체형</div>${ch('body',['마른','보통','근육형','통통'])}</div>
-${items.length?`<div class="q"><div class="qt">받으신 상품</div>${it}</div>`:''}
-<div class="q"><div class="qt">평소 다른 브랜드 사이즈<small>선택</small></div><div class="row"><select id="kf-ut" aria-label="상의">${opt(SZ.map(s=>'상의 '+s))}</select><select id="kf-ub" aria-label="하의">${opt(SZ.map(s=>'하의 '+s))}</select></div></div>
+<div class="q"><div class="qt">받으신 상품</div>${it}</div>
+<div class="q"><div class="qt">평소 다른 브랜드 사이즈<small>선택</small></div><div class="row"><select id="kf-ut" aria-label="상의">${opt(SZ.map(s=>'상의 '+s),'상의')}</select><select id="kf-ub" aria-label="하의">${opt(SZ.map(s=>'하의 '+s),'하의')}</select></div></div>
 <div class="q"><div class="qt">좋았던 점 · 아쉬운 점<small>선택</small></div><textarea id="kf-c" maxlength="500" placeholder="한 줄이면 충분해요"></textarea></div>
 <button class="go" type="button">보내기</button><div class="err"></div>
 <p class="note">키·몸무게·체형은 이름·연락처와 분리해 제품 개선·사이즈 추천 통계에만 씁니다.</p></div>`;
@@ -377,19 +382,25 @@ ${items.length?`<div class="q"><div class="qt">받으신 상품</div>${it}</div>
  const close=()=>{el.remove();document.documentElement.style.overflow=''};
  el.querySelector('.x').onclick=close;
  const val={};
- el.querySelectorAll('.ch').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));val[g.dataset.k]=b.textContent}));
+ el.addEventListener('click',e=>{const b=e.target.closest('.ch button');if(!b)return;const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));val[g.dataset.k]=b.textContent});
+ let nrow=1;const add=el.querySelector('.kf-add');if(add)add.onclick=()=>{if(nrow>=3)return;add.insertAdjacentHTML('beforebegin',row(nrow));nrow++;if(nrow>=3)add.remove()};
  const err=el.querySelector('.err'),go=el.querySelector('.go');
  go.onclick=async()=>{
   const h=+el.querySelector('#kf-h').value,w=+el.querySelector('#kf-w').value;
   if(!(h>=130&&h<=220))return err.textContent='키를 숫자로 적어 주세요 (예: 172)';
   if(!(w>=30&&w<=200))return err.textContent='몸무게를 숫자로 적어 주세요 (예: 65)';
   if(!val.body)return err.textContent='체형을 골라 주세요';
-  for(let i=0;i<items.length;i++)if(!val['fit'+i])return err.textContent=`${items[i].nm}의 핏을 골라 주세요`;
+  let its=items.map((x,i)=>({no:x.no,nm:x.nm,sz:x.sz,fit:val['fit'+i]||'',sat:val['sat'+i]||''}));
+  if(PK){its=[];for(let i=0;i<nrow;i++){const no=(el.querySelector('#kf-p'+i)||{}).value||'';
+    if(!no){if(i===0)return err.textContent='받으신 상품을 골라 주세요';continue}
+    if(!val['sz'+i])return err.textContent=`${NM[no]}의 받으신 사이즈를 골라 주세요`;
+    its.push({no,nm:NM[no],sz:val['sz'+i],fit:val['fit'+i]||'',sat:val['sat'+i]||''})}}
+  for(const x of its)if(!x.fit)return err.textContent=`${x.nm}의 핏을 골라 주세요`;
   if(!ENDPOINT||ENDPOINT.indexOf('http')){err.textContent='지금은 준비 중이에요. 잠시 뒤 다시 열어 주세요.';return}
   err.textContent='';go.disabled=true;go.textContent='보내는 중…';
   const data={code,h,w,body:val.body,top:el.querySelector('#kf-ut').value.replace('상의 ',''),bottom:el.querySelector('#kf-ub').value.replace('하의 ',''),comment:el.querySelector('#kf-c').value.trim().slice(0,500),
-   items:items.map((x,i)=>({no:x.no,nm:x.nm,sz:x.sz,fit:val['fit'+i]||'',sat:val['sat'+i]||''})),ua:navigator.userAgent.slice(0,120)};
-  const thanks=()=>{const rv=items[0]?`<a href="/shop_view/?idx=${items[0].no}#kkc-rev">구매평으로도 남기기</a>`:'';
+   items:its,ua:navigator.userAgent.slice(0,120)};
+  const thanks=()=>{const rv=its[0]?`<a href="/shop_view/?idx=${its[0].no}#kkc-rev">구매평으로도 남기기</a>`:'';
    el.querySelector('.w').innerHTML=`<div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div><div class="done"><div class="lab">THANK YOU</div><h1>소중한 이야기 감사합니다</h1><p class="sub">더 좋은 제품과 정확한 사이즈 추천으로 돌려드릴게요.</p>${rv}</div>`;
    el.querySelector('.x').onclick=close};
   const send=()=>fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
