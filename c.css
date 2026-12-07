@@ -566,6 +566,7 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .kb-g .chip.dim{opacity:.4}
 .kkc-root .kb-g .chip small{color:var(--g2);margin-left:4px}
 .kkc-root #kkc-buy .btns{margin-top:var(--sp4)}
+.kkc-root #kkc-buy .btns{grid-template-columns:1fr 1fr}.kkc-root #kkc-buy .btns #kb-buy{grid-column:1/-1}.kkc-root #kkc-buy .btns.no-gift #kb-cart{grid-column:1/-1}
 .kkc-root #kkc-buy .msg.err{display:none}
 .kkc-root #kkc-buy .msg.err.on{display:block}
 .kkc-root #prod_selected_options{margin-top:var(--sp3);font-size:var(--fs-label)}

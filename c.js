@@ -122,7 +122,7 @@
   var base=null;
   function lab(x){return esc(SZ(x.nm))+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
   var sel={};
-  slot.innerHTML='<div class="kb-opts"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns"><a class="btn fill" id="kb-buy">구매하기</a><a class="btn line" id="kb-cart">장바구니</a></div><div class="kb-pay"></div>';
+  slot.innerHTML='<div class="kb-opts"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns"><a class="btn fill" id="kb-buy">구매하기</a><a class="btn line" id="kb-gift">선물하기</a><a class="btn line" id="kb-cart">장바구니</a></div><div class="kb-pay"></div>';
   var ob=slot.querySelector('.kb-opts'),er=slot.querySelector('#kb-err');
   var so=document.getElementById('prod_selected_options');if(so)slot.querySelector('.kb-selw').appendChild(so);
   function rows(){return so?so.querySelectorAll('.opt_block').length:0}
@@ -182,6 +182,9 @@
    ob.querySelectorAll('.chips').forEach(function(c){c.classList.add('field','err')});return true}return false}
   slot.querySelector('#kb-buy').onclick=function(){if(need())return;if(bs&&!bsShown){bsShown=true;bs._set(true);return}nat('_btn_buy')};
   slot.querySelector('#kb-cart').onclick=function(){if(need())return;nat('_btn_cart')};
+  /* 12-07 대표: 선물하기(아임웹 기본 기능) — 장바구니 왼쪽, 같은 크기. 아임웹 선물 버튼 없는 상품은 숨김 */
+  (function(){var g=slot.querySelector('#kb-gift');if(!document.querySelector('._btn_gift')){g.remove();slot.querySelector('.btns').classList.add('no-gift');return}
+   g.onclick=function(){if(need())return;nat('_btn_gift')}})();
   /* 네이버페이 버튼(아임웹이 그린 것)을 구매 버튼 아래로 */
   var pay=slot.querySelector('.kb-pay');
   /* 12-07: 폰에서 네이버페이 버튼이 10초 넘게 늦게 그려지면 못 옮기던 문제 — 그려진 것(여러 개면 내용 있는 것)을 찾을 때까지 계속 지켜봄(최대 60초) */
