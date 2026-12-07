@@ -322,7 +322,7 @@ KK_READY.push(()=>{
 // 답은 구글 Apps Script(ENDPOINT)로 보내 시트에 한 줄씩 쌓임. ENDPOINT 비어 있으면 '준비 중' 안내만(답 버리지 않게 제출 막음).
 KK_READY.push(()=>{
  const q=new URLSearchParams(location.search),code=(q.get('fit')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);if(!code)return;
- const ENDPOINT='';
+ const ENDPOINT='https://script.google.com/macros/s/AKfycbw5zvYE-DWPUQaPS34-7YXuJWm9MzEI-PNss9U9d9vBc5xW5V5D1TB6ZRjBHWahWYo6cg/exec';
  const NM={"1": "브링잇온 긴팔 컴프레션", "24": "라바 로고 긴팔 컴프레션", "26": "넥 심볼 긴팔 컴프레션", "31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "47": "비컴 어 리얼 스포츠 티(태권도)", "50": "100일 캘린더", "55": "스포츠 와플 롱슬리브", "63": "뉴 심볼 티", "69": "프리미엄 양말 세트", "71": "크레도 마크 반팔 컴프레션", "72": "시그니처 로고 백", "73": "시그니처 로고 쇼츠", "77": "스퀘어 자카드 롱슬리브", "78": "스퀘어 자카드 래글런 티(여)", "79": "브링잇온 슬리브리스 티", "80": "시그니처 로고 티", "81": "퍼포먼스 투인원 쇼츠", "82": "베이직 헤어밴드", "83": "불즈아이 긴팔 컴프레션", "84": "시그니처 베이스레이어 쇼츠(여)", "85": "컴뱃클럽 리미티드 티", "88": "리얼 스포츠 후디", "96": "스트릭트 라인 슬리브리스 티", "99": "디파이 후디", "101": "시그니처 로고 조거 팬츠", "102": "에어폼 와플 집업 후디", "103": "에센셜 로고 반팔 컴프레션", "104": "스탠다드 하프넥 반팔 컴프레션", "109": "리얼 스포츠 텐셀 티", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};
  const items=(q.get('p')||'').split('.').map(s=>{const m=s.match(/^(\d+)_([A-Za-z0-9]{1,5})$/);return m?{no:m[1],sz:m[2].toUpperCase().replace(/^XXXL$/,'3XL').replace(/^XXL$/,'2XL'),nm:NM[m[1]]||''}:null}).filter(x=>x&&x.nm).slice(0,6);
  const st=document.createElement('style');st.textContent=`
