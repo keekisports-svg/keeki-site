@@ -956,3 +956,10 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .kb-note.on span{color:var(--g2)}
 .kkc-root .kb-login{text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--navy)}
 .kkc-root .kb-g .chip.x{pointer-events:none}
+.kkc-root .mcc-more{display:none}
+/* 12-08 대표: 모바일 메인 — New & Best 빼기, 컴뱃클럽 지난 회차 2칸 + 아래 '지난 회차 더 보기' → 컴뱃클럽 페이지 */
+@media (max-width:768px){
+.kkc-root:not(.kc-rec) section.rw:not(.rw-all){display:none!important}
+.kkc-root .mcc-v .cc-vol:nth-child(n+3){display:none!important}
+.kkc-root .mcc-more{display:block!important;margin-top:16px;padding:0;border:0!important;font-size:12px;font-weight:400;color:var(--navy);text-align:center;text-decoration:underline;text-underline-offset:3px}
+}
