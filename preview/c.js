@@ -25,7 +25,9 @@
  var SKIN=(P==='/shop_cart'||P==='/shop_mypage'||P==='/shop_payment')?P.slice(1):null;
  var H=document.documentElement;
  var DRW=false;try{DRW=window.top!==window.self&&/[?&]kkd=1/.test(location.search)&&P==='/shop_cart'}catch(e){}
- if(DRW)H.classList.add('kkc-drw');
+ if(DRW){H.classList.add('kkc-drw');
+  /* 12-08: 창 안에서 주문하기 → 로그인 창이 필요하면(비회원) 창 안이 아니라 전체 장바구니 페이지로 옮겨 거기서 주문하기를 다시 누름(카카오 로그인은 창 안에서 막힐 수 있음) */
+  var _lg=setInterval(function(){var m=document.querySelector('#cocoaModal.in,.modal_site_login.in');if(m){clearInterval(_lg);try{window.top.location.href='/shop_cart?kkorder=1'}catch(e){}}},150)}
  function fx(s){return s.split('%%B%%').join(B)}
  function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}
  function won(n){return '₩'+Number(n).toLocaleString('ko-KR')}
@@ -150,7 +152,7 @@
   function lab(x){return esc(SZ(x.nm))+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
   var sel={};
   /* 12-08 대표: 레퍼런스(UVU)처럼 — 구매하기·네이버페이 버튼 없앰, 옵션 고르고 Add to Cart → 오른쪽 장바구니 창. 선물하기는 작게 같은 줄. 함께 사면 좋은 상품은 버튼 위 작은 줄(아임웹은 추가 상품만 따로 담기 불가) */
-  slot.innerHTML='<div class="kb-opts"></div><div class="kb-add"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns kb-row"><a class="btn fill" id="kb-cart">Add to Cart</a><a class="btn line kb-gift" id="kb-gift">선물하기</a></div><p class="kb-paynote">로그인 후 주문하면 회원 등급 혜택이 적용돼요. 네이버페이는 주문서에서 고를 수 있어요.</p>';
+  slot.innerHTML='<div class="kb-opts"></div><div class="kb-add"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns kb-row"><a class="btn fill" id="kb-cart">Add to Cart</a><a class="btn line kb-gift" id="kb-gift">선물하기</a></div><p class="kb-paynote">로그인 후 주문하면 회원 등급 혜택이 적용돼요.<span class="np"><span class="np-m" role="img" aria-label="네이버페이"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 14" width="40" height="14"><circle cx="7" cy="7" r="7" fill="#03C75A"/><path d="M4.2 3.9h2l2.1 3.1V3.9h1.9v6.2H8.3L6.1 7v3.1H4.2z" fill="#fff"/><text x="16.5" y="11" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11.5" fill="#1E1E1E">pay</text></svg></span>네이버페이는 주문서에서 고를 수 있어요.</span></p>';
   var ob=slot.querySelector('.kb-opts'),er=slot.querySelector('#kb-err');
   var so=document.getElementById('prod_selected_options');if(so)slot.querySelector('.kb-selw').appendChild(so);
   function rows(){return so?so.querySelectorAll('.opt_block').length:0}
@@ -478,6 +480,8 @@ KK_READY.push(()=>{
   var busy=false;function fixAll(){if(busy)return;busy=true;try{var c=document.querySelector('fo-shopping-cart')||document.body;won2(c);
    if(SKIN==='shop_payment')payDeco();
    if(SKIN==='shop_cart')try{cartRec()}catch(x){}
+   /* 12-08: 장바구니 창에서 넘어온 경우(?kkorder=1) 주문하기를 한 번 눌러 로그인 창을 띄움 */
+   if(SKIN==='shop_cart'&&!DRW&&/[?&]kkorder=1/.test(location.search)&&!window._kkord){var ob=[].slice.call(document.querySelectorAll('fo-shopping-cart button')).filter(function(x){return /주문하기/.test(x.textContent)})[0];if(ob&&document.querySelector('fo-shopping-cart ul>li')){window._kkord=1;setTimeout(function(){ob.click()},400)}}
 
    if(SKIN==='shop_cart'){cartHd();[].slice.call(document.querySelectorAll('fo-shopping-product-recommendation')).forEach(function(e){var r=e.shadowRoot;if(r&&!r.getElementById('kkc-rs')){var st=document.createElement('style');st.id='kkc-rs';st.textContent=RS;r.appendChild(st)}if(r)recWhite(r)})}
    [].slice.call(document.querySelectorAll('fo-shopping-cart button')).forEach(function(b){var t=b.textContent.replace(/\s+/g,' ').trim(),l=b.getAttribute('aria-label')||'';if(/선물하기/.test(t))b.classList.add('kkc-gift');/* 12-08 대표: 장바구니 네이버페이·바로구매·옵션변경 버튼 숨김(레퍼런스처럼 주문 버튼 하나) */if(/N\s*Pay|네이버페이/i.test(t+l)||b.querySelector('[class*=npay]'))b.classList.add('kkc-npay');if(/^바로구매$/.test(t))b.classList.add('kkc-now');if(/^옵션\/수량 변경$/.test(t))b.classList.add('kkc-chg')})}finally{busy=false}}
