@@ -809,8 +809,8 @@ html.kkc-s #shop_cart_list,html.kkc-s .shop-content.cart{background:#fff!importa
 /* 12-06 대표: 장바구니 네이버페이 아래 문구 = 원래 쓰던 멤버십 안내(바닥 코드 MEMBERSHIP NOTE와 같은 뜻, 장바구니용) */
 html.kkc-s fo-shopping-cart aside p.text-center{font-size:0!important;line-height:0!important;text-align:left!important;border-top:var(--line) solid var(--g4);padding-top:14px;margin-top:4px}
 html.kkc-s fo-shopping-cart aside p.text-center br{display:none}
-html.kkc-s fo-shopping-cart aside p.text-center:before{content:"Membership Note";display:block;font-size:11px;line-height:1.4;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);font-weight:500;margin-bottom:6px}
-html.kkc-s fo-shopping-cart aside p.text-center:after{content:"장바구니의 네이버페이 버튼으로 구매하면 비회원 주문으로 처리돼 회원 등급·혜택에 반영되지 않아요. 등급 혜택을 받으려면 로그인 후 주문하기 → 주문서에서 결제해 주세요(주문서에서도 네이버페이를 고를 수 있어요).";display:block;font-size:12px;line-height:1.65;color:var(--g2);word-break:keep-all}
+html.kkc-s fo-shopping-cart aside p.text-center:before{content:"로그인 후 주문하면 회원 등급 혜택이 적용돼요."!important;display:block!important;font-size:12px!important;line-height:20px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:var(--g2)!important;margin:0!important;text-align:center}
+html.kkc-s fo-shopping-cart aside p.text-center:after{content:"네이버페이는 주문서에서 고를 수 있어요."!important;display:block;font-size:12px!important;line-height:20px!important;font-weight:400!important;color:var(--g2)!important;text-align:center;padding-left:39px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2014%22%20width%3D%2234%22%20height%3D%2214%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%227%22%20r%3D%226.5%22%20fill%3D%22%2303C75A%22/%3E%3Cpath%20d%3D%22M3.9%204.1h1.8l1.9%202.8V4.1h1.7v5.8H7.6L5.6%207.1v2.8H3.9z%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2215%22%20y%3D%2210.2%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2210.5%22%20fill%3D%22%231E1E1E%22%3Epay%3C/text%3E%3C/svg%3E") no-repeat left center/34px 14px;width:max-content;margin:0 auto}
 /* 장바구니·주문서: 아임웹 바닥글은 메뉴만 숨기고 사업자 정보(법적 표시)는 남김 */
 html.kkc-s #doz_footer_wrap{display:block!important;background:#fff}
 html.kkc-s #doz_footer_wrap #doz_footer,html.kkc-s #doz_footer_wrap .footer-section,html.kkc-s #doz_footer_wrap .inside{background:#fff!important;border-top:var(--line) solid var(--g5)}
@@ -879,9 +879,11 @@ html.kkc-s button.kc-paybtn{background:var(--navy)!important;color:var(--point)!
 .kkc-root #kkc-buy .btns.kb-row #kb-cart{grid-column:auto}
 .kkc-root #kkc-buy .btn{height:var(--btn-h);font-size:12px}
 .kkc-root #kkc-buy .kb-gift{font-size:12px;letter-spacing:0}
-.kkc-root #kkc-buy .kb-paynote{margin:10px 0 0;font-size:12px;line-height:1.34;color:var(--g3);text-align:center;word-break:keep-all}
-.kkc-root #kkc-buy .kb-paynote .np{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;color:var(--g2)}
-.kkc-root #kkc-buy .kb-paynote .np-m{display:inline-flex;line-height:0}
+.kkc-root #kkc-buy .kb-paynote{margin:14px 0 0;text-align:center}
+.kkc-root #kkc-buy .kb-paynote p{margin:0;font-size:12px;line-height:20px;color:var(--g2);font-weight:400;letter-spacing:0;word-break:keep-all}
+.kkc-root #kkc-buy .kb-paynote .np{display:flex;align-items:center;justify-content:center;gap:5px;height:20px}
+.kkc-root #kkc-buy .kb-paynote .np-m{display:block;height:14px;line-height:0}
+.kkc-root #kkc-buy .kb-paynote .np-m svg{display:block}
 .kkc-root #kkc-buy.kb-pre .kb-paynote,.kkc-root #kkc-buy.kb-pre .kb-add{display:none!important}
 .kkc-root .kb-pay,.kkc-root .kk-npay-note{display:none!important}
 /* 함께 사면 좋은 상품: 줄 없이 작은 글자 */
@@ -950,4 +952,4 @@ html.kkc-s fo-shopping-cart aside .clay-label-large-bold{font-size:12px!importan
 html.kkc-s fo-shopping-cart .cart-order-button--primary,html.kkc-s fo-shopping-cart aside button{height:45px!important;font-size:12px!important;letter-spacing:.05em}
 html.kkc-s fo-shopping-cart aside p.text-center:before{content:"로그인 후 주문하면 회원 등급 혜택이 적용돼요."!important;display:block!important;font-size:12px!important;line-height:1.34!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:var(--g3)!important;margin:0 0 6px!important;text-align:center}
 html.kkc-s fo-shopping-cart aside p.text-center:after{content:"네이버페이는 주문서에서 고를 수 있어요."!important;display:block;font-size:12px!important;line-height:16px!important;color:var(--g2)!important;text-align:center;padding-left:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2014%22%20width%3D%2240%22%20height%3D%2214%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%227%22%20fill%3D%22%2303C75A%22/%3E%3Cpath%20d%3D%22M4.2%203.9h2l2.1%203.1V3.9h1.9v6.2H8.3L6.1%207v3.1H4.2z%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2216.5%22%20y%3D%2211%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2211.5%22%20fill%3D%22%231E1E1E%22%3Epay%3C/text%3E%3C/svg%3E") no-repeat left center/40px 14px;width:max-content;margin:0 auto}
-html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;border-top:0!important}
+html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;border-top:0!important;padding-top:0!important;margin-top:6px!important}
