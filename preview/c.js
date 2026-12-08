@@ -179,6 +179,9 @@
   ob.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.kb-sf');if(!a)return;e.preventDefault();var b=document.querySelector('.kk-sf-btn');if(b){b.click();setTimeout(sfFix,200);setTimeout(sfFix,800)}});
   function draw(){
    var gs=groups().filter(isReq);ob.innerHTML='';
+   /* 12-08 대표: 등급 제한 상품(아임웹 Limited 카테고리, 예: 컴뱃클럽 리미티드 티) — 권한 없으면 아임웹이 옵션을 막음(blocked). '먼저 골라 주세요' 대신 이유를 보여 줌 */
+   if(BLK()){var w0=document.createElement('div');w0.className='kb-g';var f=its(gs[0]);
+    w0.innerHTML='<div class="lab"><span class="caps">'+esc(title(gs[0]))+'</span></div><div class="chips">'+f.map(function(x){return '<a class="chip x">'+esc(SZ(x.nm))+'</a>'}).join('')+'</div><p class="kb-note on"><span>'+BLKMSG()+'</span></p>';ob.appendChild(w0);return}
    gs.forEach(function(g,gi){var all=its(g),a=all.filter(function(x){return x.el||x.x});var w=document.createElement('div');w.className='kb-g';
     var virt=false;if(!a.length&&gi===1&&PRE){virt=true;a=PRE.sizes.map(function(z){return {nm:z,v:1,x:soldAll(z),pr:null,left:0}})}
     w.innerHTML='<div class="lab"><span class="caps">'+esc(title(g))+(/사이즈|size/i.test(title(g))&&document.querySelector('.kk-sf-btn')?'<a class="kb-sf" role="button">Size Finder</a>':'')+'</span><span class="muted">'+(sel[gi]?esc(SZ(sel[gi])):(virt&&pend?esc(SZ(pend)):''))+'</span></div><div class="chips"></div><p class="kb-note"></p>';
@@ -209,9 +212,12 @@
     function sync(){var v=on();bt.textContent=v?'Added':'Add';bt.classList.toggle('on',v)}
     bt.onclick=function(){if(on())return;x.el.click();setTimeout(sync,350)};
     if(so)new MutationObserver(sync).observe(so,{childList:true,subtree:true});ul.appendChild(li)})})();
+  var _blk=null;function BLK(){if(_blk===null){var sc=[].slice.call(document.scripts).map(function(e){return e.textContent}).join('');_blk=/"is_price_view_permission"\s*:\s*false/.test(sc)}return _blk&&groups().filter(isReq).length>0}
+  function BLKMSG(){var li=/memberCode\s*:\s*"[^"]+"/.test([].slice.call(document.scripts).map(function(e){return e.textContent}).join(''));return li?'일정 등급 이상 회원만 구매할 수 있는 상품이에요.':'일정 등급 이상 회원만 구매할 수 있는 상품이에요. <a class="kb-login" role="button">로그인</a> 후 확인해 주세요.'}
+  slot.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.kb-login');if(!a)return;e.preventDefault();var l=document.querySelector('a[onclick*="openLogin"]');if(l)l.click()});
   function mainRows(){return so?[].slice.call(so.querySelectorAll('.opt_block')).filter(function(o){return !o.classList.contains('total')&&!ADDN.some(function(n){return o.textContent.indexOf(n)>-1})}).length:0}
   function nat(c){var b=document.querySelector('.buy_btns.holder.pc .'+c)||document.querySelector('.'+c);if(b)b.click()}
-  function need(){var gs=groups().filter(isReq);if(gs.length&&!mainRows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'')+' 옵션을 골라 주세요';er.classList.add('on');
+  function need(){if(BLK())return true;var gs=groups().filter(isReq);if(gs.length&&!mainRows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'')+' 옵션을 골라 주세요';er.classList.add('on');
    ob.querySelectorAll('.chips').forEach(function(c){c.classList.add('field','err')});return true}return false}
   /* 12-08: 담기 → 아임웹 '장바구니에 담았습니다' 창이 뜨면(=담김 확인) 그 창은 닫고 오른쪽 장바구니 창을 엶. 다른 경고(재고 등)는 그대로 보임 */
   slot.querySelector('#kb-cart').onclick=function(){if(need())return;var t0=Date.now();nat('_btn_cart');
