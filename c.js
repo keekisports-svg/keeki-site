@@ -24,6 +24,10 @@
  if(P==='/combatclub'&&!/[?&]idx=/.test(location.search))PAGE='combat';
  var SKIN=(P==='/shop_cart'||P==='/shop_mypage'||P==='/shop_payment')?P.slice(1):null;
  var H=document.documentElement;
+ var DRW=false;try{DRW=window.top!==window.self&&/[?&]kkd=1/.test(location.search)&&P==='/shop_cart'}catch(e){}
+ if(DRW){H.classList.add('kkc-drw');
+  /* 12-08: 창 안에서 주문하기 → 로그인 창이 필요하면(비회원) 창 안이 아니라 전체 장바구니 페이지로 옮겨 거기서 주문하기를 다시 누름(카카오 로그인은 창 안에서 막힐 수 있음) */
+  var _lg=setInterval(function(){var m=document.querySelector('#cocoaModal.in,.modal_site_login.in');if(m){clearInterval(_lg);try{window.top.location.href='/shop_cart?kkorder=1'}catch(e){}}},150)}
  function fx(s){return s.split('%%B%%').join(B)}
  function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f()}
  function won(n){return '₩'+Number(n).toLocaleString('ko-KR')}
@@ -111,6 +115,24 @@
    t.addEventListener('click',function(e){if(mode===1){e.preventDefault();e.stopPropagation()}},true);
   });
  }
+ /* 12-08 대표: 장바구니 창(레퍼런스 UVU처럼 오른쪽에서 열림). 안은 아임웹 장바구니 페이지를 그대로 띄움(수량·삭제·주문은 아임웹 기능) — 주문·상품 등 다른 페이지로 가면 창 대신 전체 화면으로 이동 */
+ var BG=null;
+ function bagN(){try{var d=BG.querySelector('iframe').contentDocument,c=d&&d.querySelector('fo-shopping-cart');return c?c.querySelectorAll('ul>li').length:null}catch(e){return null}}
+ function bag(o){
+  if(!BG){BG=document.createElement('div');BG.className='kkc-root kkc-bag';BG.setAttribute('aria-hidden','true');
+   BG.innerHTML='<div class="bg-bg"></div><div class="bg-p" role="dialog" aria-label="장바구니"><div class="bg-h"><span>My Bag <span class="bg-n"></span></span><a class="bg-x" role="button" aria-label="닫기"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.2" fill="none"/></svg></a></div><div class="bg-w"><iframe class="bg-f" title="장바구니"></iframe><span class="bg-ld">Loading</span></div></div>';
+   document.body.appendChild(BG);
+   BG.querySelector('.bg-bg').onclick=BG.querySelector('.bg-x').onclick=function(){bag(false)};
+   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&BG.classList.contains('on'))bag(false)});
+   var f=BG.querySelector('iframe');
+   f.addEventListener('load',function(){var l;try{l=f.contentWindow.location}catch(e){return}
+    if(!l||l.href==='about:blank')return;
+    if((l.pathname.replace(/\/+$/,'')||'/')!=='/shop_cart'){location.href=l.href;return}
+    BG.classList.add('ld');var k=0;(function cn(){var n=bagN();if(n!=null){BG.querySelector('.bg-n').textContent='('+n+')';[].slice.call(document.querySelectorAll('.cc')).forEach(function(e){e.textContent=n})}if(++k<20)setTimeout(cn,500)})()})}
+  var f=BG.querySelector('iframe');
+  if(o){BG.classList.remove('ld');BG.querySelector('.bg-n').textContent='';f.src='/shop_cart?kkd=1';BG.classList.add('on');H.classList.add('kkc-bagon');BG.setAttribute('aria-hidden','false');H.style.overflow='hidden'}
+  else{var n=bagN();BG.classList.remove('on');H.classList.remove('kkc-bagon');BG.setAttribute('aria-hidden','true');H.style.overflow='';if(n!=null)[].slice.call(document.querySelectorAll('.cc')).forEach(function(e){e.textContent=n})}
+ }
  /* ── 상세: 아임웹 옵션·구매 기능을 새 디자인 버튼으로 움직임(주문·결제·네이버페이는 아임웹 그대로) ── */
  function pdBuy(root){
   var slot=root.querySelector('#kkc-buy');if(!slot)return;
@@ -129,7 +151,8 @@
   var base=null;
   function lab(x){return esc(SZ(x.nm))+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
   var sel={};
-  slot.innerHTML='<div class="kb-opts"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns"><a class="btn fill" id="kb-buy">구매하기</a><a class="btn line" id="kb-gift">선물하기</a><a class="btn line" id="kb-cart">장바구니</a></div><div class="kb-pay"></div>';
+  /* 12-08 대표: 레퍼런스(UVU)처럼 — 구매하기·네이버페이 버튼 없앰, 옵션 고르고 Add to Cart → 오른쪽 장바구니 창. 선물하기는 작게 같은 줄. 함께 사면 좋은 상품은 버튼 위 작은 줄(아임웹은 추가 상품만 따로 담기 불가) */
+  slot.innerHTML='<div class="kb-opts"></div><div class="kb-add"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns kb-row"><a class="btn fill" id="kb-cart">Add to Cart</a><a class="btn line kb-gift" id="kb-gift">선물하기</a></div><div class="kb-paynote"><p>로그인 후 주문하면 회원 등급 혜택이 적용돼요.</p><p class="np"><span class="np-m" role="img" aria-label="네이버페이"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 14" width="34" height="14"><circle cx="6.5" cy="7" r="6.5" fill="#03C75A"/><path d="M3.9 4.1h1.8l1.9 2.8V4.1h1.7v5.8H7.6L5.6 7.1v2.8H3.9z" fill="#fff"/><text x="15" y="10.2" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="10.5" fill="#1E1E1E">pay</text></svg></span><span>네이버페이는 주문서에서 고를 수 있어요.</span></p></div>';
   var ob=slot.querySelector('.kb-opts'),er=slot.querySelector('#kb-err');
   var so=document.getElementById('prod_selected_options');if(so)slot.querySelector('.kb-selw').appendChild(so);
   function rows(){return so?so.querySelectorAll('.opt_block').length:0}
@@ -170,25 +193,29 @@
       setTimeout(function(){if(rows()>before)sel={};draw();if(gi===0&&pend!=null)setTimeout(function(){pickPend(1)},250)},350)};cw.appendChild(c)});
     ob.appendChild(w)});
   }
-  /* 함께 사면 좋은 상품(선택 옵션) → 구매하기 누르면 아래에서 올라오는 창 */
-  var og=groups().filter(function(g){return !isReq(g)}),bs=null,bsShown=false;
-  if(og.length){bs=document.createElement('div');bs.className='bs';bs.setAttribute('aria-hidden','true');
-   bs.innerHTML='<div class="bs-bg"></div><div class="bs-p" role="dialog" aria-label="함께 구매하기"><div class="bs-h"><span class="lab">Add On</span><b>Goes Well With</b><small>함께 구매하면 좋아요</small><a class="bs-x" aria-label="닫기">Close</a></div><ul class="bs-l"></ul><a class="btn fill" id="bs-go">구매 계속하기</a><a class="bs-skip">이 상품만 구매하기</a></div>';
-   var ul=bs.querySelector('.bs-l');
-   og.forEach(function(g){its(g).filter(function(x){return x.el&&!x.x}).forEach(function(x){var li=document.createElement('li');
-    li.innerHTML='<span><b>'+esc(x.nm)+'</b><i>'+esc(title(g))+'</i></span>'+(x.pr!=null?'<em>'+won(x.pr)+'</em>':'')+'<a class="bs-a">Add</a>';
-    li.querySelector('.bs-a').onclick=function(){if(this.classList.contains('on'))return;x.el.click();this.classList.add('on');this.textContent='Added'};ul.appendChild(li)})});
-   slot.appendChild(bs);
-   var set=function(o){bs.classList.toggle('on',o);bs.setAttribute('aria-hidden',!o);H.style.overflow=o?'hidden':''};
-   bs.querySelector('.bs-bg').onclick=bs.querySelector('.bs-x').onclick=function(){set(false)};
-   bs.querySelector('#bs-go').onclick=bs.querySelector('.bs-skip').onclick=function(){set(false);nat('_btn_buy')};
-   var bw=document.createElement('div');bw.className='kkc-root kkc-bsw';bw.appendChild(bs);document.body.appendChild(bw);
-   bs._set=set}
+  /* 함께 사면 좋은 상품(선택 옵션) — 12-08: 버튼 위 작은 줄. ADD 누르면 아임웹 선택 옵션에 들어가 본 상품과 함께 담김 */
+  var og=groups().filter(function(g){return !isReq(g)}),ADDN=[];
+  (function(){var w=slot.querySelector('.kb-add');var L=[];
+   og.forEach(function(g){its(g).filter(function(x){return x.el&&!x.x}).forEach(function(x){L.push([g,x])})});
+   if(!L.length){w.remove();return}
+   w.innerHTML='<div class="lab"><span class="caps">Goes Well With</span></div><ul></ul>';var ul=w.querySelector('ul');
+   L.forEach(function(gx){var g=gx[0],x=gx[1],nm=title(g);ADDN.push(nm);var li=document.createElement('li');
+    li.innerHTML='<span class="n">'+esc(nm)+(x.nm&&x.nm!==nm?' <i>'+esc(x.nm)+'</i>':'')+'</span>'+(x.pr!=null?'<span class="p">'+won(x.pr)+'</span>':'')+'<a class="a" role="button">Add</a>';
+    var bt=li.querySelector('.a');
+    function on(){return so&&[].slice.call(so.querySelectorAll('.opt_block')).some(function(o){return o.textContent.indexOf(nm)>-1})}
+    function sync(){var v=on();bt.textContent=v?'Added':'Add';bt.classList.toggle('on',v)}
+    bt.onclick=function(){if(on())return;x.el.click();setTimeout(sync,350)};
+    if(so)new MutationObserver(sync).observe(so,{childList:true,subtree:true});ul.appendChild(li)})})();
+  function mainRows(){return so?[].slice.call(so.querySelectorAll('.opt_block')).filter(function(o){return !o.classList.contains('total')&&!ADDN.some(function(n){return o.textContent.indexOf(n)>-1})}).length:0}
   function nat(c){var b=document.querySelector('.buy_btns.holder.pc .'+c)||document.querySelector('.'+c);if(b)b.click()}
-  function need(){var gs=groups().filter(isReq);if(gs.length&&!rows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'')+' 옵션을 골라 주세요';er.classList.add('on');
+  function need(){var gs=groups().filter(isReq);if(gs.length&&!mainRows()){er.textContent=(title(gs[Object.keys(sel).length]||gs[0])||'')+' 옵션을 골라 주세요';er.classList.add('on');
    ob.querySelectorAll('.chips').forEach(function(c){c.classList.add('field','err')});return true}return false}
-  slot.querySelector('#kb-buy').onclick=function(){if(need())return;if(bs&&!bsShown){bsShown=true;bs._set(true);return}nat('_btn_buy')};
-  slot.querySelector('#kb-cart').onclick=function(){if(need())return;nat('_btn_cart')};
+  /* 12-08: 담기 → 아임웹 '장바구니에 담았습니다' 창이 뜨면(=담김 확인) 그 창은 닫고 오른쪽 장바구니 창을 엶. 다른 경고(재고 등)는 그대로 보임 */
+  slot.querySelector('#kb-cart').onclick=function(){if(need())return;var t0=Date.now();nat('_btn_cart');
+   (function wt(){var m=document.getElementById('shop_detail_add_cart_alarm');
+    if(m&&(m.classList.contains('in')||getComputedStyle(m).display==='block')){var c=[].slice.call(m.querySelectorAll('a,button')).filter(function(e){return /계속/.test(e.textContent)})[0];if(c)c.click();
+     setTimeout(function(){document.body.classList.remove('modal-open');[].slice.call(document.querySelectorAll('.modal-backdrop')).forEach(function(e){e.remove()});cartCount(document);bag(true)},150);return}
+    if(Date.now()-t0<8000)setTimeout(wt,120)})()};
   /* 12-07 대표: 선물하기(아임웹 기본 기능) — 장바구니 왼쪽, 같은 크기. 아임웹 선물 버튼 없는 상품은 숨김 */
   (function(){var g=slot.querySelector('#kb-gift');if(!document.querySelector('._btn_gift')){g.remove();slot.querySelector('.btns').classList.add('no-gift');return}
    g.onclick=function(){if(need())return;nat('_btn_gift')}})();
@@ -197,15 +224,7 @@
    slot.classList.add('kb-pre');var bt=slot.querySelector('.btns');bt.className='btns pre';
    bt.innerHTML='<p class="kb-pre-t"><span class="caps">Coming Soon</span>발매 전 상품이에요. 알림을 신청하시면 발매될 때 알려 드려요.</p><a class="btn fill" id="kb-noti">발매 알림 받기</a><p class="pt-note">회원 로그인 후 신청할 수 있어요.</p>';
    bt.querySelector('#kb-noti').onclick=function(){on.click();[300,1000,2500].forEach(function(t){setTimeout(liftModals,t)})}})();
-  /* 네이버페이 버튼(아임웹이 그린 것)을 구매 버튼 아래로 */
-  var pay=slot.querySelector('.kb-pay');
-  /* 12-07: 폰에서 네이버페이 버튼이 10초 넘게 늦게 그려지면 못 옮기던 문제 — 그려진 것(여러 개면 내용 있는 것)을 찾을 때까지 계속 지켜봄(최대 60초) */
-  function filled(sp){return !!(sp&&sp.querySelector('.npay_storebtn_bx,iframe,a,table'))}
-  function movePay(){if([].slice.call(pay.querySelectorAll('._social_pay')).some(filled))return true;
-   var sp=[].slice.call(document.querySelectorAll('._social_pay')).filter(function(e){return !pay.contains(e)&&filled(e)})[0];
-   if(sp){[].slice.call(pay.querySelectorAll('._social_pay')).forEach(function(e){e.remove()});pay.appendChild(sp);return true}return false}
-  if(!movePay()){var t0=Date.now(),mo=new MutationObserver(function(){if(movePay()||Date.now()-t0>60000){mo.disconnect();clearInterval(iv)}});mo.observe(document.body,{childList:true,subtree:true});
-   var iv=setInterval(function(){if(movePay()||Date.now()-t0>60000){clearInterval(iv);mo.disconnect()}},500)}
+  /* 12-08 대표: 상세 네이버페이 버튼 없앰(아임웹 영역은 숨겨진 채로 둠 — 주문서에서 네이버페이 선택 가능) */
   /* 가격(실시간) */
   live(function(m){var d=m&&m[PIDX],pe=root.querySelector('.pd .price');if(!pe)return;
    if(!d)return;base=d.price;
@@ -461,9 +480,11 @@ KK_READY.push(()=>{
   var busy=false;function fixAll(){if(busy)return;busy=true;try{var c=document.querySelector('fo-shopping-cart')||document.body;won2(c);
    if(SKIN==='shop_payment')payDeco();
    if(SKIN==='shop_cart')try{cartRec()}catch(x){}
+   /* 12-08: 장바구니 창에서 넘어온 경우(?kkorder=1) 주문하기를 한 번 눌러 로그인 창을 띄움 */
+   if(SKIN==='shop_cart'&&!DRW&&/[?&]kkorder=1/.test(location.search)&&!window._kkord){var ob=[].slice.call(document.querySelectorAll('fo-shopping-cart button')).filter(function(x){return /주문하기/.test(x.textContent)})[0];if(ob&&document.querySelector('fo-shopping-cart ul>li')){window._kkord=1;setTimeout(function(){ob.click()},400)}}
 
    if(SKIN==='shop_cart'){cartHd();[].slice.call(document.querySelectorAll('fo-shopping-product-recommendation')).forEach(function(e){var r=e.shadowRoot;if(r&&!r.getElementById('kkc-rs')){var st=document.createElement('style');st.id='kkc-rs';st.textContent=RS;r.appendChild(st)}if(r)recWhite(r)})}
-   [].slice.call(document.querySelectorAll('fo-shopping-cart button')).forEach(function(b){if(/선물하기/.test(b.textContent))b.classList.add('kkc-gift')})}finally{busy=false}}
+   [].slice.call(document.querySelectorAll('fo-shopping-cart button')).forEach(function(b){var t=b.textContent.replace(/\s+/g,' ').trim(),l=b.getAttribute('aria-label')||'';if(/선물하기/.test(t))b.classList.add('kkc-gift');/* 12-08 대표: 장바구니 네이버페이·바로구매·옵션변경 버튼 숨김(레퍼런스처럼 주문 버튼 하나) */if(/N\s*Pay|네이버페이/i.test(t+l)||b.querySelector('[class*=npay]'))b.classList.add('kkc-npay');if(/^바로구매$/.test(t))b.classList.add('kkc-now');if(/^옵션\/수량 변경$/.test(t))b.classList.add('kkc-chg')})}finally{busy=false}}
   fixAll();new MutationObserver(function(){fixAll()}).observe(document.body,{childList:true,subtree:true,characterData:true});[1500,4000,8000].forEach(function(t){setTimeout(fixAll,t)});
  }
  function biz(host){var sec=[].slice.call(document.querySelectorAll('[doz_type=section]')).filter(function(e){return !e.closest('.kkc-root')&&/사업자|상호/.test(e.textContent)}).pop();

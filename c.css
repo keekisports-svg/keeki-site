@@ -809,8 +809,8 @@ html.kkc-s #shop_cart_list,html.kkc-s .shop-content.cart{background:#fff!importa
 /* 12-06 대표: 장바구니 네이버페이 아래 문구 = 원래 쓰던 멤버십 안내(바닥 코드 MEMBERSHIP NOTE와 같은 뜻, 장바구니용) */
 html.kkc-s fo-shopping-cart aside p.text-center{font-size:0!important;line-height:0!important;text-align:left!important;border-top:var(--line) solid var(--g4);padding-top:14px;margin-top:4px}
 html.kkc-s fo-shopping-cart aside p.text-center br{display:none}
-html.kkc-s fo-shopping-cart aside p.text-center:before{content:"Membership Note";display:block;font-size:11px;line-height:1.4;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--navy);font-weight:500;margin-bottom:6px}
-html.kkc-s fo-shopping-cart aside p.text-center:after{content:"장바구니의 네이버페이 버튼으로 구매하면 비회원 주문으로 처리돼 회원 등급·혜택에 반영되지 않아요. 등급 혜택을 받으려면 로그인 후 주문하기 → 주문서에서 결제해 주세요(주문서에서도 네이버페이를 고를 수 있어요).";display:block;font-size:12px;line-height:1.65;color:var(--g2);word-break:keep-all}
+html.kkc-s fo-shopping-cart aside p.text-center:before{content:"로그인 후 주문하면 회원 등급 혜택이 적용돼요."!important;display:block!important;font-size:12px!important;line-height:20px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:var(--g2)!important;margin:0!important;text-align:center}
+html.kkc-s fo-shopping-cart aside p.text-center:after{content:"네이버페이는 주문서에서 고를 수 있어요."!important;display:block;font-size:12px!important;line-height:20px!important;font-weight:400!important;color:var(--g2)!important;text-align:center;padding-left:39px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2014%22%20width%3D%2234%22%20height%3D%2214%22%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%227%22%20r%3D%226.5%22%20fill%3D%22%2303C75A%22/%3E%3Cpath%20d%3D%22M3.9%204.1h1.8l1.9%202.8V4.1h1.7v5.8H7.6L5.6%207.1v2.8H3.9z%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2215%22%20y%3D%2210.2%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2210.5%22%20fill%3D%22%231E1E1E%22%3Epay%3C/text%3E%3C/svg%3E") no-repeat left center/34px 14px;width:max-content;margin:0 auto}
 /* 장바구니·주문서: 아임웹 바닥글은 메뉴만 숨기고 사업자 정보(법적 표시)는 남김 */
 html.kkc-s #doz_footer_wrap{display:block!important;background:#fff}
 html.kkc-s #doz_footer_wrap #doz_footer,html.kkc-s #doz_footer_wrap .footer-section,html.kkc-s #doz_footer_wrap .inside{background:#fff!important;border-top:var(--line) solid var(--g5)}
@@ -845,3 +845,111 @@ html.kkc-s #oms-shop-payment fieldset label{padding:6px 0}
 html.kkc-s .kc-paybar{background:#fff!important;border-top:var(--line) solid var(--g4)}
 html.kkc-s .kc-paybar,html.kkc-s .kc-paybar *{font-family:var(--f-body)!important}
 html.kkc-s button.kc-paybtn{background:var(--navy)!important;color:var(--point)!important;border-radius:0!important;height:54px!important;font-size:14px!important;font-weight:500!important;letter-spacing:.06em}
+
+/* ══ 12-08 대표: 레퍼런스(UVU) 재실측 반영 — 전 메뉴 같은 글자 설정 (실측: KEEKi/01_브랜드/자사몰디자인개편/레퍼런스재실측_20261208) ══
+   UVU 모바일·PC: 글자 12px · 행간 16px(1.33) · 자간 0(버튼·탭만 .05em) · 굵기 400 · 버튼 높이 45px(PC 60px) · 상세 첫 사진 화면 폭 4:5, 제품이 폭의 약 67% */
+:root{--fs-label:12px;--fs-body:12px;--fs-price:12px;--fs-name:12px;--lh-body:1.34;--lh-small:1.34;--lh-name-en:1.34;--lh-name-ko:1.34;--ls-caps:0;--ls-name:0;--ls-chip:0;--w-strong:400;--ko-name-ratio:1;--btn-h:45px}
+@media (min-width:769px){:root{--fs-label:12px;--fs-body:12px;--fs-price:12px;--fs-name:12px;--btn-h:56px}}
+.kkc-root{font-size:12px;line-height:1.34;letter-spacing:0}
+.kkc-root .btn{letter-spacing:.05em;font-weight:400}
+.kkc-root .nm-en{font-size:12px!important;line-height:1.34!important;letter-spacing:0!important}
+.kkc-root .nm-ko{font-family:var(--f-body)!important;font-weight:400!important;font-size:12px!important;line-height:1.34!important;color:var(--g3)!important;margin-top:0!important}
+#kkc-page h1.nm-en{font-size:12px!important;line-height:1.34!important}
+.kkc-root .pd .price{font-size:12px!important;font-weight:400!important}
+/* 상세 첫 화면: 경로 줄 없앰, 이름 줄 오른쪽 끝에 가격(UVU) */
+.kkc-root .pd .info{position:relative}
+.kkc-root .pd .info>.crumb{display:none}
+.kkc-root .pd .info>h1.nm-en{padding-right:96px}
+.kkc-root .pd .info>.price{position:absolute;top:var(--sp4);right:var(--page-pad);margin:0!important}
+@media (min-width:769px){.kkc-root .pd .info>.price{top:var(--sp7)}}
+/* 상세 사진: 1.18배 확대 → 0.93배(제품이 화면 폭의 약 67% = UVU 실측과 같게) */
+.kkc-root .pd .gal img{transform:scale(.93)!important}
+.kkc-root .pd .gal figure.lf img{transform:none!important}
+/* 옵션 칩: 상자 없이 글자만, 고른 것만 옅은 바탕(UVU) */
+.kkc-root .kb-g{margin-top:16px}
+.kkc-root .kb-g .lab{font-size:12px;margin-bottom:6px;color:var(--g2)}
+.kkc-root .kb-g .lab .caps{letter-spacing:0}
+.kkc-root .kb-g .chips{gap:2px}
+.kkc-root .chip{height:30px;min-width:36px;padding:0 8px;border:0!important;font-size:12px;line-height:18px;color:var(--navy)}
+.kkc-root .chip.on{background:var(--g5)!important;color:var(--navy)!important}
+.kkc-root .kb-g .chip.x{opacity:.35}
+/* 구매 줄: Add to Cart(넓게) + 선물하기(작게) 한 줄 */
+.kkc-root #kkc-buy .btns.kb-row{display:grid;grid-template-columns:1fr 96px;gap:6px;margin-top:20px}
+.kkc-root #kkc-buy .btns.kb-row.no-gift{grid-template-columns:1fr}
+.kkc-root #kkc-buy .btns.kb-row #kb-cart{grid-column:auto}
+.kkc-root #kkc-buy .btn{height:var(--btn-h);font-size:12px}
+.kkc-root #kkc-buy .kb-gift{font-size:12px;letter-spacing:0}
+.kkc-root #kkc-buy .kb-paynote{margin:14px 0 0;text-align:center}
+.kkc-root #kkc-buy .kb-paynote p{margin:0;font-size:12px;line-height:20px;color:var(--g2);font-weight:400;letter-spacing:0;word-break:keep-all}
+.kkc-root #kkc-buy .kb-paynote .np{display:flex;align-items:center;justify-content:center;gap:5px;height:20px}
+.kkc-root #kkc-buy .kb-paynote .np-m{display:block;height:14px;line-height:0}
+.kkc-root #kkc-buy .kb-paynote .np-m svg{display:block}
+.kkc-root #kkc-buy.kb-pre .kb-paynote,.kkc-root #kkc-buy.kb-pre .kb-add{display:none!important}
+.kkc-root .kb-pay,.kkc-root .kk-npay-note{display:none!important}
+/* 함께 사면 좋은 상품: 줄 없이 작은 글자 */
+.kkc-root .kb-add{margin-top:16px}
+.kkc-root .kb-add .lab{font-size:12px;color:var(--g2);margin-bottom:6px}
+.kkc-root .kb-add ul{list-style:none;margin:0;padding:0}
+.kkc-root .kb-add li{display:flex;align-items:center;gap:10px;padding:3px 0;font-size:12px}
+.kkc-root .kb-add li .n{flex:1;color:var(--navy)}
+.kkc-root .kb-add li .n i{font-style:normal;color:var(--g3)}
+.kkc-root .kb-add li .p{color:var(--g2)}
+.kkc-root .kb-add li .a{min-width:52px;text-align:right;text-transform:uppercase;letter-spacing:.05em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--navy)}
+.kkc-root .kb-add li .a.on{text-decoration:none;color:var(--g3);cursor:default}
+/* 고른 옵션 칸: 줄 대신 여백 */
+.kkc-root #prod_selected_options .opt_block{border-top:0!important;padding:8px 0!important}
+.kkc-root #prod_selected_options .opt_block.total{border-top:0!important;padding-top:8px!important}
+.kkc-root #prod_selected_options .total_price{font-size:12px!important;font-weight:400!important}
+/* 상품 정보 탭: 본문 13px·행간 1.5(대표 12-08), 줄 나눔 없앰, 목록 기호 = 동그라미 */
+.kkc-root .ptabs a{font-size:12px!important;letter-spacing:.05em!important}
+.kkc-root .pt-pane{font-size:13px;line-height:1.5}
+.kkc-root .pt-rows{border-top:0!important;grid-template-columns:64px 1fr;row-gap:2px}
+.kkc-root .pt-rows dt,.kkc-root .pt-rows dd{border-bottom:0!important;padding:3px 0!important}
+.kkc-root .pt-rows dt{font-weight:400!important;font-family:var(--f-body)!important;font-size:12px!important;letter-spacing:0!important;color:var(--g3)!important}
+.kkc-root .pt-rows dd{font-size:13px!important;line-height:1.5!important}
+.kkc-root .pt-h{font-family:var(--f-body)!important;font-size:12px!important;letter-spacing:0!important;color:var(--g3)!important;margin:24px 0 6px!important}
+.kkc-root .pt-list li{padding:2px 0 2px 14px!important;line-height:1.5}
+.kkc-root .pt-list li::before{width:4px!important;height:4px!important;border-radius:50%!important;top:.72em!important;background:var(--navy)!important}
+.kkc-root .pt-det li{border-bottom:0!important;padding:0 0 10px 14px!important}
+.kkc-root .pt-det li::before{display:block!important;content:""!important}
+.kkc-root .pt-det li b{font-weight:500!important;margin-bottom:0!important}
+.kkc-root .pt-det li span{color:var(--g2)!important}
+.kkc-root .pt-list.pt-ship li{border-bottom:0!important;padding:2px 0 2px 14px!important}
+.kkc-root .pt-list.pt-ship li:before{display:block!important;content:""!important}
+.kkc-root .pt-list.pt-ship li:first-child{padding-top:2px!important}
+/* 목록 카드: 굵기 없음 */
+.kkc-root .card .nm,.kkc-root .card .ko,.kkc-root .card .pr,.kkc-root .card .price{font-weight:400!important;letter-spacing:0!important;font-size:12px!important}
+/* ── 장바구니 창(오른쪽, UVU 실측: PC 폭 460px · 모바일 전체) ── */
+.kkc-bag{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.kkc-bag .bg-bg{position:absolute;inset:0;background:rgba(16,11,24,.25);opacity:0;transition:opacity .3s}
+.kkc-bag .bg-p{position:absolute;top:0;right:0;bottom:0;width:min(460px,100vw);background:#fff;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.kkc-bag.on{pointer-events:auto}.kkc-bag.on .bg-bg{opacity:1}.kkc-bag.on .bg-p{transform:none}
+.kkc-bag .bg-h{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 8px;font-size:12px;line-height:17px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);font-family:var(--f-body)}
+.kkc-bag .bg-x{cursor:pointer;color:var(--navy);display:flex;padding:4px}
+.kkc-bag .bg-w{position:relative;flex:1}
+.kkc-bag .bg-f{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .2s}
+.kkc-bag.ld .bg-f{opacity:1}
+.kkc-bag .bg-ld{position:absolute;top:24px;left:20px;font-size:12px;color:var(--g3);letter-spacing:.05em;text-transform:uppercase}
+.kkc-bag.ld .bg-ld{display:none}
+/* 창 안(장바구니 페이지): 머리글·바닥글·추천·선택 줄 숨기고 상품·합계·주문 버튼만 */
+html.kkc-drw #kkc-page,html.kkc-drw .kc-hd,html.kkc-drw #doz_footer_wrap,html.kkc-drw .kkc-root:not(.kkc-bag):not(#kkc-page){display:none!important}
+html.kkc-drw fo-shopping-product-recommendation{display:none!important}
+html.kkc-drw #cocoaModal,html.kkc-drw .modal_site_login,html.kkc-drw .modal-backdrop{visibility:hidden!important}
+html.kkc-drw body{padding:0!important;margin:0!important}
+html.kkc-drw fo-shopping-cart{--site-header-height:0px}
+html.kkc-drw fo-shopping-cart .sticky{display:none!important}
+html.kkc-drw fo-shopping-cart .clay-checkbox-wrapper,html.kkc-drw fo-shopping-cart input[type=checkbox]+span{display:none!important}
+html.kkc-drw #kakao-talk-channel-chat-button,html.kkc-drw [class*=channel],html.kkc-drw #ch-plugin{display:none!important}
+/* 아임웹 '장바구니에 담았습니다' 창은 안 보이게(담김 확인용으로만 씀 → 우리 장바구니 창이 대신 열림) */
+html.kkc-p #shop_detail_add_cart_alarm{visibility:hidden!important;opacity:0!important}
+html.kkc-p.kkc-bagon .modal-backdrop{display:none!important}
+/* 장바구니(페이지·창 공통): 네이버페이·바로구매·옵션변경 버튼 숨김, 글자 12px */
+html.kkc-s fo-shopping-cart .kkc-npay,html.kkc-s fo-shopping-cart .kkc-now,html.kkc-s fo-shopping-cart .kkc-chg{display:none!important}
+html.kkc-s fo-shopping-cart a[href*="idx="] span{font-size:12px!important;font-weight:400!important;letter-spacing:0!important}
+html.kkc-s fo-shopping-cart ul>li p,html.kkc-s fo-shopping-cart .clay-label-medium,html.kkc-s fo-shopping-cart .clay-label-medium-bold,html.kkc-s fo-shopping-cart ul>li .clay-label-large-bold{font-size:12px!important;font-weight:400!important}
+html.kkc-s fo-shopping-cart ul>li{border-bottom:0!important}
+html.kkc-s fo-shopping-cart aside .clay-label-large-bold{font-size:12px!important;font-weight:400!important}
+html.kkc-s fo-shopping-cart .cart-order-button--primary,html.kkc-s fo-shopping-cart aside button{height:45px!important;font-size:12px!important;letter-spacing:.05em}
+html.kkc-s fo-shopping-cart aside p.text-center:before{content:"로그인 후 주문하면 회원 등급 혜택이 적용돼요."!important;display:block!important;font-size:12px!important;line-height:1.34!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:var(--g3)!important;margin:0 0 6px!important;text-align:center}
+html.kkc-s fo-shopping-cart aside p.text-center:after{content:"네이버페이는 주문서에서 고를 수 있어요."!important;display:block;font-size:12px!important;line-height:16px!important;color:var(--g2)!important;text-align:center;padding-left:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2014%22%20width%3D%2240%22%20height%3D%2214%22%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%227%22%20fill%3D%22%2303C75A%22/%3E%3Cpath%20d%3D%22M4.2%203.9h2l2.1%203.1V3.9h1.9v6.2H8.3L6.1%207v3.1H4.2z%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2216.5%22%20y%3D%2211%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2211.5%22%20fill%3D%22%231E1E1E%22%3Epay%3C/text%3E%3C/svg%3E") no-repeat left center/40px 14px;width:max-content;margin:0 auto}
+html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;border-top:0!important;padding-top:0!important;margin-top:6px!important}
