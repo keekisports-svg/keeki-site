@@ -14,6 +14,9 @@
  var P=location.pathname.replace(/\/+$/,'')||'/';
  /* 1단계 메인 · 2단계(12-06) 상품 목록: 전체·분류 주소 */
  var CATS={'/list':'All','/Shop_top':'Top','/65':'Training Top','/66':'Compression','/114':'Outer','/Shop_bottom':'Bottom','/95':'Pants','/401021379':'Compression','/Shop_SET':'Set','/Shop_ACC':'Acc','/50':'Limited'};
+ /* 12-08: 분류 주소에 상품 번호가 붙은 링크(인스타 Shop·옛 링크: keeki.kr/66/?idx=104)는 목록이 아니라 그 상품 상세로 보냄(다른 붙은 값은 유지) */
+ var _ci=CATS[P]&&(location.search.match(/[?&]idx=(\d+)/)||[])[1];
+ if(_ci){location.replace('/shop_view/'+location.search+location.hash);return}
  var PAGE=(P==='/'||P==='/index')?'main':(CATS[P]?'shop':null);
  /* 3단계(12-06): 상품 상세 — 시안이 있는 상품만(없으면 지금 화면 그대로) */
  var PDN=[1, 101, 102, 103, 104, 109, 24, 26, 31, 40, 41, 47, 50, 55, 63, 69, 71, 72, 73, 77, 78, 79, 80, 81, 82, 83, 84, 85, 88, 96, 99], FEATB=[55, 101, 102];
