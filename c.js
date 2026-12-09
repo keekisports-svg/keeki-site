@@ -523,11 +523,11 @@ KK_READY.push(()=>{
  }
  function kklog(x){try{var L=localStorage,o=(L.getItem('kklog')||'').split('\n').slice(-9);o.push(new Date().toTimeString().slice(0,8)+' '+location.pathname+location.search+' '+x);L.setItem('kklog',o.join('\n'))}catch(e){}}
  if(/[?&]kkdiag=1/.test(location.search))setTimeout(function(){alert('KKLOG\n'+(localStorage.getItem('kklog')||'없음')+'\nok='+(H.dataset.kkcOk||'-')+' page='+PAGE+' pidx='+PIDX)},13000);
- function done(fail){if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
+ function done(fail){if(fail&&window.KKH)KKH.restore();if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
  ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
-  if(!PAGE||!FRAG){done();return}
+  if(!PAGE||!FRAG){if(window.KKH)KKH.restore();done();return}   /* 12-09: 새 디자인이 안 덮는 페이지는 헤더가 막아 둔 옛 화면 사진 다시 받음 */
   if(PAGE==='pd'){   /* 12-09: 대표 폰에서 112만 옛 화면 → 조각 주소에 버전 붙여 옛 저장본 안 쓰기, 실패하면 jsDelivr 로 한 번 더, 실패 이유는 kklog 에 기록 */
    var pv='?v='+Math.floor(Date.now()/300000),alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/';
    var get=function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.text()})};
