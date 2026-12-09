@@ -23,6 +23,10 @@
  var NEWCARD={112:{cat:'bottom',n:2,sw:[['#16141A','블랙']]}};   /* 12-09: 시안 목록(dist shop)에 없는 새 상품 카드 — 사진은 normalize 규칙으로 맞춘 img/N_1·N_2 */
  var PIDX=(P==='/shop_view'&&(location.search.match(/[?&]idx=(\d+)/)||[])[1])||null;
  if(PIDX&&PDN.indexOf(+PIDX)>-1)PAGE='pd';
+ /* 12-09 속도: 상세 조각을 아임웹 페이지가 다 읽히기 전에 미리 받기 시작(버전 붙임·실패 시 jsDelivr·실패 이유 kklog) */
+ var PDF=null;if(PAGE==='pd'){var _pv='?v='+Math.floor(Date.now()/300000),_alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/',
+  _get=function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.text()})};
+  PDF=_get(B+'pd/'+PIDX+'.html'+_pv).catch(function(e){kklog('pd1 '+e);return _get(_alt+'pd/'+PIDX+'.html'+_pv)});PDF.catch(function(){})}
  /* 4단계(12-06): About·컴뱃클럽은 통째로, 장바구니·마이페이지는 아임웹 기능 위에 겉모습만(SKIN) */
  if(P==='/brand')PAGE='about';
  if(P==='/combatclub'&&!/[?&]idx=/.test(location.search))PAGE='combat';
@@ -528,10 +532,7 @@ KK_READY.push(()=>{
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){if(window.KKH)KKH.restore();done();return}   /* 12-09: 새 디자인이 안 덮는 페이지는 헤더가 막아 둔 옛 화면 사진 다시 받음 */
-  if(PAGE==='pd'){   /* 12-09: 대표 폰에서 112만 옛 화면 → 조각 주소에 버전 붙여 옛 저장본 안 쓰기, 실패하면 jsDelivr 로 한 번 더, 실패 이유는 kklog 에 기록 */
-   var pv='?v='+Math.floor(Date.now()/300000),alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/';
-   var get=function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.text()})};
-   get(B+'pd/'+PIDX+'.html'+pv).catch(function(e){kklog('pd1 '+e);return get(alt+'pd/'+PIDX+'.html'+pv)}).then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
+  if(PAGE==='pd'){PDF.then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
   build(FRAG[PAGE]);
  });
  function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));done()}}
