@@ -963,3 +963,8 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .mcc-v .cc-vol:nth-child(n+3){display:none!important}
 .kkc-root .mcc-more{display:block!important;margin-top:16px;padding:0;border:0!important;font-size:12px;font-weight:400;color:var(--navy);text-align:center;text-decoration:underline;text-underline-offset:3px}
 }
+
+/* 12-09 대표: Features 사진이 작고 오른쪽이 애매하게 잘림 → 전 상품 한 장씩 화면 폭 가득 + 누끼컷은 위 갤러리처럼 1.18배 */
+.fx3-g{grid-auto-columns:100%}
+.fx3-g figure.fx-p{overflow:hidden}
+.fx3-g .fx-p img{transform:scale(1.18)}
