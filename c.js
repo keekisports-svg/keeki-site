@@ -521,12 +521,12 @@ KK_READY.push(()=>{
   t.addEventListener('click',function(e){if(e.target===t||e.target.tagName==='FIGURE')close()});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1)});
  }
- function done(){H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}
+ function done(fail){if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
  ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){done();return}
-  if(PAGE==='pd'){fetch(B+'pd/'+PIDX+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){build(t)}).catch(function(){H.classList.remove('kkc');done()});return}
+  if(PAGE==='pd'){fetch(B+'pd/'+PIDX+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){build(t)}).catch(function(){H.classList.remove('kkc');done(1)});return}
   build(FRAG[PAGE]);
  });
  function build(mid){
@@ -534,7 +534,7 @@ KK_READY.push(()=>{
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);
   document.body.insertBefore(root,document.body.firstChild);
   try{biz(root)}catch(e){}
-  H.classList.add('kkc-p');
+  H.classList.add('kkc','kkc-p');
   if(PAGE==='shop')shopBuild(root);
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
   if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e)}}
