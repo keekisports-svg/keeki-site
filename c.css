@@ -968,3 +968,6 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .fx3-g{grid-auto-columns:100%}
 .fx3-g figure.fx-p{overflow:hidden}
 .fx3-g .fx-p img{transform:scale(1.18)}
+
+/* 12-09 대표: PC에서 사진을 내려도 오른쪽 이름·가격·옵션 칸이 따라오게(12-08 UVU 개편 때 relative 로 풀렸던 것 되돌림, 모바일 제외) */
+@media (min-width:769px){.kkc-root .pd .info{position:sticky}}
