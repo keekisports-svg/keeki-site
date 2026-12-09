@@ -521,15 +521,21 @@ KK_READY.push(()=>{
   t.addEventListener('click',function(e){if(e.target===t||e.target.tagName==='FIGURE')close()});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1)});
  }
+ function kklog(x){try{var L=localStorage,o=(L.getItem('kklog')||'').split('\n').slice(-9);o.push(new Date().toTimeString().slice(0,8)+' '+location.pathname+location.search+' '+x);L.setItem('kklog',o.join('\n'))}catch(e){}}
+ if(/[?&]kkdiag=1/.test(location.search))setTimeout(function(){alert('KKLOG\n'+(localStorage.getItem('kklog')||'없음')+'\nok='+(H.dataset.kkcOk||'-')+' page='+PAGE+' pidx='+PIDX)},13000);
  function done(fail){if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
  ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){done();return}
-  if(PAGE==='pd'){fetch(B+'pd/'+PIDX+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){build(t)}).catch(function(){H.classList.remove('kkc');done(1)});return}
+  if(PAGE==='pd'){   /* 12-09: 대표 폰에서 112만 옛 화면 → 조각 주소에 버전 붙여 옛 저장본 안 쓰기, 실패하면 jsDelivr 로 한 번 더, 실패 이유는 kklog 에 기록 */
+   var pv='?v='+Math.floor(Date.now()/300000),alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/';
+   var get=function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.text()})};
+   get(B+'pd/'+PIDX+'.html'+pv).catch(function(e){kklog('pd1 '+e);return get(alt+'pd/'+PIDX+'.html'+pv)}).then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
   build(FRAG[PAGE]);
  });
- function build(mid){
+ function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));done()}}
+ function build0(mid){
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);
   document.body.insertBefore(root,document.body.firstChild);
