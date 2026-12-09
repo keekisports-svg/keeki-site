@@ -62,8 +62,8 @@
   return [n,sub]}
  /* 12-06 대표 지정: 상품명은 두 줄로(1줄 / 2줄), 작은 글씨는 2줄 끝에. 없는 상품은 splitName 으로 */
  var NAMES={104:['Standard Half Neck','SS Compression'],103:['Essential Logo','SS Compression'],102:['Airfoam Waffle','Zip-Up Hoodie'],
-  101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],112:['Strict Line','Base Layer Shorts',"Men's"],109:['Real Sports','Tencel T','6 Types'],88:['Real Sports','Hoodie','5 Types'],
-  85:['Combat Club','Limited T'],84:['Signature Base','Layer Shorts',"Women's"],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
+  101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],109:['Real Sports','Tencel T','6 Types'],88:['Real Sports','Hoodie','5 Types'],
+  85:['Combat Club','Limited T'],84:['Signature Base','Layer Shorts',"Women's"],112:['Strict Line Base','Layer Shorts',"Men's"],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
   81:['Performance','2in1 Shorts'],80:['Signature','Logo T'],79:['BRING IT ON','Sleeveless T'],78:['Square Jacquard','Raglan T',"Women's"],
   77:['Square Jacquard','Long Sleeve'],73:['Signature Logo Shorts',''],72:['Signature Logo','Bag'],71:['CREDO Mark','SS Compression'],
   69:['Premium Socks','SET','2 Pairs'],63:['New Symbol','T'],55:['Sports Waffle','Long Sleeve'],50:['100-Day','Calendar'],
