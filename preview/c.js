@@ -19,7 +19,8 @@
  if(_ci){location.replace('/shop_view/'+location.search+location.hash);return}
  var PAGE=(P==='/'||P==='/index')?'main':(CATS[P]?'shop':null);
  /* 3단계(12-06): 상품 상세 — 시안이 있는 상품만(없으면 지금 화면 그대로) */
- var PDN=[1, 101, 102, 103, 104, 109, 24, 26, 31, 40, 41, 47, 50, 55, 63, 69, 71, 72, 73, 77, 78, 79, 80, 81, 82, 83, 84, 85, 88, 96, 99], FEATB=[55, 101, 102];
+ var PDN=[1, 101, 102, 103, 104, 109, 24, 26, 31, 40, 41, 47, 50, 55, 63, 69, 71, 72, 73, 77, 78, 79, 80, 81, 82, 83, 84, 85, 88, 96, 99, 112], FEATB=[55, 101, 102];
+ var NEWCARD={112:{cat:'bottom',n:2,sw:[['#16141A','블랙']]}};   /* 12-09: 시안 목록(dist shop)에 없는 새 상품 카드 — 사진은 normalize 규칙으로 맞춘 img/N_1·N_2 */
  var PIDX=(P==='/shop_view'&&(location.search.match(/[?&]idx=(\d+)/)||[])[1])||null;
  if(PIDX&&PDN.indexOf(+PIDX)>-1)PAGE='pd';
  /* 4단계(12-06): About·컴뱃클럽은 통째로, 장바구니·마이페이지는 아임웹 기능 위에 겉모습만(SKIN) */
@@ -62,7 +63,7 @@
  /* 12-06 대표 지정: 상품명은 두 줄로(1줄 / 2줄), 작은 글씨는 2줄 끝에. 없는 상품은 splitName 으로 */
  var NAMES={104:['Standard Half Neck','SS Compression'],103:['Essential Logo','SS Compression'],102:['Airfoam Waffle','Zip-Up Hoodie'],
   101:['Signature Logo Jogger Pants',''],99:['Defy','Hoodie'],96:['Strict Line','Sleeveless T'],109:['Real Sports','Tencel T','6 Types'],88:['Real Sports','Hoodie','5 Types'],
-  85:['Combat Club','Limited T'],84:['Signature Base','Layer Shorts',"Women's"],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
+  85:['Combat Club','Limited T'],84:['Signature Base','Layer Shorts',"Women's"],112:['Strict Line Base','Layer Shorts',"Men's",'스트릭트 라인 베이스레이어 쇼츠(남)'],83:['Bullseye','LS Compression'],82:['Basic','Hair Band'],
   81:['Performance','2in1 Shorts'],80:['Signature','Logo T'],79:['BRING IT ON','Sleeveless T'],78:['Square Jacquard','Raglan T',"Women's"],
   77:['Square Jacquard','Long Sleeve'],73:['Signature Logo Shorts',''],72:['Signature Logo','Bag'],71:['CREDO Mark','SS Compression'],
   69:['Premium Socks','SET','2 Pairs'],63:['New Symbol','T'],55:['Sports Waffle','Long Sleeve'],50:['100-Day','Calendar'],
@@ -95,6 +96,10 @@
   var have={};g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k)have[k[1]]=a});
   var fr=document.createDocumentFragment();
   ord.forEach(function(d){var a=have[d.idx];
+   if(!a&&NEWCARD[d.idx]){var nc=NEWCARD[d.idx];a=document.createElement('a');a.className='card';a.setAttribute('data-cat',nc.cat);a.href='/shop_view/?idx='+d.idx;   /* 12-09 대표: 새 상품도 다른 상품과 같은 크기 맞춘 사진(img/N_k.jpg)·카드 모양 */
+    var ims='',dots='';for(var j=1;j<=nc.n;j++){ims+='<img class="norm" src="'+B+'img/'+d.idx+'_'+j+'.jpg" alt=""'+(j>1?' loading="lazy"':'')+'>';dots+='<i></i>'}
+    a.innerHTML='<div class="ph"><div class="phs">'+ims+'</div><div class="phd">'+dots+'</div><span class="php" aria-label="이전 사진">&larr;</span><span class="phn" aria-label="다음 사진">&rarr;</span></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div><div class="sw" aria-label="색상">'+nc.sw.map(function(c){return '<i style="background:'+c[0]+'" title="'+c[1]+'"></i>'}).join('')+'</div></div>';
+    a.querySelector('.nm').textContent=d.name||''}
    if(!a){a=document.createElement('a');a.className='card';a.href='/shop_view/?idx='+d.idx;
     a.innerHTML='<div class="ph"><img loading="lazy" alt=""></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div></div>';
     a.querySelector('img').src=d.image_url||'';a.querySelector('.nm').textContent=d.name||''}
@@ -516,20 +521,26 @@ KK_READY.push(()=>{
   t.addEventListener('click',function(e){if(e.target===t||e.target.tagName==='FIGURE')close()});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1)});
  }
- function done(){H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}
+ function kklog(x){try{var L=localStorage,o=(L.getItem('kklog')||'').split('\n').slice(-9);o.push(new Date().toTimeString().slice(0,8)+' '+location.pathname+location.search+' '+x);L.setItem('kklog',o.join('\n'))}catch(e){}}
+ if(/[?&]kkdiag=1/.test(location.search))setTimeout(function(){alert('KKLOG\n'+(localStorage.getItem('kklog')||'없음')+'\nok='+(H.dataset.kkcOk||'-')+' page='+PAGE+' pidx='+PIDX)},13000);
+ function done(fail){if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
  ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){done();return}
-  if(PAGE==='pd'){fetch(B+'pd/'+PIDX+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){build(t)}).catch(function(){H.classList.remove('kkc');done()});return}
+  if(PAGE==='pd'){   /* 12-09: 대표 폰에서 112만 옛 화면 → 조각 주소에 버전 붙여 옛 저장본 안 쓰기, 실패하면 jsDelivr 로 한 번 더, 실패 이유는 kklog 에 기록 */
+   var pv='?v='+Math.floor(Date.now()/300000),alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/';
+   var get=function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.text()})};
+   get(B+'pd/'+PIDX+'.html'+pv).catch(function(e){kklog('pd1 '+e);return get(alt+'pd/'+PIDX+'.html'+pv)}).then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
   build(FRAG[PAGE]);
  });
- function build(mid){
+ function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));done()}}
+ function build0(mid){
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);
   document.body.insertBefore(root,document.body.firstChild);
   try{biz(root)}catch(e){}
-  H.classList.add('kkc-p');
+  H.classList.add('kkc','kkc-p');
   if(PAGE==='shop')shopBuild(root);
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
   if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e)}}
