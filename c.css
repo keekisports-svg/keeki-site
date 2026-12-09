@@ -442,6 +442,9 @@
 .kkc-root .cc-gal figure.more{display:none}
 .kkc-root .cc-more{display:block;width:max-content;margin:var(--sp5) auto 0;cursor:pointer}
 .kkc-root .cart-np{padding:0 var(--page-pad);margin:var(--sp3) 0 var(--sp6)}
+.kkc-root .fx3-g{grid-auto-columns:100%}
+.kkc-root .fx3-g figure.fx-p{overflow:hidden}
+.kkc-root .fx3-g .fx-p img{transform:scale(1.18)}
 :root{--ez:cubic-bezier(.2,.7,.2,1);--t-in:.7s;--t-ui:.25s}
 @keyframes pg-in{from{opacity:0}to{opacity:1}}
 @keyframes up-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -858,6 +861,9 @@ html.kkc-s button.kc-paybtn{background:var(--navy)!important;color:var(--point)!
 .kkc-root .pd .price{font-size:12px!important;font-weight:400!important}
 /* 상세 첫 화면: 경로 줄 없앰, 이름 줄 오른쪽 끝에 가격(UVU) */
 .kkc-root .pd .info{position:relative}
+/* 12-09 대표: PC에서 사진을 내려도 오른쪽 이름·가격·옵션 칸이 따라오게(바로 위 relative 때문에 풀렸던 것, 모바일 제외).
+   실사이트는 html 가로 clip 때문에 아임웹 body 의 overflow-y:scroll 이 body 를 따로 스크롤 상자로 만들어 고정이 안 먹음 → 상품 상세(PC)만 visible */
+@media (min-width:769px){.kkc-root .pd .info{position:sticky}html.kkc-p body.shop_view{overflow-y:visible!important}}
 .kkc-root .pd .info>.crumb{display:none}
 .kkc-root .pd .info>h1.nm-en{padding-right:96px}
 .kkc-root .pd .info>.price{position:absolute;top:var(--sp4);right:var(--page-pad);margin:0!important}
@@ -963,13 +969,3 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .mcc-v .cc-vol:nth-child(n+3){display:none!important}
 .kkc-root .mcc-more{display:block!important;margin-top:16px;padding:0;border:0!important;font-size:12px;font-weight:400;color:var(--navy);text-align:center;text-decoration:underline;text-underline-offset:3px}
 }
-
-/* 12-09 대표: Features 사진이 작고 오른쪽이 애매하게 잘림 → 전 상품 한 장씩 화면 폭 가득 + 누끼컷은 위 갤러리처럼 1.18배 */
-.fx3-g{grid-auto-columns:100%}
-.fx3-g figure.fx-p{overflow:hidden}
-.fx3-g .fx-p img{transform:scale(1.18)}
-
-/* 12-09 대표: PC에서 사진을 내려도 오른쪽 이름·가격·옵션 칸이 따라오게(12-08 UVU 개편 때 relative 로 풀렸던 것 되돌림, 모바일 제외) */
-@media (min-width:769px){.kkc-root .pd .info{position:sticky}}
-/* 12-09: 위 고정이 실사이트에서 안 먹던 원인 — html 가로 clip 때문에 아임웹 body 의 overflow-y:scroll 이 body 를 따로 스크롤 상자로 만듦 → 상품 상세(PC)에서만 body 세로 넘침을 visible 로 */
-@media (min-width:769px){html.kkc-p body.shop_view{overflow-y:visible!important}}
