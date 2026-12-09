@@ -20,6 +20,7 @@
  var PAGE=(P==='/'||P==='/index')?'main':(CATS[P]?'shop':null);
  /* 3단계(12-06): 상품 상세 — 시안이 있는 상품만(없으면 지금 화면 그대로) */
  var PDN=[1, 101, 102, 103, 104, 109, 24, 26, 31, 40, 41, 47, 50, 55, 63, 69, 71, 72, 73, 77, 78, 79, 80, 81, 82, 83, 84, 85, 88, 96, 99, 112], FEATB=[55, 101, 102];
+ var NEWCARD={112:{cat:'bottom',n:2,sw:[['#16141A','블랙']]}};   /* 12-09: 시안 목록(dist shop)에 없는 새 상품 카드 — 사진은 normalize 규칙으로 맞춘 img/N_1·N_2 */
  var PIDX=(P==='/shop_view'&&(location.search.match(/[?&]idx=(\d+)/)||[])[1])||null;
  if(PIDX&&PDN.indexOf(+PIDX)>-1)PAGE='pd';
  /* 4단계(12-06): About·컴뱃클럽은 통째로, 장바구니·마이페이지는 아임웹 기능 위에 겉모습만(SKIN) */
@@ -95,6 +96,10 @@
   var have={};g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k)have[k[1]]=a});
   var fr=document.createDocumentFragment();
   ord.forEach(function(d){var a=have[d.idx];
+   if(!a&&NEWCARD[d.idx]){var nc=NEWCARD[d.idx];a=document.createElement('a');a.className='card';a.setAttribute('data-cat',nc.cat);a.href='/shop_view/?idx='+d.idx;   /* 12-09 대표: 새 상품도 다른 상품과 같은 크기 맞춘 사진(img/N_k.jpg)·카드 모양 */
+    var ims='',dots='';for(var j=1;j<=nc.n;j++){ims+='<img class="norm" src="'+B+'img/'+d.idx+'_'+j+'.jpg" alt=""'+(j>1?' loading="lazy"':'')+'>';dots+='<i></i>'}
+    a.innerHTML='<div class="ph"><div class="phs">'+ims+'</div><div class="phd">'+dots+'</div><span class="php" aria-label="이전 사진">&larr;</span><span class="phn" aria-label="다음 사진">&rarr;</span></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div><div class="sw" aria-label="색상">'+nc.sw.map(function(c){return '<i style="background:'+c[0]+'" title="'+c[1]+'"></i>'}).join('')+'</div></div>';
+    a.querySelector('.nm').textContent=d.name||''}
    if(!a){a=document.createElement('a');a.className='card';a.href='/shop_view/?idx='+d.idx;
     a.innerHTML='<div class="ph"><img loading="lazy" alt=""></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div></div>';
     a.querySelector('img').src=d.image_url||'';a.querySelector('.nm').textContent=d.name||''}
