@@ -149,7 +149,7 @@
  function pdBuy(root){
   var slot=root.querySelector('#kkc-buy');if(!slot)return;
   var po=document.getElementById('prod_options');
-  function groups(){return po?[].slice.call(po.querySelectorAll('.form-select-wrap')):[]}
+  function groups(){po=document.getElementById('prod_options')||po;return po?[].slice.call(po.querySelectorAll('.form-select-wrap')):[]}
   /* 옵션 하나: 이름만(S(90)) · 품절 · 남은 수량 · 재입고 알림 버튼을 따로 읽음 */
   function its(g){return [].slice.call(g.querySelectorAll('.dropdown-item')).map(function(i){
    var full=i.textContent.replace(/\s+/g,' ').trim(),ne=i.querySelector('._requireOption .margin-bottom-lg')||i.querySelector('._requireOption span')||i;
@@ -159,7 +159,7 @@
    if(/선택해\s*주세요/.test(full))cl=null;
    return {el:cl,t:full,nm:nm,pr:pm?+pm[1].replace(/,/g,''):null,left:left?+left:0,x:/품절/.test(full)||!!i.querySelector('.btn-restock'),rs:i.querySelector('.btn-restock'),req:cl&&/selectRequireOption/.test(cl.getAttribute('onclick'))}}).filter(function(x){return x.nm})}
   function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/,'').replace(/\s+/g,' ').trim():''}
-  function isReq(g){var a=its(g);return a.some(function(x){return x.req})||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
+  function isReq(g){var a=its(g);return a.some(function(x){return x.req})||(/\(필수\)/.test(g.textContent)&&!/\(선택\)/.test(g.textContent))||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
   var base=null;
   function lab(x){return esc(SZ(x.nm))+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
   var sel={};
@@ -248,6 +248,12 @@
    if(!d)return;base=d.price;
    pe.innerHTML=(d.op&&d.op>d.price?'<s class="op">'+won(d.op)+'</s>':'')+won(d.price)+(d.sold?'<span class="so">Sold Out</span>':'');pe.style.visibility='visible';draw()});
   draw();try{preload()}catch(e){}
+   /* 12-10 대표: 폰에서 옵션 칩이 안 나와 주문 불가 — 아임웹 옵션이 늦게 그려지면 다시 그림, 6초 뒤에도 칩이 없으면 아임웹 원래 화면으로(주문은 항상 되게) */
+   try{var _sig=function(){return groups().filter(isReq).map(function(g){return its(g).length}).join(',')},_last=_sig();
+    var _mo=new MutationObserver(function(){var s=_sig();if(s!==_last&&!Object.keys(sel).length){_last=s;draw();try{if(!PRE)preload()}catch(e){}}});
+    _mo.observe(document.getElementById('prod_goods_form')||document.body,{childList:true,subtree:true});setTimeout(function(){_mo.disconnect()},20000);
+    setTimeout(function(){if(!ob.querySelector('.chip')&&groups().length){kklog('noopt g'+groups().length+' r'+groups().filter(isReq).length+' po'+(po?1:0));draw()}},2500);
+    setTimeout(function(){if(!ob.querySelector('.chip,.kb-wait')&&groups().filter(isReq).length){kklog('fallback native');H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}},6000)}catch(e){kklog('optw '+(e&&e.message))}
  }
  /* 아임웹 알림창(장바구니 담김·재입고 알림 등)이 숨긴 영역 안에 있으면 화면 맨 위로 꺼냄 */
  function liftModals(){[].slice.call(document.querySelectorAll('[doz_type=section] .modal, [doz_type=section] [id^=restock], [doz_type=section] [class*=restock-noti], [doz_type=section] [class*=restock_noti]')).forEach(function(e){if(!e.closest('#kkc-page'))document.body.appendChild(e)})}
@@ -532,6 +538,8 @@ KK_READY.push(()=>{
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){if(window.KKH)KKH.restore();done();return}   /* 12-09: 새 디자인이 안 덮는 페이지는 헤더가 막아 둔 옛 화면 사진 다시 받음 */
+  /* 12-10 긴급: 새 상세 옵션 칩으로 담기가 안 됨(아임웹 옵션 변경 추정) → 고칠 때까지 상세는 아임웹 원래 화면(주문 가능). 시험은 ?kkpd=1 */
+  if(PAGE==='pd'&&!/[?&]kkpd=1/.test(location.search)){H.classList.remove('kkc','kkc-p');done(1);return}
   if(PAGE==='pd'){PDF.then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
   build(FRAG[PAGE]);
  });
@@ -544,7 +552,7 @@ KK_READY.push(()=>{
   H.classList.add('kkc','kkc-p');
   if(PAGE==='shop')shopBuild(root);
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
-  if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e)}}
+  if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e);kklog('pdbuy '+(e&&e.message||e));H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}}
   cartCount(root);menu(root);
   live(function(m){applyLive(root,m)});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
