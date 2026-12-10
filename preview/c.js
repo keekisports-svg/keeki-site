@@ -158,7 +158,7 @@
    var pm=full.match(/([\d,]+)\s*KRW/),left=(full.match(/(\d+)\s*개\s*남았어요/)||[])[1];
    if(/선택해\s*주세요/.test(full))cl=null;
    return {el:cl,t:full,nm:nm,pr:pm?+pm[1].replace(/,/g,''):null,left:left?+left:0,x:/품절/.test(full)||!!i.querySelector('.btn-restock'),rs:i.querySelector('.btn-restock'),req:cl&&/selectRequireOption/.test(cl.getAttribute('onclick'))}}).filter(function(x){return x.nm})}
-  function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/,'').replace(/\s+/g,' ').trim():''}
+  function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/g,'').replace(/\s+/g,' ').trim():''}
   function isReq(g){var a=its(g);return a.some(function(x){return x.req})||(/\(필수\)/.test(g.textContent)&&!/\(선택\)/.test(g.textContent))||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
   var base=null;
   function lab(x){return esc(SZ(x.nm))+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
@@ -210,9 +210,9 @@
   }
   /* 함께 사면 좋은 상품(선택 옵션) — 12-08: 버튼 위 작은 줄. ADD 누르면 아임웹 선택 옵션에 들어가 본 상품과 함께 담김 */
   var og=groups().filter(function(g){return !isReq(g)}),ADDN=[];
-  (function(){var w=slot.querySelector('.kb-add');var L=[];
+  function buildAdd(){var w=slot.querySelector('.kb-add');if(!w)return;og=groups().filter(function(g){return !isReq(g)});ADDN.length=0;var L=[];
    og.forEach(function(g){its(g).filter(function(x){return x.el&&!x.x}).forEach(function(x){L.push([g,x])})});
-   if(!L.length){w.remove();return}
+   if(!L.length){w.style.display='none';w.innerHTML='';return}w.style.display='';
    w.innerHTML='<div class="lab"><span class="caps">Goes Well With</span></div><ul></ul>';var ul=w.querySelector('ul');
    L.forEach(function(gx){var g=gx[0],x=gx[1],nm=title(g);ADDN.push(nm);var li=document.createElement('li');
     li.innerHTML='<span class="n">'+esc(nm)+(x.nm&&x.nm!==nm?' <i>'+esc(x.nm)+'</i>':'')+'</span>'+(x.pr!=null?'<span class="p">'+won(x.pr)+'</span>':'')+'<a class="a" role="button">Add</a>';
@@ -220,7 +220,7 @@
     function on(){return so&&[].slice.call(so.querySelectorAll('.opt_block')).some(function(o){return o.textContent.indexOf(nm)>-1})}
     function sync(){var v=on();bt.textContent=v?'Added':'Add';bt.classList.toggle('on',v)}
     bt.onclick=function(){if(on())return;x.el.click();setTimeout(sync,350)};
-    if(so)new MutationObserver(sync).observe(so,{childList:true,subtree:true});ul.appendChild(li)})})();
+    if(so)new MutationObserver(sync).observe(so,{childList:true,subtree:true});ul.appendChild(li)})}buildAdd();
   var _blk=null;function BLK(){if(_blk===null){var sc=[].slice.call(document.scripts).map(function(e){return e.textContent}).join('');_blk=/"is_price_view_permission"\s*:\s*false/.test(sc)}return _blk&&groups().filter(isReq).length>0}
   function BLKMSG(){var li=/memberCode\s*:\s*"[^"]+"/.test([].slice.call(document.scripts).map(function(e){return e.textContent}).join(''));return li?'일정 등급 이상 회원만 구매할 수 있는 상품이에요.':'일정 등급 이상 회원만 구매할 수 있는 상품이에요. <a class="kb-login" role="button">로그인</a> 후 확인해 주세요.'}
   slot.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.kb-login');if(!a)return;e.preventDefault();var l=document.querySelector('a[onclick*="openLogin"]');if(l)l.click()});
@@ -249,8 +249,8 @@
    pe.innerHTML=(d.op&&d.op>d.price?'<s class="op">'+won(d.op)+'</s>':'')+won(d.price)+(d.sold?'<span class="so">Sold Out</span>':'');pe.style.visibility='visible';draw()});
   draw();try{preload()}catch(e){}
    /* 12-10 대표: 폰에서 옵션 칩이 안 나와 주문 불가 — 아임웹 옵션이 늦게 그려지면 다시 그림, 6초 뒤에도 칩이 없으면 아임웹 원래 화면으로(주문은 항상 되게) */
-   try{var _sig=function(){return groups().filter(isReq).map(function(g){return its(g).length}).join(',')},_last=_sig();
-    var _mo=new MutationObserver(function(){var s=_sig();if(s!==_last&&!Object.keys(sel).length){_last=s;draw();try{if(!PRE)preload()}catch(e){}}});
+   try{var _sig=function(){return groups().map(function(g){return (isReq(g)?'r':'o')+its(g).length}).join(',')},_last=_sig();
+    var _mo=new MutationObserver(function(){var s=_sig();if(s!==_last&&!Object.keys(sel).length){_last=s;draw();try{buildAdd()}catch(e){}try{if(!PRE)preload()}catch(e){}}});
     _mo.observe(document.getElementById('prod_goods_form')||document.body,{childList:true,subtree:true});setTimeout(function(){_mo.disconnect()},20000);
     setTimeout(function(){if(!ob.querySelector('.chip')&&groups().length){kklog('noopt g'+groups().length+' r'+groups().filter(isReq).length+' po'+(po?1:0));draw()}},2500);
     setTimeout(function(){if(!ob.querySelector('.chip,.kb-wait')&&groups().filter(isReq).length){kklog('fallback native');H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}},6000)}catch(e){kklog('optw '+(e&&e.message))}
@@ -538,8 +538,6 @@ KK_READY.push(()=>{
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){if(window.KKH)KKH.restore();done();return}   /* 12-09: 새 디자인이 안 덮는 페이지는 헤더가 막아 둔 옛 화면 사진 다시 받음 */
-  /* 12-10 긴급: 새 상세 옵션 칩으로 담기가 안 됨(아임웹 옵션 변경 추정) → 고칠 때까지 상세는 아임웹 원래 화면(주문 가능). 시험은 ?kkpd=1 */
-  if(PAGE==='pd'&&!/[?&]kkpd=1/.test(location.search)){H.classList.remove('kkc','kkc-p');done(1);return}
   if(PAGE==='pd'){PDF.then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
   build(FRAG[PAGE]);
  });
