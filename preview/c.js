@@ -533,19 +533,25 @@ KK_READY.push(()=>{
  }
  function kklog(x){try{var L=localStorage,o=(L.getItem('kklog')||'').split('\n').slice(-9);o.push(new Date().toTimeString().slice(0,8)+' '+location.pathname+location.search+' '+x);L.setItem('kklog',o.join('\n'))}catch(e){}}
  if(/[?&]kkdiag=1/.test(location.search))setTimeout(function(){alert('KKLOG\n'+(localStorage.getItem('kklog')||'없음')+'\nok='+(H.dataset.kkcOk||'-')+' page='+PAGE+' pidx='+PIDX)},13000);
- function done(fail){if(fail&&window.KKH)KKH.restore();if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
- ready(function(){
+ function done(fail){H.classList.remove('kkc-early');if(fail&&window.KKH)KKH.restore();if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
+ /* 12-10: 아임웹 스크립트(DOMContentLoaded)를 기다리지 않고 새 디자인 화면부터 먼저 그림(메인 12.7→2.3초·상세 9.2→3.7초, 4G 측정). 옵션·메뉴 버튼은 아임웹 준비 뒤 연결(그 전엔 눌림 막고 구매칸 흐리게). 화면 밖 사진은 준비 뒤에 받음(아임웹 스크립트와 다운로드 경쟁 방지) */
+ var EARLY=null;
+ function early(mid){if(EARLY||document.readyState!=='loading'||!document.body)return;var st=document.createElement('style');st.id='kkc-early-st';st.textContent='html.kkc-early .kkc-root button,html.kkc-early .kkc-root a[href^="#"],html.kkc-early #kkc-buy{pointer-events:none}html.kkc-early #kkc-buy{opacity:.45}html.kkc-early #grid{visibility:hidden}';document.head.appendChild(st);
+  var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);document.body.insertBefore(root,document.body.firstChild);
+  H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if(r.width>0&&r.top<vh)return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
+ try{if(PAGE&&FRAG&&!SKIN&&document.readyState==='loading'){(PAGE==='pd'?PDF:Promise.resolve(FRAG[PAGE])).then(function(t){(function w(n){if(EARLY||document.readyState!=='loading')return;if(!document.body){if(n<200)setTimeout(function(){w(n+1)},25);return}try{early(t)}catch(e){kklog('early '+e)}})(0)})}}catch(e){}
+ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
   if(!PAGE||!FRAG){if(window.KKH)KKH.restore();done();return}   /* 12-09: 새 디자인이 안 덮는 페이지는 헤더가 막아 둔 옛 화면 사진 다시 받음 */
-  if(PAGE==='pd'){PDF.then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc');done(1)});return}
+  if(PAGE==='pd'){PDF.then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc','kkc-early');done(1)});return}
   build(FRAG[PAGE]);
  });
  function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));done()}}
  function build0(mid){
-  var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
+  var root=EARLY;if(!root){root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);
-  document.body.insertBefore(root,document.body.firstChild);
+  document.body.insertBefore(root,document.body.firstChild);}
   try{biz(root)}catch(e){}
   H.classList.add('kkc','kkc-p');
   if(PAGE==='shop')shopBuild(root);
@@ -555,6 +561,8 @@ KK_READY.push(()=>{
   live(function(m){applyLive(root,m)});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
+  [].forEach.call(root.querySelectorAll('img[data-kke]'),function(i){i.setAttribute('src',i.getAttribute('data-kke'));i.removeAttribute('data-kke')});
+  H.classList.remove('kkc-early');
   done();
  }
 
