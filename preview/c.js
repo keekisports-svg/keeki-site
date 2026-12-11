@@ -24,7 +24,10 @@
  var PIDX=(P==='/shop_view'&&(location.search.match(/[?&]idx=(\d+)/)||[])[1])||null;
  if(PIDX&&PDN.indexOf(+PIDX)>-1)PAGE='pd';
  /* 12-09 속도: 상세 조각을 아임웹 페이지가 다 읽히기 전에 미리 받기 시작(버전 붙임·실패 시 jsDelivr·실패 이유 kklog) */
- var PDF=null;if(PAGE==='pd'){var _pv='?v='+Math.floor(Date.now()/300000),_alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/',
+ var PDF=null;if(PAGE==='pd'){
+  /* 12-11: 상세 첫 사진(img/N_1.jpg)을 높은 순위로 먼저 받음 — 광고 도착 상세 큰 사진 6.5→2.7초(4G 흉내 실측). 새 디자인 상품만 */
+  try{var _pl=document.createElement('link');_pl.rel='preload';_pl.as='image';_pl.href=B+'img/'+PIDX+'_1.jpg';_pl.fetchPriority='high';document.head.appendChild(_pl)}catch(e){}
+  var _pv='?v='+Math.floor(Date.now()/300000),_alt='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/',
   _get=function(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.text()})};
   PDF=_get(B+'pd/'+PIDX+'.html'+_pv).catch(function(e){kklog('pd1 '+e);return _get(_alt+'pd/'+PIDX+'.html'+_pv)});PDF.catch(function(){})}
  /* 4단계(12-06): About·컴뱃클럽은 통째로, 장바구니·마이페이지는 아임웹 기능 위에 겉모습만(SKIN) */
