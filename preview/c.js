@@ -253,18 +253,23 @@
    pe.innerHTML=(d.op&&d.op>d.price?'<s class="op">'+won(d.op)+'</s>':'')+won(d.price)+(d.sold?'<span class="so">Sold Out</span>':'');pe.style.visibility='visible';draw()});
   draw();try{preload()}catch(e){}
    /* 12-12: 아임웹 '색상 칩(라디오)' 방식 필수 옵션(스트릭트 라인 쇼츠) — 드롭다운이 아니라 새 화면이 못 읽어 사이즈가 안 나왔음(발매 직후 발견). 색상 줄을 따로 그리고, 색이 하나뿐이면 자동 선택 */
-   try{(function(){var ls=[].slice.call(document.querySelectorAll('label[data-opttype="color"] input[type=radio]'));if(!ls.length)return;
-    var byN={},ord=[];ls.forEach(function(i){if(!byN[i.name]){byN[i.name]=[];ord.push(i.name)}byN[i.name].push(i)});
+   try{(function(){var Q='label[data-opttype="color"] input[type=radio]',ls=[].slice.call(document.querySelectorAll(Q));if(!ls.length)return;
+    /* 아임웹은 색을 고르면 옵션 영역을 새로 그려 라디오가 바뀜 — 매번 이름으로 새로 찾음 */
+    var ord=[];ls.forEach(function(i){if(ord.indexOf(i.name)<0)ord.push(i.name)});
+    var cur=function(n){return [].slice.call(document.querySelectorAll(Q)).filter(function(i){return i.name===n})};
     var nm=function(i){var l=i.closest('label');return l?(l.getAttribute('data-title')||l.textContent.replace(/\s+/g,' ').trim()):''};
     var pick=function(i){if(i.checked)return;i.checked=true;if(window.jQuery)window.jQuery(i).trigger('change');else i.dispatchEvent(new Event('change',{bubbles:true}))};
-    ord.forEach(function(n){var arr=byN[n],w=document.createElement('div');w.className='kb-g kb-rc';
-     var tt=arr[0].closest('.col-xs-12');tt=tt&&tt.querySelector('.option_title');tt=tt?tt.textContent.replace(/\(필수\)|\*/g,'').replace(/\s+/g,' ').trim():'Color';
-     var paint=function(){var on=arr.filter(function(i){return i.checked})[0];w.innerHTML='<div class="lab"><span class="caps">'+esc(tt)+'</span><span class="muted">'+(on?esc(nm(on)):'')+'</span></div><div class="chips"></div>';
-      var cw=w.querySelector('.chips');arr.forEach(function(i){var c=document.createElement('a');c.className='chip'+(i.checked?' on':'');c.textContent=nm(i);c.onclick=function(){pick(i);paint();redr()};cw.appendChild(c)})};
-     var redr=function(){[300,700,1500].forEach(function(t){setTimeout(function(){try{draw()}catch(e){}},t)})},last='';
-     paint();ob.parentNode.insertBefore(w,ob);if(arr.length===1){pick(arr[0]);paint()}
-     /* 담은 뒤 아임웹이 색상 선택을 풀면 사이즈 칩이 사라짐 — 색이 하나면 다시 고르고, 칩 표시도 실제 선택과 맞춤 */
-     setInterval(function(){if(arr.length===1&&!arr[0].checked){pick(arr[0]);redr()}var st=arr.map(function(i){return i.checked?1:0}).join('');if(st!==last){last=st;paint()}},500)});kklog('rc '+ls.length)})()}catch(e){kklog('rc err '+(e&&e.message))}
+    var redr=function(){[300,700,1500].forEach(function(t){setTimeout(function(){try{draw()}catch(e){}},t)})};
+    ord.forEach(function(n){var w=document.createElement('div');w.className='kb-g kb-rc',last='';
+     var a0=cur(n)[0],tt=a0&&a0.closest('.col-xs-12');tt=tt&&tt.querySelector('.option_title');tt=tt?tt.textContent.replace(/\(필수\)|\*/g,'').replace(/\s+/g,' ').trim():'Color';
+     var paint=function(){var arr=cur(n),on=arr.filter(function(i){return i.checked})[0];w.innerHTML='<div class="lab"><span class="caps">'+esc(tt)+'</span><span class="muted">'+(on?esc(nm(on)):'')+'</span></div><div class="chips"></div>';
+      var cw=w.querySelector('.chips');arr.forEach(function(i){var c=document.createElement('a'),v=nm(i);c.className='chip'+(i.checked?' on':'');c.textContent=v;
+       c.onclick=function(){var t=cur(n).filter(function(j){return nm(j)===v})[0];if(t)pick(t);redr()};cw.appendChild(c)})};
+     ob.parentNode.insertBefore(w,ob);
+     /* 색이 하나면 자동 선택(담은 뒤 아임웹이 선택을 풀어도 다시), 선택이 바뀌면 색상 줄·사이즈 칩 다시 그림 */
+     var tick=function(){var arr=cur(n);if(arr.length===1&&!arr[0].checked){pick(arr[0]);arr=cur(n)}
+      var st=arr.map(function(i){return i.checked?1:0}).join('');if(st!==last){last=st;paint();redr()}};
+     tick();setInterval(tick,500)});kklog('rc '+ls.length)})()}catch(e){kklog('rc err '+(e&&e.message))}
    /* 12-10 대표: 폰에서 옵션 칩이 안 나와 주문 불가 — 아임웹 옵션이 늦게 그려지면 다시 그림, 6초 뒤에도 칩이 없으면 아임웹 원래 화면으로(주문은 항상 되게) */
    try{var _sig=function(){return groups().map(function(g){return (isReq(g)?'r':'o')+its(g).length}).join(',')},_last=_sig();
     var _mo=new MutationObserver(function(){var s=_sig();if(s!==_last&&!Object.keys(sel).length){_last=s;draw();try{buildAdd()}catch(e){}try{if(!PRE)preload()}catch(e){}}});
