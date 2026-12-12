@@ -892,6 +892,8 @@ html.kkc-s button.kc-paybtn{background:var(--navy)!important;color:var(--point)!
 .kkc-root #kkc-buy .kb-paynote .np-m svg{display:block}
 .kkc-root #kkc-buy.kb-pre .kb-paynote,.kkc-root #kkc-buy.kb-pre .kb-add{display:none!important}
 .kkc-root .kb-pay,.kkc-root .kk-npay-note{display:none!important}
+/* 12-12 대표: 새 화면이 실패해 아임웹 원래 상세로 돌아가도 네이버페이 바로구매(주문형 = 비회원 기록, 멤버십 미반영) 버튼·옛 안내는 숨김. 주문서의 네이버페이 결제는 그대로 */
+#naverPayWrap,._btn_mobile_npay,.kk-npay-note{display:none!important}
 /* 함께 사면 좋은 상품: 줄 없이 작은 글자 */
 .kkc-root .kb-add{margin-top:16px}
 .kkc-root .kb-add .lab{font-size:12px;color:var(--g2);margin-bottom:6px}
