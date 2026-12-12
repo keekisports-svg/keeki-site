@@ -260,8 +260,11 @@
     ord.forEach(function(n){var arr=byN[n],w=document.createElement('div');w.className='kb-g kb-rc';
      var tt=arr[0].closest('.col-xs-12');tt=tt&&tt.querySelector('.option_title');tt=tt?tt.textContent.replace(/\(필수\)|\*/g,'').replace(/\s+/g,' ').trim():'Color';
      var paint=function(){var on=arr.filter(function(i){return i.checked})[0];w.innerHTML='<div class="lab"><span class="caps">'+esc(tt)+'</span><span class="muted">'+(on?esc(nm(on)):'')+'</span></div><div class="chips"></div>';
-      var cw=w.querySelector('.chips');arr.forEach(function(i){var c=document.createElement('a');c.className='chip'+(i.checked?' on':'');c.textContent=nm(i);c.onclick=function(){pick(i);paint()};cw.appendChild(c)})};
-     paint();ob.parentNode.insertBefore(w,ob);if(arr.length===1){pick(arr[0]);paint()}});kklog('rc '+ls.length)})()}catch(e){kklog('rc err '+(e&&e.message))}
+      var cw=w.querySelector('.chips');arr.forEach(function(i){var c=document.createElement('a');c.className='chip'+(i.checked?' on':'');c.textContent=nm(i);c.onclick=function(){pick(i);paint();redr()};cw.appendChild(c)})};
+     var redr=function(){[300,700,1500].forEach(function(t){setTimeout(function(){try{draw()}catch(e){}},t)})},last='';
+     paint();ob.parentNode.insertBefore(w,ob);if(arr.length===1){pick(arr[0]);paint()}
+     /* 담은 뒤 아임웹이 색상 선택을 풀면 사이즈 칩이 사라짐 — 색이 하나면 다시 고르고, 칩 표시도 실제 선택과 맞춤 */
+     setInterval(function(){if(arr.length===1&&!arr[0].checked){pick(arr[0]);redr()}var st=arr.map(function(i){return i.checked?1:0}).join('');if(st!==last){last=st;paint()}},500)});kklog('rc '+ls.length)})()}catch(e){kklog('rc err '+(e&&e.message))}
    /* 12-10 대표: 폰에서 옵션 칩이 안 나와 주문 불가 — 아임웹 옵션이 늦게 그려지면 다시 그림, 6초 뒤에도 칩이 없으면 아임웹 원래 화면으로(주문은 항상 되게) */
    try{var _sig=function(){return groups().map(function(g){return (isReq(g)?'r':'o')+its(g).length}).join(',')},_last=_sig();
     var _mo=new MutationObserver(function(){var s=_sig();if(s!==_last&&!Object.keys(sel).length){_last=s;draw();try{buildAdd()}catch(e){}try{if(!PRE)preload()}catch(e){}}});
