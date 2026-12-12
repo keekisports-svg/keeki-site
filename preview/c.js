@@ -267,8 +267,9 @@
        c.onclick=function(){var t=cur(n).filter(function(j){return nm(j)===v})[0];if(t)pick(t);redr()};cw.appendChild(c)})};
      ob.parentNode.insertBefore(w,ob);
      /* 색이 하나면 자동 선택(담은 뒤 아임웹이 선택을 풀어도 다시), 선택이 바뀌면 색상 줄·사이즈 칩 다시 그림 */
-     var tick=function(){var arr=cur(n);if(arr.length===1&&!arr[0].checked){pick(arr[0]);arr=cur(n)}
-      var st=arr.map(function(i){return i.checked?1:0}).join('');if(st!==last){last=st;paint();redr()}};
+     var tick=function(){var arr=cur(n);if(arr.length===1&&!arr[0].checked){pick(arr[0]);arr=cur(n);redr()}
+      var st=arr.map(function(i){return i.checked?1:0}).join('');if(st!==last){last=st;paint();redr()}
+      else if(st.indexOf('1')>-1&&ob.querySelector('.kb-wait')){try{draw()}catch(e){}}};
      tick();setInterval(tick,500)});kklog('rc '+ls.length)})()}catch(e){kklog('rc err '+(e&&e.message))}
    /* 12-10 대표: 폰에서 옵션 칩이 안 나와 주문 불가 — 아임웹 옵션이 늦게 그려지면 다시 그림, 6초 뒤에도 칩이 없으면 아임웹 원래 화면으로(주문은 항상 되게) */
    try{var _sig=function(){return groups().map(function(g){return (isReq(g)?'r':'o')+its(g).length}).join(',')},_last=_sig();
