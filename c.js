@@ -12,6 +12,14 @@
  var cs=document.currentScript, B=cs?cs.src.replace(/(preview\/)?c\.js(\?.*)?$/,''):'';
  var KK_READY=[];
  var P=location.pathname.replace(/\/+$/,'')||'/';
+ /* 12-16 📣 도장 단체주문 숨김 페이지: 아임웹 빈 페이지(/team·/team-lead) 위에 저장소 team/*.html 을 전체 화면으로. 검색 제외(noindex) */
+ var TEAMF={'/team':'team/index.html','/team-lead':'team/lead.html'}[P];
+ if(TEAMF){try{var _m=document.createElement('meta');_m.name='robots';_m.content='noindex,nofollow';document.head.appendChild(_m);
+  var _st=document.createElement('style');_st.textContent='html,body{overflow:hidden!important;background:#fff!important}body>*:not(#kk-team){display:none!important}';document.head.appendChild(_st);
+  var _go=function(){if(document.getElementById('kk-team'))return;var f=document.createElement('iframe');f.id='kk-team';f.title='KEEKi Team Order';f.setAttribute('allow','clipboard-write');
+   f.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:2147483647;background:#fff;display:block';
+   f.src=B+TEAMF+'?v='+Math.floor(Date.now()/300000)+(location.search?'&'+location.search.slice(1):'');document.body.appendChild(f)};
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',_go):_go()}catch(e){}return}
  /* 1단계 메인 · 2단계(12-06) 상품 목록: 전체·분류 주소 */
  var CATS={'/list':'All','/Shop_top':'Top','/65':'Training Top','/66':'Compression','/114':'Outer','/Shop_bottom':'Bottom','/95':'Pants','/401021379':'Compression','/Shop_SET':'Set','/Shop_ACC':'Acc','/50':'Limited'};
  /* 12-08: 분류 주소에 상품 번호가 붙은 링크(인스타 Shop·옛 링크: keeki.kr/66/?idx=104)는 목록이 아니라 그 상품 상세로 보냄(다른 붙은 값은 유지) */

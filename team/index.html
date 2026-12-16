@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KEEKi TEAM ORDER</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500&display=swap">
+<style>
+/* 단체 주문 페이지 시안 v01 — 사이트 토큰(04_레퍼런스분석 10절) 그대로: 흰 바탕·네이비·노랑은 네이비 블록 안에만·모서리 0·그림자 없음·줄 나눈 목록 없음 */
+:root{--navy:#100B18;--point:#E9A220;--g1:#464249;--g2:#6D686C;--g3:#8D888A;--g4:#C8C3BF;--g5:#EDE8E1;--error:#B3261E;
+--en:"Clash Grotesk",sans-serif;--ko:"Pretendard",-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--navy);font-family:var(--ko);font-size:14px;line-height:1.6;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.en{font-family:var(--en);font-weight:500;text-transform:uppercase;letter-spacing:-.01em}
+.caps{text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.muted{color:var(--g2)}
+.app{max-width:480px;margin:0 auto;padding-bottom:96px;overflow-x:hidden}
+/* 헤더 */
+.hd{height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.hd img{height:16px}
+.hd .r{position:absolute;right:16px;top:0;height:48px;display:flex;align-items:center}
+/* 네이비 블록 */
+.top{background:var(--navy);color:#fff;padding:32px 16px 28px}
+.top .k{color:var(--point)}
+.top h1{font-size:44px;line-height:.95;margin:10px 0 0}
+.top .dojo{font-size:18px;font-weight:600;margin-top:18px}
+.top .due{color:#B4B0AD;font-size:13px;margin-top:2px}
+.prog{margin-top:22px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline}
+.prog .now{font-size:15px;font-weight:600}
+.prog .now b{color:var(--point);font-weight:600}
+.bar{position:relative;height:4px;background:#38353C;margin:12px 0 8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--point)}
+.bar s{position:absolute;top:-4px;width:1px;height:12px;background:#858182}
+.marks{position:relative;height:18px;font-size:11px;color:#B4B0AD}
+.eq{display:flex;align-items:flex-end;gap:10px}
+.eq div{display:flex;flex-direction:column}
+.eq small{font-size:11px;color:#B4B0AD;line-height:1.3}
+.eq b{font-family:var(--en);font-size:22px;font-weight:600;line-height:1.2}
+.eq b.me{color:#F5D08A}
+.eq b.pt{color:var(--point);font-size:28px}
+.eq span{color:#858182;font-size:16px;padding-bottom:3px}
+.bar u{position:absolute;top:0;bottom:0;background:#F5D08A}
+.tiers{display:flex;gap:4px;margin-top:14px}
+.tiers div{flex:1;padding:8px 8px 7px;background:#211C29;color:#8D888A;font-size:11px;line-height:1.35}
+.tiers div b{display:block;font-size:14px;color:#C8C3BF;font-weight:600}
+.tiers div.on{background:var(--point);color:var(--navy)}
+.tiers div.on b{color:var(--navy)}
+.nx{margin-top:10px;font-size:13px;color:#fff}
+.nx b{color:var(--point)}
+.sumbox{background:#F7F4EF;padding:14px 16px;margin-top:18px;font-size:13px}
+.sumbox .eq small{color:var(--g2)}
+.sumbox .eq b{font-size:18px}
+.sumbox .eq b.me{color:var(--navy)}
+.sumbox .eq b.pt{font-size:20px;color:#C7860F}
+.sumbox .eq span{color:var(--g3);font-size:14px}
+.sumbox .nx{color:var(--g1);font-size:12px;margin-top:8px}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.marks span:last-child{transform:translateX(-70%)}
+.how{display:flex;flex-wrap:wrap;gap:4px 16px;padding:20px 16px 4px;font-size:13px;color:var(--g1)}
+.how span b{font-family:var(--en);font-weight:500;margin-right:6px}
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:20px;padding:14px 16px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;font-size:14px;color:var(--g3);padding-bottom:4px;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--navy);font-weight:600;border-color:var(--navy)}
+/* 분류 */
+.cat{padding:28px 0 8px;scroll-margin-top:52px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 14px}
+.cat-h h2{margin:0;font-size:22px;line-height:1}
+.cat-h .ko{font-size:13px;color:var(--g2);margin-left:8px}
+.lnk{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--g1)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 2px}
+.card{text-align:left;display:block;position:relative}
+.card .ph{aspect-ratio:4/5;background:#fff;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{padding:10px 12px 0}
+.card .no{font-family:var(--en);font-size:15px}
+.card .nm{overflow-wrap:anywhere;font-size:12px;text-transform:uppercase;letter-spacing:.03em;font-weight:600;line-height:1.35;margin-top:2px}
+.card .kn{font-size:12px;color:var(--g2);line-height:1.35}
+.card .pr{font-size:13px;font-weight:600;margin-top:6px}
+.pr s{font-weight:400;color:var(--g3);margin-right:6px}
+.pr em{font-style:normal;color:#E9A220;font-weight:700;margin-left:6px}
+.tp{font-size:11px;color:var(--g2);margin-top:3px;line-height:1.4}
+.ptitle .tp{font-size:12px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--g4)}
+.card .in{position:absolute;top:8px;left:8px;background:var(--navy);color:#fff;font-size:11px;padding:2px 7px}
+/* 하단 바 */
+.bb{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--g5);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bb .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bb .sum{flex:1;font-size:13px;line-height:1.35}
+.bb .sum b{font-size:15px}
+.btn{height:52px;padding:0 22px;background:var(--navy);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.full{width:100%}
+.btn:disabled{background:var(--g4);border-color:var(--g4);color:#fff}
+/* 시트(아래에서 올라오는 창) */
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(16,11,24,.45)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;background:#fff;max-width:480px;margin:0 auto}
+.sheet .x{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 16px;background:#fff}
+.body{padding:4px 16px 24px}
+/* 사진 넘기기 */
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.cnt{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
+.cnt i{width:6px;height:6px;border-radius:50%;background:var(--g4)}
+.cnt i.on{background:var(--navy)}
+.ptitle{padding:18px 16px 0}
+.ptitle .no{font-family:var(--en);font-size:18px}
+.ptitle .nm{font-size:18px;line-height:1.2;margin-top:4px}
+.ptitle .kn{color:var(--g2);font-size:13px}
+.ptitle .pr{font-weight:600;margin-top:6px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;font-size:13px}
+.lab b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:52px;height:40px;padding:0 12px;border:1px solid var(--g4);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+.chip.on{border-color:var(--navy);font-weight:600;box-shadow:inset 0 0 0 1px var(--navy)}
+.chip.so{color:var(--g4);text-decoration:line-through;cursor:not-allowed}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--g4)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--g4);height:40px}
+.qty button{width:44px;height:38px;font-size:18px}
+.qty span{width:36px;text-align:center;font-weight:600}
+.note{font-size:12px;color:var(--g2);line-height:1.5;margin-top:10px}
+.err{color:var(--error);font-size:13px;margin-top:10px;display:none}
+/* 사이즈표 */
+.szt{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.szt th{font-weight:400;color:var(--g2);font-size:12px;padding:6px 0 10px}
+.szt td{padding:9px 0}
+.szt tr:nth-child(even) td{background:#F7F5F2}
+.szt td:first-child{font-weight:600}
+/* 주문서 */
+.line-it{display:flex;gap:12px;align-items:center;padding:10px 0}
+.line-it img{width:64px;height:80px;object-fit:cover}
+.line-it .d{flex:1;font-size:13px;line-height:1.45}
+.line-it .d b{font-size:14px}
+.line-it .rm{font-size:12px;color:var(--g2);text-decoration:underline}
+.fld{margin-top:18px}
+.fld label{display:block;font-size:13px;margin-bottom:6px}
+.fld input{width:100%;height:48px;border:1px solid var(--g4);border-radius:0;padding:0 14px;font:inherit;font-size:16px}
+.fld input:focus{outline:none;border-color:var(--navy)}
+.tot{display:flex;justify-content:space-between;margin-top:18px;font-size:15px}
+.tot b{font-weight:600}
+.box{background:#F7F5F2;padding:14px 16px;margin-top:18px;font-size:13px;line-height:1.6}
+.box p{margin:0}
+.box p+p{margin-top:4px}
+/* 완료 */
+.done{padding:56px 16px 24px}
+.done h2{font-size:34px;line-height:1;margin:0}
+.done .s{margin-top:12px;color:var(--g1)}
+/* 시안 캡처용: 창을 전체 화면으로 펼침 */
+body.demo-full .app{display:none}
+body.demo-full .sheet .dim{display:none}
+body.demo-full .sheet .pn{position:static;max-height:none}
+body.demo-full .sheet{position:static}
+</style></head>
+<body>
+<div class="app" id="app"></div>
+
+<div class="sheet" id="sh"><div class="dim" onclick="closeSh()"></div><div class="pn" id="pn"></div></div>
+
+<script>
+const DATA = {"prods": [{"no": 1, "idx": 40, "name": "BRING IT ON SS Compression", "ko": "브링잇온 반팔 컴프레션", "cat": "ss", "price": 65900, "colors": [{"n": "블랙", "img": ["40_1", "40_2"]}, {"n": "네이비", "img": ["40_3", "40_4"]}, {"n": "레드", "img": ["40_5", "40_6"]}], "single": false, "sizes": ["S", "M", "L", "XL", "2XL", "3XL"], "stock": {"블랙|S": 74, "블랙|M": 145, "블랙|L": 168, "블랙|XL": 192, "블랙|2XL": 3, "블랙|3XL": 16, "네이비|S": 18, "네이비|M": 22, "네이비|L": 33, "네이비|XL": 45, "네이비|2XL": 24, "네이비|3XL": 13, "레드|S": 30, "레드|M": 22, "레드|L": 27, "레드|XL": 9, "레드|2XL": 9, "레드|3XL": 4}, "sz": "ss"}, {"no": 2, "idx": 41, "name": "Larva Logo SS Compression", "ko": "라바 로고 반팔 컴프레션", "cat": "ss", "price": 65900, "colors": [{"n": "블랙", "img": ["41_3", "41_4"]}, {"n": "네이비", "img": ["41_1", "41_2"]}], "single": false, "sizes": ["S", "M", "L", "XL", "2XL", "3XL"], "stock": {"블랙|S": 30, "블랙|M": 53, "블랙|L": 81, "블랙|XL": 42, "블랙|2XL": 36, "블랙|3XL": 18, "네이비|S": 12, "네이비|M": 10, "네이비|L": 29, "네이비|XL": 42, "네이비|2XL": 38, "네이비|3XL": 16}, "sz": "ss"}, {"no": 3, "idx": 1, "name": "BRING IT ON LS Compression", "ko": "브링잇온 긴팔 컴프레션", "cat": "ls", "price": 67900, "colors": [{"n": "블랙", "img": ["1_1", "1_2"]}, {"n": "네이비", "img": ["1_3", "1_4"]}, {"n": "레드", "img": ["1_5", "1_6"]}], "single": false, "sizes": ["S", "M", "L", "XL", "2XL", "3XL"], "stock": {"블랙|S": 23, "블랙|M": 43, "블랙|L": 40, "블랙|XL": 61, "블랙|2XL": 30, "블랙|3XL": 14, "네이비|S": 4, "네이비|M": 7, "네이비|L": 14, "네이비|XL": 9, "네이비|2XL": 3, "네이비|3XL": 3, "레드|S": 8, "레드|M": 14, "레드|L": 19, "레드|XL": 24, "레드|2XL": 8, "레드|3XL": 4}, "sz": "ls"}, {"no": 4, "idx": 24, "name": "Larva Logo LS Compression", "ko": "라바 로고 긴팔 컴프레션", "cat": "ls", "price": 67900, "colors": [{"n": "블랙", "img": ["24_3", "24_4"]}, {"n": "네이비", "img": ["24_1", "24_2"]}], "single": false, "sizes": ["S", "M", "L", "XL", "2XL", "3XL"], "stock": {"블랙|S": 42, "블랙|M": 79, "블랙|L": 83, "블랙|XL": 93, "블랙|2XL": 44, "블랙|3XL": 24, "네이비|S": 3, "네이비|M": 14, "네이비|L": 16, "네이비|XL": 14, "네이비|2XL": 8, "네이비|3XL": 5}, "sz": "ls"}, {"no": 5, "idx": 80, "name": "Signature Logo T", "ko": "시그니처 로고 티", "cat": "tee", "price": 45000, "colors": [{"n": "블랙", "img": ["80_3", "80_4"]}, {"n": "네이비", "img": ["80_5", "80_6"]}, {"n": "카키", "img": ["80_1", "80_2"]}], "single": false, "sizes": ["S", "M", "L", "XL", "2XL", "3XL"], "stock": {"블랙|S": 29, "블랙|M": 49, "블랙|L": 20, "블랙|XL": 21, "블랙|2XL": 12, "블랙|3XL": 6, "네이비|S": 17, "네이비|M": 37, "네이비|L": 19, "네이비|XL": 7, "네이비|2XL": 7, "네이비|3XL": 8, "카키|S": 17, "카키|M": 34, "카키|L": 36, "카키|XL": 18, "카키|2XL": 9, "카키|3XL": 4}, "sz": "tee"}, {"no": 6, "idx": 96, "name": "Strict Line Sleeveless T", "ko": "스트릭트 라인 슬리브리스 티", "cat": "sl", "price": 42000, "colors": [{"n": "블랙", "img": ["96_1", "96_2"]}], "single": true, "sizes": ["S", "M", "L", "XL", "2XL"], "stock": {"블랙|S": 15, "블랙|M": 12, "블랙|L": 16, "블랙|XL": 20, "블랙|2XL": 6}, "sz": "sl"}, {"no": 7, "idx": 79, "name": "BRING IT ON Sleeveless T", "ko": "브링잇온 슬리브리스 티", "cat": "sl", "price": 42000, "colors": [{"n": "블랙", "img": ["79_1", "79_2"]}, {"n": "네이비", "img": ["79_3", "79_4"]}, {"n": "카키", "img": ["79_5", "79_6"]}], "single": false, "sizes": ["S", "M", "L", "XL", "2XL"], "stock": {"블랙|S": 22, "블랙|M": 10, "블랙|L": 13, "블랙|XL": 19, "블랙|2XL": 24, "네이비|S": 15, "네이비|M": 14, "네이비|L": 20, "네이비|XL": 8, "네이비|2XL": 1, "카키|S": 14, "카키|M": 16, "카키|L": 26, "카키|XL": 16, "카키|2XL": 11}, "sz": "sl"}], "size": {"ss": [["사이즈", "총장", "가슴단면", "소매"], ["S", "61", "41", "29"], ["M", "63", "44", "30"], ["L", "66.5", "46", "31.5"], ["XL", "67", "48", "32"], ["2XL", "69", "50", "33"], ["3XL", "72", "52", "35"]], "ls": [["사이즈", "총장", "가슴단면", "소매"], ["S", "63", "40", "67"], ["M", "64", "43", "67.5"], ["L", "66", "45", "68"], ["XL", "68", "47", "70.5"], ["2XL", "70", "49", "71.5"], ["3XL", "73", "53", "72"]], "bt_m": [["사이즈", "허리단면", "총장", "앞밑위", "밑단단면"], ["M", "32", "42", "21", "18.5"], ["L", "34", "44", "23", "19"], ["XL", "36", "45", "23.5", "20"], ["2XL", "38", "46", "24", "21"]], "bt_w": [["사이즈", "허리단면", "엉덩이단면", "허벅지단면", "총장"], ["S", "24.5", "30", "15.5", "41"], ["M", "26.5", "32.5", "16.5", "42"], ["L", "28.5", "35", "17.5", "43"], ["XL", "30", "37.5", "18.5", "43.5"], ["2XL", "31.5", "40", "19.5", "44"]], "tee": [["사이즈", "총장", "어깨", "가슴단면", "소매"], ["S", "65", "41.5", "47.5", "30.5"], ["M", "67", "43.5", "49", "31.5"], ["L", "68.5", "45", "51.5", "33"], ["XL", "69", "47", "54", "35.5"], ["2XL", "70", "48.5", "56", "36"], ["3XL", "72.5", "50", "58", "38.5"]], "sl": [["사이즈", "총장", "어깨", "가슴단면"], ["S", "68", "36.5", "49.5"], ["M", "69", "37.5", "51"], ["L", "70", "38.5", "52.5"], ["XL", "71", "39.5", "54"], ["2XL", "72", "40.5", "55.5"]]}, "stock_at": "2026-12-14 18:34"};
+const P = DATA.prods, SZ = DATA.size;
+const CATS=[['ss','Short Sleeve Compression','반팔 컴프레션'],['ls','Long Sleeve Compression','긴팔 컴프레션'],['bt','Compression Shorts','하의 컴프레션'],['tee','T-Shirt','반팔티'],['sl','Sleeveless','나시']].filter(c=>DATA.prods.some(p=>p.cat===c[0]));
+const SZNAME={bt_m:'남성 베이스레이어 쇼츠',bt_w:'여성 베이스레이어 쇼츠'};
+const left=(p,c,s)=>(p.stock[c+'|'+s]||0)-cart.filter(x=>x.no===p.no&&x.color===(p.single?'':c)&&x.size===s).reduce((a,x)=>a+x.qty,0);
+const SW={'블랙':'#111','네이비':'#1F2340','카키':'#6E7156','레드':'#C8202B','유도':'#111','복싱':'#111','주짓떼로':'#111','레슬러':'#111','그래플러':'#111','파이터':'#111'};
+const q=new URLSearchParams(location.search);
+// 12-14 서버 연결: ?t=도장코드 (시험은 &test=시험키 — 시험 탭에만 씀)
+const API='https://script.google.com/macros/s/AKfycbzWf3rZB5vyB_wPjRV7hIefHMp5On-CGOftOrAS1Z34T9yDIWdv1T4MXf5z3As2awz-/exec';
+const CODE=(q.get('t')||'').trim(), TEST=q.get('test')||'';
+const DEMO=!!q.get('demo');
+let DOJO=q.get('d')||'○○ 주짓수';
+let DUE=q.get('due')||'12월 27일(일) 자정 마감';
+let OTHERS=DEMO?Number(q.get('n')||9):0;   // 도장 전체 장수(서버 값)
+let OPEN=true, BUSY=false;
+async function api(body){
+  if(TEST) body.test=TEST;
+  for(let i=0;i<2;i++){
+    try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return await r.json();}
+    catch(e){if(i===1)return {ok:false,error:'연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.'};await new Promise(r=>setTimeout(r,1500));}
+  }
+}
+function applyTeam(r){
+  DOJO=r.name;DUE=r.due;OTHERS=Number(r.pieces)||0;OPEN=!!r.open;
+  for(const p of P){const st={};for(const c of p.colors)for(const s of p.sizes){st[c.n+'|'+s]=Math.max(0,Number((r.left||{})[p.idx+'|'+c.n+'|'+s])||0);}p.stock=st;}
+}
+function msgScreen(t1,t2){document.getElementById('app').innerHTML=`<header class="hd"><img src="${IMGB}logo.svg" alt="KEEKi"></header><div class="done"><h2 class="en" style="margin-top:10px">${t1}</h2><div class="s">${t2}</div></div>`;}
+let cart=[];
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+const pad=n=>String(n).padStart(2,'0');
+const rateOf=t=>t>=20?0.2:t>=10?0.1:0;
+const allPcs=()=>OTHERS+cart.reduce((a,c)=>a+c.qty,0);
+const eqHtml=m=>`<div class="eq"><div><small>다른 관원</small><b>${OTHERS}</b></div><span>+</span><div><small>내가 담은</small><b class="me">${m}</b></div><span>=</span><div><small>도장 전체</small><b class="pt">${OTHERS+m}장</b></div></div>`;
+const nxHtml=t=>`<div class="nx">${t<10?`<b>${10-t}장</b> 더 모이면 모두 10% 할인`:t<20?`지금 <b>10% 할인</b> · <b>${20-t}장</b> 더 모이면 20%`:`<b>최대 20% 할인</b> 구간이에요`}</div>`;
+const dp=(v,r)=>Math.round(v*(1-r));
+function prHtml(v){const r=rateOf(allPcs());
+  const main=r?`<s>${won(v)}</s>${won(dp(v,r))}<em>${r*100}%</em>`:won(v);
+  const nxt=r===0?`10장↑ ${won(dp(v,.1))}<br>20장↑ ${won(dp(v,.2))}`:r<0.2?`20장 모이면 ${won(dp(v,.2))}`:'';
+  return `<div class="pr">${main}</div>${nxt?`<div class="tp">${nxt}</div>`:''}`;}
+const IMGB='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/img/';
+const img=f=>IMGB+f+'.jpg';
+
+function render(){
+  if(!OPEN){msgScreen('Closed','주문이 마감됐어요.<br>바꿀 내용이 있으면 관장님께 말씀해 주세요.');return;}
+  const total=OTHERS+cart.reduce((a,c)=>a+c.qty,0);
+  const mine=total-OTHERS, rNow=rateOf(total);
+  let h=`<header class="hd"><img src="${IMGB}logo.svg" alt="KEEKi"></header>
+  <section class="top">
+    <div class="caps k">Team Order</div>
+    <h1 class="en">${DOJO.replace(/</g,'')}</h1>
+    <div class="due">${DUE}</div>
+    <div class="prog">
+      ${eqHtml(mine)}
+      <div class="bar" style="margin-top:14px"><i style="width:${Math.min(OTHERS/25*100,100)}%"></i><u style="left:${Math.min(OTHERS/25*100,100)}%;width:${Math.max(0,Math.min(total/25*100,100)-Math.min(OTHERS/25*100,100))}%"></u><s style="left:40%"></s><s style="left:80%"></s></div>
+      <div class="tiers"><div class="${rNow===0?'on':''}"><b>정가</b>1~9장</div><div class="${rNow===.1?'on':''}"><b>10% 할인</b>10~19장</div><div class="${rNow===.2?'on':''}"><b>20% 할인</b>20장 이상</div></div>
+      ${nxHtml(total)}
+    </div>
+  </section>
+  <div class="how"><span><b>01</b>제품 담기</span><span><b>02</b>이름 적고 제출</span><span><b>03</b>결제는 관장님이 한 번에</span></div>
+  <nav class="tabs" id="tabs">${CATS.map((c,i)=>`<button class="${i?'':'on'}" onclick="go('${c[0]}')">${c[2]}</button>`).join('')}</nav>`;
+  for(const [k,en,ko] of CATS){
+    h+=`<section class="cat" id="c-${k}"><div class="cat-h"><div><h2 class="en" style="display:inline">${en}</h2></div><button class="lnk" onclick="openSize('${k}')">사이즈표</button></div><div class="grid">`;
+    for(const p of P.filter(p=>p.cat===k)){
+      const n=cart.filter(c=>c.no===p.no).reduce((a,c)=>a+c.qty,0);
+      h+=`<button class="card" onclick="openP(${p.no})"><div class="ph"><img src="${img(p.colors[0].img[0])}" loading="lazy" alt=""></div>
+      ${n?`<span class="in">담음 ${n}</span>`:''}
+      <div class="t"><div class="no">${pad(p.no)}</div><div class="nm">${p.name}</div><div class="kn">${p.ko}</div>${prHtml(p.price)}
+      <div class="dots">${p.single?'':p.colors.map(c=>`<i style="background:${SW[c.n]}"></i>`).join('')}</div></div></button>`;
+    }
+    h+=`</div></section>`;
+  }
+  const cnt=cart.reduce((a,c)=>a+c.qty,0), sum=cart.reduce((a,c)=>a+c.qty*c.price,0);
+  h+=`<div class="bb"><div class="in"><div class="sum">${cnt?`내가 담은 <b>${cnt}장</b> · <b>${won(dp(sum,rateOf(total)))}</b><br><span class="muted">도장 전체 ${total}장 · ${rateOf(total)?`${rateOf(total)*100}% 할인 적용 (정가 ${won(sum)})`:`정가 · ${10-total}장 더 모이면 10%`}</span>`:'<span class="muted">원하는 제품을 눌러 담아 주세요</span>'}</div>
+  <button class="btn" ${cnt?'':'disabled'} onclick="openOrder()">주문하기</button></div></div>`;
+  document.getElementById('app').innerHTML=h;
+}
+function go(k){document.getElementById('c-'+k).scrollIntoView({behavior:'smooth'});document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',CATS[i][0]===k));}
+
+let cur=null;
+function openP(no){
+  const p=P.find(p=>p.no===no);cur={p,ci:0,size:null,qty:1};drawP();open_();
+}
+function drawP(){
+  const {p,ci,size,qty}=cur, c=p.colors[ci];
+  const pn=document.getElementById('pn');
+  pn.innerHTML=`<div class="x"><span class="caps">${pad(p.no)} · ${CATS.find(x=>x[0]===p.cat)[2]}</span><button onclick="closeSh()" class="caps">닫기</button></div>
+  <div class="car" id="car" onscroll="carDot()">${c.img.map(f=>`<img src="${img(f)}" alt="">`).join('')}</div>
+  <div class="cnt" id="cnt">${c.img.map((f,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+  <div class="ptitle"><div class="no">${pad(p.no)}</div><div class="nm en">${p.name}</div><div class="kn">${p.ko}</div>${prHtml(p.price)}</div>
+  <div class="body">
+    ${p.single?'':`<div class="lab"><b>${p.idx===109?'종목':'색'}</b><span class="muted">${c.n}</span></div>
+    <div class="chips">${p.colors.map((x,i)=>`<button class="chip ${i===ci?'on':''}" onclick="cur.ci=${i};cur.size=null;drawP()">${p.idx===109?'':`<i style="background:${SW[x.n]}"></i>`}${x.n}</button>`).join('')}</div>`}
+    <div class="lab"><b>사이즈</b><button class="lnk" onclick="openSize('${p.sz}',true)">사이즈표</button></div>
+    <div class="chips">${p.sizes.map(s=>{const so=left(p,c.n,s)<=0;return `<button class="chip ${so?'so':''} ${size===s?'on':''}" ${so?'disabled':''} onclick="cur.size='${s}';cur.qty=Math.min(cur.qty,Math.max(1,left(cur.p,cur.p.colors[cur.ci].n,'${s}')));drawP()">${s}</button>`}).join('')}</div>
+    ${p.sizes.some(s=>left(p,c.n,s)<=0)?'<div class="note">줄 그은 사이즈는 품절이에요.</div>':''}
+    <div class="lab"><b>수량</b></div>
+    <div class="qty"><button onclick="cur.qty=Math.max(1,cur.qty-1);drawP()">−</button><span>${qty}</span><button onclick="cur.qty=Math.min(cur.size?Math.min(5,left(cur.p,cur.p.colors[cur.ci].n,cur.size)):5,cur.qty+1);drawP()">+</button></div>
+    <div class="err" id="perr">사이즈를 골라 주세요.</div>
+    <div style="margin-top:24px"><button class="btn full" onclick="addP()">담기 · ${won(dp(p.price*qty,rateOf(allPcs()+qty)))}</button></div>
+  </div>`;
+}
+function carDot(){const c=document.getElementById('car');const i=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll('#cnt i').forEach((d,k)=>d.classList.toggle('on',k===i));}
+function addP(){
+  const {p,ci,size,qty}=cur;
+  if(!size){document.getElementById('perr').style.display='block';return;}
+  const color=p.single?'':p.colors[ci].n;
+  const ex=cart.find(c=>c.no===p.no&&c.color===color&&c.size===size);
+  if(ex) ex.qty+=qty; else cart.push({no:p.no,name:p.name,ko:p.ko,color,size,qty,price:p.price,img:p.colors[ci].img[0]});
+  closeSh();render();
+}
+function openSize(key,back){
+  const keys=key==='bt'?['bt_m','bt_w']:[key];
+  const catOf=k=>k.startsWith('bt')?'bt':k, name=SZNAME[key]||CATS.find(x=>x[0]===catOf(key))[2];
+  const tb=k=>{const t=SZ[k];return `${keys.length>1?`<div class="lab"><b>${SZNAME[k]}</b></div>`:''}<table class="szt"><tr>${t[0].map(x=>`<th>${x}</th>`).join('')}</tr>${t.slice(1).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`};
+  const bottom=catOf(key)==='bt';
+  document.getElementById('pn').innerHTML=`<div class="x"><span class="caps">${name} 사이즈표 · cm</span><button class="caps" onclick="${back?'drawP()':'closeSh()'}">${back?'돌아가기':'닫기'}</button></div>
+  <div class="body">${keys.map(tb).join('')}
+  <div class="note">${bottom?'• 평소 잘 맞는 하의를 바닥에 펴고 허리 너비를 재서 허리단면과 비교해 보세요.':`• ${name}는 모든 제품이 같은 사이즈표를 써요.<br>• 평소 잘 맞는 옷을 바닥에 펴고 겨드랑이 아래 가슴 너비를 재서 가슴단면과 비교해 보세요.`}</div></div>`;
+  open_();
+}
+function openOrder(){
+  const sum=cart.reduce((a,c)=>a+c.qty*c.price,0);
+  document.getElementById('pn').innerHTML=`<div class="x"><span class="caps">주문 확인</span><button class="caps" onclick="closeSh()">닫기</button></div>
+  <div class="body">
+    ${cart.map((c,i)=>`<div class="line-it"><img src="${img(c.img)}" alt=""><div class="d"><b>${pad(c.no)} ${c.name}</b><br>${c.color?c.color+' · ':''}${c.size} · ${c.qty}장<br>${won(c.price*c.qty)}</div><button class="rm" onclick="cart.splice(${i},1);render();cart.length?openOrder():closeSh()">빼기</button></div>`).join('')}
+    <div class="sumbox">${eqHtml(cart.reduce((a,c)=>a+c.qty,0))}${nxHtml(allPcs())}</div>
+    ${(()=>{const r=rateOf(allPcs());return r?`<div class="tot" style="color:var(--g2)"><span>정가 합계</span><span>${won(sum)}</span></div><div class="tot" style="margin-top:6px;color:#E9A220"><span>단체 할인 ${r*100}%</span><span>−${won(sum-dp(sum,r))}</span></div><div class="tot" style="margin-top:6px"><span>예상 금액</span><b>${won(dp(sum,r))}</b></div>`:`<div class="tot"><span>합계 (할인 전)</span><b>${won(sum)}</b></div><div class="tp" style="text-align:right">도장 전체 10장이 모이면 ${won(dp(sum,.1))} · 20장이면 ${won(dp(sum,.2))}</div>`})()}
+    <div class="fld"><label>이름</label><input id="nm" placeholder="홍길동" autocomplete="name"></div>
+    <div class="fld"><label>휴대폰 번호 끝 4자리 <span class="muted">· 같은 이름 구분용</span></label><input id="ph" inputmode="numeric" maxlength="4" placeholder="1234"></div>
+    <div class="err" id="oerr">이름과 휴대폰 끝 4자리를 적어 주세요.</div>
+    <div class="box"><p>• 할인은 마감 때 도장 전체 장수로 최종 확정돼요. (10장 이상 10%, 20장 이상 20%) 위 금액은 지금까지 모인 장수 기준이에요.</p><p>• 결제는 관장님이 한 번에 하시고, 도장으로 함께 보내드려요.</p><p>• 바꾸고 싶으면 마감 전까지 같은 이름·번호로 다시 주문하면 새 주문으로 바뀌어요.</p></div>
+    <div style="margin-top:20px"><button class="btn full" id="sendbt" onclick="submitO()">이대로 제출</button></div>
+  </div>`;
+  open_();
+}
+async function submitO(){
+  if(BUSY)return;
+  const nm=document.getElementById('nm').value.trim(), ph=document.getElementById('ph').value.trim();
+  const er=document.getElementById('oerr');
+  if(!nm||!/^\d{4}$/.test(ph)){er.textContent='이름과 휴대폰 끝 4자리를 적어 주세요.';er.style.display='block';return;}
+  if(DEMO){return doneScreen(nm,cart.map(c=>`${pad(c.no)} ${c.ko}${c.color?' · '+c.color:''} · ${c.size} · ${c.qty}장`),OTHERS+cart.reduce((a,c)=>a+c.qty,0));}
+  BUSY=true;const bt=document.getElementById('sendbt');bt.disabled=true;bt.textContent='보내는 중…';er.style.display='none';
+  const r=await api({action:'order',t:CODE,name:nm,ph4:ph,items:cart.map(c=>({idx:P.find(p=>p.no===c.no).idx,color:c.color,size:c.size,qty:c.qty}))});
+  BUSY=false;
+  if(!r.ok){bt.disabled=false;bt.textContent='이대로 제출';er.textContent=r.error||'접수하지 못했어요. 다시 눌러 주세요.';er.style.display='block';
+    const t=await api({action:'team',t:CODE});if(t.ok)applyTeam(t);return;}
+  doneScreen(nm,r.lines||[],r.dojoPieces);
+  const t=await api({action:'team',t:CODE});if(t.ok)applyTeam(t);
+}
+function doneScreen(nm,lines,dojoPieces){
+  closeSh();
+  document.getElementById('app').innerHTML=`<header class="hd"><img src="${IMGB}logo.svg" alt="KEEKi"></header>
+  <div class="done"><div class="caps muted">${DOJO}</div><h2 class="en" style="margin-top:10px">Order<br>Received</h2>
+  <div class="s">${nm.replace(/[<>]/g,'')}님 주문이 접수됐어요.</div>
+  <div class="box">${lines.map(l=>`<p>${String(l).replace(/[<>]/g,'')}</p>`).join('')}</div>
+  <div class="note" style="margin-top:16px">• 지금 도장 전체 ${dojoPieces}장이에요.<br>• 마감(${DUE.replace(' 마감','')}) 후 관장님께 전체 주문과 금액을 보내드려요.<br>• 바꾸려면 같은 링크에서 같은 이름·번호로 다시 주문해 주세요. 새 주문으로 바뀌어요.</div>
+  <div style="margin-top:28px"><button class="btn line full" onclick="cart=[];render();scrollTo(0,0)">다른 사람 주문 이어서 하기</button></div></div>`;
+  scrollTo(0,0);
+}
+function open_(){document.getElementById('sh').classList.add('on');document.getElementById('pn').scrollTop=0;document.body.style.overflow='hidden';}
+function closeSh(){document.getElementById('sh').classList.remove('on');document.body.style.overflow='';}
+(async function(){
+  if(DEMO){render();return;}
+  if(!CODE){msgScreen('Team Order','링크가 맞지 않아요.<br>관장님께 받은 링크로 다시 열어 주세요.');return;}
+  msgScreen('Team Order','불러오는 중…');
+  const r=await api({action:'team',t:CODE});
+  if(!r.ok){msgScreen('Team Order',r.error||'불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.');return;}
+  applyTeam(r);render();
+})();
+// 시안 캡처용: ?demo=p5 (제품창) / size-ss / order / done
+(function(){const d=q.get('demo');if(!d)return;if(q.get('full'))document.body.classList.add('demo-full');
+ if(d==='cart'||d==='order'||d==='done'){cart=[{no:1,name:P[0].name,ko:P[0].ko,color:'블랙',size:'L',qty:1,price:P[0].price,img:P[0].colors[0].img[0]},{no:3,name:P[2].name,ko:P[2].ko,color:'네이비',size:'L',qty:1,price:P[2].price,img:P[2].colors[1].img[0]}];render();}
+ if(d.startsWith('p')){openP(+d.slice(1));if(q.get('ci')){cur.ci=+q.get('ci');}if(q.get('s')){cur.size=q.get('s');}drawP();if(q.get('back'))setTimeout(()=>{const c=document.getElementById('car');c.scrollLeft=c.clientWidth;},50);}
+ if(d.startsWith('size-'))openSize(d.slice(5));
+ if(d==='order')openOrder();
+ if(d==='done'){openOrder();document.getElementById('nm').value='김키키';document.getElementById('ph').value='1234';submitO();}
+})();
+</script>
+</body></html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEEKi TEAM ORDER · 관장님 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500&display=swap">
+<style>
+/* 단체 주문 페이지 시안 v01 — 사이트 토큰(04_레퍼런스분석 10절) 그대로: 흰 바탕·네이비·노랑은 네이비 블록 안에만·모서리 0·그림자 없음·줄 나눈 목록 없음 */
+:root{--navy:#100B18;--point:#E9A220;--g1:#464249;--g2:#6D686C;--g3:#8D888A;--g4:#C8C3BF;--g5:#EDE8E1;--error:#B3261E;
+--en:"Clash Grotesk",sans-serif;--ko:"Pretendard",-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--navy);font-family:var(--ko);font-size:14px;line-height:1.6;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.en{font-family:var(--en);font-weight:500;text-transform:uppercase;letter-spacing:-.01em}
+.caps{text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.muted{color:var(--g2)}
+.app{max-width:480px;margin:0 auto;padding-bottom:96px;overflow-x:hidden}
+/* 헤더 */
+.hd{height:48px;display:flex;align-items:center;justify-content:center;position:relative}
+.hd img{height:16px}
+.hd .r{position:absolute;right:16px;top:0;height:48px;display:flex;align-items:center}
+/* 네이비 블록 */
+.top{background:var(--navy);color:#fff;padding:32px 16px 28px}
+.top .k{color:var(--point)}
+.top h1{font-size:44px;line-height:.95;margin:10px 0 0}
+.top .dojo{font-size:18px;font-weight:600;margin-top:18px}
+.top .due{color:#B4B0AD;font-size:13px;margin-top:2px}
+.prog{margin-top:22px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline}
+.prog .now{font-size:15px;font-weight:600}
+.prog .now b{color:var(--point);font-weight:600}
+.bar{position:relative;height:4px;background:#38353C;margin:12px 0 8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--point)}
+.bar s{position:absolute;top:-4px;width:1px;height:12px;background:#858182}
+.marks{position:relative;height:18px;font-size:11px;color:#B4B0AD}
+.tiers{display:flex;gap:4px;margin-top:14px}
+.tiers div{flex:1;padding:8px 8px 7px;background:#211C29;color:#8D888A;font-size:11px;line-height:1.35}
+.tiers div b{display:block;font-size:14px;color:#C8C3BF;font-weight:600}
+.tiers div.on{background:var(--point);color:var(--navy)}
+.tiers div.on b{color:var(--navy)}
+.nx{margin-top:10px;font-size:13px;color:#fff}
+.nx b{color:var(--point)}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.marks span:last-child{transform:translateX(-70%)}
+.how{display:flex;flex-wrap:wrap;gap:4px 16px;padding:20px 16px 4px;font-size:13px;color:var(--g1)}
+.how span b{font-family:var(--en);font-weight:500;margin-right:6px}
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:20px;padding:14px 16px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;font-size:14px;color:var(--g3);padding-bottom:4px;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--navy);font-weight:600;border-color:var(--navy)}
+/* 분류 */
+.cat{padding:28px 0 8px;scroll-margin-top:52px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 14px}
+.cat-h h2{margin:0;font-size:22px;line-height:1}
+.cat-h .ko{font-size:13px;color:var(--g2);margin-left:8px}
+.lnk{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--g1)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 2px}
+.card{text-align:left;display:block;position:relative}
+.card .ph{aspect-ratio:4/5;background:#fff;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{padding:10px 12px 0}
+.card .no{font-family:var(--en);font-size:15px}
+.card .nm{overflow-wrap:anywhere;font-size:12px;text-transform:uppercase;letter-spacing:.03em;font-weight:600;line-height:1.35;margin-top:2px}
+.card .kn{font-size:12px;color:var(--g2);line-height:1.35}
+.card .pr{font-size:13px;font-weight:600;margin-top:6px}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--g4)}
+.card .in{position:absolute;top:8px;left:8px;background:var(--navy);color:#fff;font-size:11px;padding:2px 7px}
+/* 하단 바 */
+.bb{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--g5);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bb .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bb .sum{flex:1;font-size:13px;line-height:1.35}
+.bb .sum b{font-size:15px}
+.btn{height:52px;padding:0 22px;background:var(--navy);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.btn.line{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.full{width:100%}
+.btn:disabled{background:var(--g4);border-color:var(--g4);color:#fff}
+/* 시트(아래에서 올라오는 창) */
+.sheet{position:fixed;inset:0;z-index:20;display:none}
+.sheet.on{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(16,11,24,.45)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;background:#fff;max-width:480px;margin:0 auto}
+.sheet .x{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 16px;background:#fff}
+.body{padding:4px 16px 24px}
+/* 사진 넘기기 */
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
+.cnt{display:flex;justify-content:center;gap:6px;padding:10px 0 0}
+.cnt i{width:6px;height:6px;border-radius:50%;background:var(--g4)}
+.cnt i.on{background:var(--navy)}
+.ptitle{padding:18px 16px 0}
+.ptitle .no{font-family:var(--en);font-size:18px}
+.ptitle .nm{font-size:18px;line-height:1.2;margin-top:4px}
+.ptitle .kn{color:var(--g2);font-size:13px}
+.ptitle .pr{font-weight:600;margin-top:6px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;font-size:13px}
+.lab b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:52px;height:40px;padding:0 12px;border:1px solid var(--g4);display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+.chip.on{border-color:var(--navy);font-weight:600;box-shadow:inset 0 0 0 1px var(--navy)}
+.chip.so{color:var(--g4);text-decoration:line-through;cursor:not-allowed}
+.chip i{width:12px;height:12px;border-radius:50%;border:1px solid var(--g4)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--g4);height:40px}
+.qty button{width:44px;height:38px;font-size:18px}
+.qty span{width:36px;text-align:center;font-weight:600}
+.note{font-size:12px;color:var(--g2);line-height:1.5;margin-top:10px}
+.err{color:var(--error);font-size:13px;margin-top:10px;display:none}
+/* 사이즈표 */
+.szt{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
+.szt th{font-weight:400;color:var(--g2);font-size:12px;padding:6px 0 10px}
+.szt td{padding:9px 0}
+.szt tr:nth-child(even) td{background:#F7F5F2}
+.szt td:first-child{font-weight:600}
+/* 주문서 */
+.line-it{display:flex;gap:12px;align-items:center;padding:10px 0}
+.line-it img{width:64px;height:80px;object-fit:cover}
+.line-it .d{flex:1;font-size:13px;line-height:1.45}
+.line-it .d b{font-size:14px}
+.line-it .rm{font-size:12px;color:var(--g2);text-decoration:underline}
+.fld{margin-top:18px}
+.fld label{display:block;font-size:13px;margin-bottom:6px}
+.fld input{width:100%;height:48px;border:1px solid var(--g4);border-radius:0;padding:0 14px;font:inherit;font-size:16px}
+.fld input:focus{outline:none;border-color:var(--navy)}
+.tot{display:flex;justify-content:space-between;margin-top:18px;font-size:15px}
+.tot b{font-weight:600}
+.box{background:#F7F5F2;padding:14px 16px;margin-top:18px;font-size:13px;line-height:1.6}
+.box p{margin:0}
+.box p+p{margin-top:4px}
+/* 완료 */
+.done{padding:56px 16px 24px}
+.done h2{font-size:34px;line-height:1;margin:0}
+.done .s{margin-top:12px;color:var(--g1)}
+
+.sec{padding:28px 16px 0}
+.sec h3{font-size:13px;font-weight:600;margin:0 0 12px}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.kv.big{font-size:17px;font-weight:600;padding-top:10px}
+.per{padding:10px 0}
+.per b{font-size:14px}
+.per div{font-size:13px;color:var(--g1);line-height:1.55}
+.agg{font-size:13px;line-height:1.7}
+.pay{display:grid;grid-template-columns:1fr;gap:8px;margin-top:4px}
+.acct{background:#F7F5F2;padding:14px 16px;font-size:14px;line-height:1.7;margin-top:8px}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;background:var(--navy);color:#fff;margin-left:6px;vertical-align:2px}
+</style></head><body><div class="app" id="app"></div>
+<script>
+// 12-14 서버 연결: ?t=도장코드&k=관장키 (시험은 &test=시험키)
+const API='https://script.google.com/macros/s/AKfycbzWf3rZB5vyB_wPjRV7hIefHMp5On-CGOftOrAS1Z34T9yDIWdv1T4MXf5z3As2awz-/exec';
+const MEMBER_PAGE='https://keeki.kr/team';   // 관원 주문 페이지 주소 (숨김 페이지 주소 확정 후 맞출 것)
+const IMGB='https://cdn.jsdelivr.net/gh/keekisports-svg/keeki-site@main/img/';
+const q=new URLSearchParams(location.search);
+const CODE=(q.get('t')||'').trim(), KEY=(q.get('k')||'').trim(), TEST=q.get('test')||'';
+const won=n=>'₩'+Number(n).toLocaleString('ko-KR');
+const PRICE={"1": 65900, "2": 65900, "3": 67900, "4": 67900, "5": 45000, "6": 42000, "7": 42000}; // 제품 번호→정가 (index.html DATA 와 같은 값, 서버 합계와 대조해 다르면 금액 숨김)
+const esc=v=>String(v==null?'':v).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const app=document.getElementById('app');
+const head=`<header class="hd"><img src="${IMGB}logo.svg" alt="KEEKi"></header>`;
+async function api(body){
+  if(TEST) body.test=TEST;
+  for(let i=0;i<2;i++){
+    try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return await r.json();}
+    catch(e){if(i===1)return {ok:false,error:'연결이 불안정해요. 잠시 뒤 새로고침해 주세요.'};await new Promise(r=>setTimeout(r,1500));}
+  }
+}
+function msg(t){app.innerHTML=head+`<div class="sec" style="padding-top:40px"><div class="note">${t}</div></div>`;}
+function copyLink(u,b){(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent='복사했어요';},()=>{prompt('아래 주소를 길게 눌러 복사해 주세요',u);});}
+function draw(r){
+  const total=r.pieces, people=r.people||[];
+  const st=String(r.state||''), paid=st==='결제완료', open=!!r.open;
+  const memberUrl=MEMBER_PAGE+'?t='+encodeURIComponent(CODE);
+  let h=head+`<section class="top"><div class="caps k">Team Order · 관장님 화면</div><h1 class="en">${esc(r.name)}</h1>
+  <div class="due">${esc(r.due)} · ${paid?'결제 확인됨':open?'주문 받는 중':'마감 · 견적'}</div>
+  <div class="prog"><div class="row"><span class="now">관원 ${people.length}명 · 도장 전체 <b>${total}장</b></span></div>
+  <div class="bar"><i style="width:${Math.min(total/25*100,100)}%"></i><s style="left:40%"></s><s style="left:80%"></s></div>
+  <div class="tiers"><div class="${r.rate===0?'on':''}"><b>정가</b>1~9장</div><div class="${r.rate===0.1?'on':''}"><b>10% 할인</b>10~19장</div><div class="${r.rate===0.2?'on':''}"><b>20% 할인</b>20장 이상</div></div>
+  <div class="nx">${open?(total<10?`<b>${10-total}장</b> 더 모이면 모두 10% 할인`:total<20?`지금 <b>10% 할인</b> · <b>${20-total}장</b> 더 모이면 20%`:`<b>최대 20% 할인</b> 구간이에요`):(r.rate?`마감 · <b>${Math.round(r.rate*100)}% 할인</b> 확정`:'마감 · 할인 없음 (10장 미만)')}</div></div></section>`;
+  if(open){
+    h+=`<div class="sec"><h3>관원 링크</h3><div class="box" style="margin-top:0"><p>단톡방에 아래 링크를 올려 주세요.</p><p class="muted" style="word-break:break-all">${esc(memberUrl)}</p></div>
+    <div style="margin-top:10px"><button class="btn line full" onclick="copyLink('${esc(memberUrl)}',this)">링크 복사</button></div></div>
+    <div class="sec"><h3>지금까지</h3><div class="kv"><span>정가 합계 (${total}장)</span><span>${won(r.sum)}</span></div>
+    <div class="kv"><span>단체 할인 ${Math.round(r.rate*100)}%</span><span>−${won(r.disc)}</span></div>
+    <div class="kv"><span>배송비</span><span>${r.ship?won(r.ship):'무료'}</span></div>
+    <div class="kv big"><span>예상 결제 금액</span><span>${won(r.pay)}</span></div>
+    <div class="note">• 마감 후 재고를 한 번 더 확인해 금액을 확정하고 결제 방법을 이 화면에 열어 드려요.</div></div>`;
+  }else{
+    h+=`<div class="sec"><h3>견적</h3><div class="kv"><span>정가 합계 (${total}장)</span><span>${won(r.sum)}</span></div>
+    <div class="kv"><span>단체 할인 ${Math.round(r.rate*100)}%</span><span>−${won(r.disc)}</span></div>
+    <div class="kv"><span>배송비</span><span>${r.ship?won(r.ship):'무료'}</span></div>
+    <div class="kv big"><span>결제할 금액</span><span>${won(r.pay)}</span></div></div>`;
+    if(paid){
+      h+=`<div class="sec"><h3>결제</h3><div class="note">• 결제가 확인됐어요. 출고되면 문자로 알려드려요.</div></div>`;
+    }else if(st==='마감'&&!total){
+      h+=`<div class="sec"><div class="note">• 마감까지 들어온 주문이 없어요. 다시 열고 싶으시면 KEEKi에 말씀해 주세요.</div></div>`;
+    }else if(st==='마감'){
+      h+=`<div class="sec"><h3>결제 방법</h3>
+      ${r.card?`<div class="pay"><a class="btn full" href="${esc(r.card)}" target="_blank" rel="noopener" style="display:flex;text-decoration:none">카드로 결제</a></div>
+      <div class="note">• 결제 창에서 <b>비회원 구매</b>로 결제해 주세요. 배송지는 도장 주소로 적어 주세요.</div>`:`<div class="note">• 카드 결제 링크는 준비되면 이 화면에 나와요.</div>`}
+      <div class="acct" style="margin-top:16px">계좌이체<br>${esc(r.account)}<br><b>${won(r.pay)}</b></div>
+      <div class="note">• 입금자명을 도장 이름으로 해 주세요.<br>• 계좌이체로 결제하시면 받으실 주소는 카카오톡으로 여쭤볼게요. 입금과 주소가 확인되면 바로 출고하고 문자로 알려드려요.</div></div>`;
+    }else{
+      h+=`<div class="sec"><div class="note">• 마감됐어요. 재고 확인 뒤 결제 방법을 이 화면에 열어 드려요.</div></div>`;
+    }
+  }
+  // 사람별 금액: 줄 앞 번호(01~07)·끝 수량(N장)으로 정가 계산 → 도장 할인율 적용. 전체 정가가 서버 합계와 다르면 숨김(틀린 금액 노출 방지)
+  const calc=people.map(p=>{let s=0,n=0,bad=false;(p.lines||[]).forEach(l=>{const m=/^(\d{2})\s.*·\s*(\d+)장\s*$/.exec(String(l).trim());if(!m||!PRICE[+m[1]]){bad=true;return;}s+=PRICE[+m[1]]*(+m[2]);n+=+m[2];});return {s,n,bad};});
+  const okAmt=people.length>0&&!calc.some(c=>c.bad)&&calc.reduce((a,c)=>a+c.s,0)===Number(r.sum);
+  const payOf=c=>Math.round(c.s*(1-r.rate));
+  const sumPay=calc.reduce((a,c)=>a+payOf(c),0);
+  h+=`<div class="sec"><h3>주문한 사람 ${people.length}명</h3>
+  ${people.length?(okAmt?`<div class="note" style="margin:0 0 12px">• 할인 ${Math.round(r.rate*100)}% 반영한 사람별 금액이에요. 관원에게 이 금액을 받으시면 돼요.${open?' 마감 전이라 장수에 따라 바뀔 수 있어요.':''}</div>`:`<div class="note" style="margin:0 0 12px">• 사람별 금액을 계산하지 못했어요. KEEKi에 문의해 주세요.</div>`):''}
+  ${people.map((p,i)=>`<div class="per"><div style="display:flex;justify-content:space-between;gap:12px"><b>${esc(p.name)} <span class="muted">${esc(p.ph4)}</span></b>${okAmt?`<b>${won(payOf(calc[i]))}</b>`:''}</div>${(p.lines||[]).map(l=>`<div>${esc(l)}</div>`).join('')}${okAmt&&r.rate?`<div class="muted" style="font-size:12px">정가 ${won(calc[i].s)} · ${calc[i].n}장</div>`:''}</div>`).join('')||'<div class="note">아직 주문이 없어요.</div>'}
+  ${okAmt?`<div class="kv big" style="margin-top:14px"><span>사람별 금액 합계</span><span>${won(sumPay)}</span></div>${sumPay+Number(r.ship||0)===Number(r.pay)?`<div class="note">• 위 결제 금액과 같아요.</div>`:`<div class="note" style="color:#B3261E">• 결제 금액 ${won(r.pay)}과 ${won(Math.abs(r.pay-sumPay-Number(r.ship||0)))} 차이가 나요. KEEKi에 문의해 주세요.</div>`}`:''}</div>
+  <div class="sec" style="padding-bottom:32px"><div class="note">• 관원은 마감 전까지 같은 이름·번호로 다시 주문해 바꿀 수 있어요.<br>• 이 화면 주소는 관장님만 갖고 계세요.</div></div>`;
+  app.innerHTML=h;
+}
+(async function(){
+  if(!CODE||!KEY){msg('링크가 맞지 않아요. KEEKi에서 받은 관장님 링크로 다시 열어 주세요.');return;}
+  msg('불러오는 중…');
+  const r=await api({action:'lead',t:CODE,k:KEY});
+  if(!r.ok){msg(esc(r.error||'불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'));return;}
+  draw(r);
+})();
+</script></body></html>
