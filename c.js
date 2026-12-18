@@ -411,7 +411,8 @@ KK_READY.push(()=>{
 // 12-07 대표: 사이즈 정보 설문(사이트 안) — 문자 링크 https://keeki.kr/?fit=코드&p=상품번호_사이즈.상품번호_사이즈
 // 답은 구글 Apps Script(ENDPOINT)로 보내 시트에 한 줄씩 쌓임. ENDPOINT 비어 있으면 '준비 중' 안내만(답 버리지 않게 제출 막음).
 KK_READY.push(()=>{
- const q=new URLSearchParams(location.search),code=(q.get('fit')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);if(!code)return;
+ // 12-18: 저장 서버 규칙(영문·숫자 4~16자)과 같게. 짧은 코드(예: 12-07 BF1)는 뒤에 X를 붙여 4자로 → 서버가 거부해 답이 사라지던 문제 막음
+ const q=new URLSearchParams(location.search);let code=(q.get('fit')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,16);if(!code)return;while(code.length<4)code+='X';
  const ENDPOINT='https://script.google.com/macros/s/AKfycbw5zvYE-DWPUQaPS34-7YXuJWm9MzEI-PNss9U9d9vBc5xW5V5D1TB6ZRjBHWahWYo6cg/exec';
  const NM={"1": "브링잇온 긴팔 컴프레션", "24": "라바 로고 긴팔 컴프레션", "26": "넥 심볼 긴팔 컴프레션", "31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "47": "비컴 어 리얼 스포츠 티(태권도)", "50": "100일 캘린더", "55": "스포츠 와플 롱슬리브", "63": "뉴 심볼 티", "69": "프리미엄 양말 세트", "71": "크레도 마크 반팔 컴프레션", "72": "시그니처 로고 백", "73": "시그니처 로고 쇼츠", "77": "스퀘어 자카드 롱슬리브", "78": "스퀘어 자카드 래글런 티(여)", "79": "브링잇온 슬리브리스 티", "80": "시그니처 로고 티", "81": "퍼포먼스 투인원 쇼츠", "82": "베이직 헤어밴드", "83": "불즈아이 긴팔 컴프레션", "84": "시그니처 베이스레이어 쇼츠(여)", "85": "컴뱃클럽 리미티드 티", "88": "리얼 스포츠 후디", "96": "스트릭트 라인 슬리브리스 티", "99": "디파이 후디", "101": "시그니처 로고 조거 팬츠", "102": "에어폼 와플 집업 후디", "103": "에센셜 로고 반팔 컴프레션", "104": "스탠다드 하프넥 반팔 컴프레션", "109": "리얼 스포츠 텐셀 티", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};
  const PICK=["40", "55", "80", "41", "1", "104", "103", "88", "77", "26", "84", "24", "83", "78", "102", "79", "81", "47", "99", "31", "69", "72", "101", "96", "51", "82", "71"];
@@ -493,10 +494,10 @@ KK_READY.push(()=>{
   const thanks=()=>{const rv=its[0]?`<a href="/shop_view/?idx=${its[0].no}#kkc-rev">구매평으로도 남기기</a>`:'';
    el.querySelector('.w').innerHTML=`<div class="top"><div class="lg">KEEKi</div><button class="x" type="button" aria-label="닫기">×</button></div><div class="done"><div class="lab">THANK YOU</div><h1>소중한 이야기 감사합니다</h1><p class="sub">더 좋은 제품과 정확한 사이즈 추천으로 돌려드릴게요.</p>${rv}</div>`;
    el.querySelector('.x').onclick=close};
-  const send=()=>fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-  const fail=()=>{const d=el.querySelector('.done');if(!d)return;d.innerHTML=`<div class="lab">NOT SENT</div><h1>전송이 안 됐어요</h1><p class="sub">인터넷 연결을 확인하고 다시 눌러 주세요.</p><button class="go" type="button">다시 보내기</button>`;
-   d.querySelector('.go').onclick=()=>{thanks();send().catch(fail)}};
-  thanks();send().catch(fail);
+  // 12-18: 저장 서버가 'ok'(시트에 적은 뒤에만 돌려줌)라고 답해야 감사 화면. 그 전엔 '보내는 중', 실패면 다시 보내기 — 조용히 사라지는 답 0
+  const send=()=>fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw new Error(t.slice(0,40))});
+  const fail=()=>{go.disabled=false;go.textContent='다시 보내기';err.textContent='전송이 안 됐어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'};
+  send().catch(()=>new Promise(r=>setTimeout(r,1500)).then(send)).then(thanks).catch(fail);
  };
 });
 
