@@ -173,7 +173,9 @@
   function title(g){var t=g.querySelector('.dropdown-toggle');return t?t.textContent.replace(/\((필수|선택)\)/g,'').replace(/\s+/g,' ').trim():''}
   function isReq(g){var a=its(g);return a.some(function(x){return x.req})||(/\(필수\)/.test(g.textContent)&&!/\(선택\)/.test(g.textContent))||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
   var base=null;
-  function lab(x){return esc(SZ(x.nm))+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
+  /* 12-18 대표: 옵션 한 줄 — '3XL(115~120)'·'유도(JUDOKA)'는 위 큰 글자·아래 작은 글자 두 단으로(값·순서 그대로, 보이는 모양만) */
+  function stk(t){var m=String(SZ(t)).match(/^([^()]+?)\s*\(([^()]+)\)$/);return m?'<span class="st"><b>'+esc(m[1])+'</b><i>'+esc(m[2])+'</i></span>':esc(SZ(t))}
+  function lab(x){return stk(x.nm)+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
   var sel={};
   /* 12-08 대표: 레퍼런스(UVU)처럼 — 구매하기·네이버페이 버튼 없앰, 옵션 고르고 Add to Cart → 오른쪽 장바구니 창. 선물하기는 작게 같은 줄. 함께 사면 좋은 상품은 버튼 위 작은 줄(아임웹은 추가 상품만 따로 담기 불가) */
   slot.innerHTML='<div class="kb-opts"></div><div class="kb-add"></div><div class="kb-selw"></div><p class="msg err" id="kb-err"></p><div class="btns kb-row"><a class="btn fill" id="kb-cart">Add to Cart</a><a class="btn line kb-gift" id="kb-gift">선물하기</a></div><div class="kb-paynote"><p>로그인 후 주문하면 회원 등급 혜택이 적용돼요.</p><p class="np"><span class="np-m" role="img" aria-label="네이버페이"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 14" width="34" height="14"><circle cx="6.5" cy="7" r="6.5" fill="#03C75A"/><path d="M3.9 4.1h1.8l1.9 2.8V4.1h1.7v5.8H7.6L5.6 7.1v2.8H3.9z" fill="#fff"/><text x="15" y="10.2" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="10.5" fill="#1E1E1E">pay</text></svg></span><span>네이버페이는 주문서에서 고를 수 있어요.</span></p></div>';
@@ -202,7 +204,7 @@
    var gs=groups().filter(isReq);ob.innerHTML='';
    /* 12-08 대표: 등급 제한 상품(아임웹 Limited 카테고리, 예: 컴뱃클럽 리미티드 티) — 권한 없으면 아임웹이 옵션을 막음(blocked). '먼저 골라 주세요' 대신 이유를 보여 줌 */
    if(BLK()){var w0=document.createElement('div');w0.className='kb-g';var f=its(gs[0]);
-    w0.innerHTML='<div class="lab"><span class="caps">'+esc(title(gs[0]))+'</span></div><div class="chips">'+f.map(function(x){return '<a class="chip x">'+esc(SZ(x.nm))+'</a>'}).join('')+'</div><p class="kb-note on"><span>'+BLKMSG()+'</span></p>';ob.appendChild(w0);return}
+    w0.innerHTML='<div class="lab"><span class="caps">'+esc(title(gs[0]))+'</span></div><div class="chips">'+f.map(function(x){return '<a class="chip x">'+stk(x.nm)+'</a>'}).join('')+'</div><p class="kb-note on"><span>'+BLKMSG()+'</span></p>';ob.appendChild(w0);return}
    gs.forEach(function(g,gi){var all=its(g),a=all.filter(function(x){return x.el||x.x});var w=document.createElement('div');w.className='kb-g';
     var virt=false;if(!a.length&&gi===1&&PRE){virt=true;a=PRE.sizes.map(function(z){return {nm:z,v:1,x:soldAll(z),pr:null,left:0}})}
     w.innerHTML='<div class="lab"><span class="caps">'+esc(title(g))+(/사이즈|size/i.test(title(g))&&document.querySelector('.kk-sf-btn')?'<a class="kb-sf" role="button">Size Finder</a>':'')+'</span><span class="muted">'+(sel[gi]?esc(SZ(sel[gi])):(virt&&pend?esc(SZ(pend)):''))+'</span></div><div class="chips"></div><p class="kb-note"></p>';
@@ -212,6 +214,7 @@
     if(low.length)nt.innerHTML='<span class="muted">남은 수량 적음 · '+low.join(' · ')+'</span>';
     var sx=a.filter(function(x){return x.x&&x.rs});
     if(sx.length&&!low.length)nt.innerHTML='<span class="muted">품절 사이즈를 누르면 재입고 알림을 신청할 수 있어요</span>';
+    if(/사이즈|size/i.test(title(g)))w.classList.add('kb-one');else if(a.length>4&&a.some(function(x){return /\(/.test(x.nm)}))w.classList.add('kb-grid');
     a.forEach(function(x){var c=document.createElement('a');c.className='chip'+(x.x?' x':'')+((sel[gi]===x.nm||(x.v&&pend===x.nm))?' on':'');c.innerHTML=lab(x);
      c.onclick=function(){er.classList.remove('on');
       if(x.v){if(x.x){nt.innerHTML='<span class="muted">'+esc(x.nm)+' 전 컬러 품절 · '+esc(title(gs[0]))+'을(를) 고르면 재입고 알림을 신청할 수 있어요</span>';return}pend=(pend===x.nm)?null:x.nm;draw();if(pend!=null&&sel[0]!=null)pickPend(1);return}  /* 12-10: 컬러를 이미 골랐는데 아임웹 사이즈 목록이 늦게 와서 임시 칩이 보일 때 누른 사이즈 — 목록이 오면 바로 아임웹에 선택(전엔 이때 사이즈가 안 들어가 'Size 옵션을 골라 주세요') */
