@@ -1020,3 +1020,8 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .kb-g.kb-grid .chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
 .kkc-root .kb-g.kb-grid .chip{min-width:0;padding:0 4px!important}
 .kkc-root .kb-g.kb-grid .chip .st b,.kkc-root .kb-g.kb-grid .chip .st i{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* 12-19 대표: 옵션 박스 높이 예전처럼 낮게(40→30), 'S(90)' 한 줄. 사이즈 한 줄 배치는 유지 */
+.kkc-root .kb-g .chip{height:30px!important;min-width:0;padding:0 8px!important;line-height:1;white-space:nowrap}
+.kkc-root .kb-g.kb-one .chips{flex-wrap:nowrap!important;gap:4px!important}
+.kkc-root .kb-g.kb-one .chip{flex:0 1 auto;max-width:none;min-width:0;padding:0 clamp(2px,1.6vw,8px)!important;font-size:clamp(10.5px,3.05vw,12px)!important}
+.kkc-root .kb-g.kb-grid .chip{padding:0 2px!important;font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:-.02em!important}

@@ -174,7 +174,7 @@
   function isReq(g){var a=its(g);return a.some(function(x){return x.req})||(/\(필수\)/.test(g.textContent)&&!/\(선택\)/.test(g.textContent))||/필수/.test((g.querySelector('.dropdown-toggle')||{}).textContent||'')||!!g.closest('[id^=option_]')}
   var base=null;
   /* 12-18 대표: 옵션 한 줄 — '3XL(115~120)'·'유도(JUDOKA)'는 위 큰 글자·아래 작은 글자 두 단으로(값·순서 그대로, 보이는 모양만) */
-  function stk(t){var m=String(SZ(t)).match(/^([^()]+?)\s*\(([^()]+)\)$/);return m?'<span class="st"><b>'+esc(m[1])+'</b><i>'+esc(m[2])+'</i></span>':esc(SZ(t))}
+  function stk(t){return esc(SZ(t))}   /* 12-19 대표: 두 단 칩은 너무 높음 → 예전처럼 'S(90)' 한 줄 */
   function lab(x){return stk(x.nm)+(x.pr!=null&&base!=null&&x.pr!==base?'<small>'+won(x.pr)+'</small>':'')}
   var sel={};
   /* 12-08 대표: 레퍼런스(UVU)처럼 — 구매하기·네이버페이 버튼 없앰, 옵션 고르고 Add to Cart → 오른쪽 장바구니 창. 선물하기는 작게 같은 줄. 함께 사면 좋은 상품은 버튼 위 작은 줄(아임웹은 추가 상품만 따로 담기 불가) */
