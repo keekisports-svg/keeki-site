@@ -110,7 +110,7 @@
     a.querySelector('.nm').textContent=d.name||'';return a}
  /* 12-19 대표: 모바일 메인 All 순서 — 묶음 안에서 들어올 때마다 섞음(판매량+재고 기준, 12-19 아임웹 28일 판매·재고 장부).
     T=위(잘 팔리고 재고 넉넉), W=판매 마감 있는 것(4번째 칸), D=재고 많은 것(8번째 칸), M=중간, 그 밖=M 뒤, L=아래, 품절=맨 끝. 한 번 들어와 있는 동안(30분)은 순서 유지 */
- var MIX={"T": [40, 41, 80, 1, 24, 109, 55, 112], "W": [88, 31], "D": [83, 78, 81], "M": [103, 104, 102, 84, 26, 77, 79, 96, 73], "L": [69, 72, 82, 50, 63, 47, 99, 101, 71, 85]};   /* 정본 ~/keeki-automation/home-order/order.json (mklive 가 넣음) */
+ var MIX={"T": [40, 41, 80, 1, 24, 109, 55, 112], "W": [31], "D": [83, 78, 81], "M": [88, 103, 104, 102, 84, 26, 77, 79, 96, 73], "L": [69, 72, 82, 50, 63, 47, 99, 101, 71, 85]};   /* 정본 ~/keeki-automation/home-order/order.json (mklive 가 넣음) */
  function homeMix(root){
   if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;
   var g=root.querySelector('.rw-all .grid');if(!g)return;var have={},ids=[];
