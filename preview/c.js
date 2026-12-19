@@ -104,6 +104,31 @@
    if(nm&&d.name){nm.innerHTML=nameHTML(k[1],d.name);var ko=a.querySelector('.ko'),q=NAMES[k[1]];if(ko&&q&&q[3])ko.textContent=q[3]}
    if(pr){pr.textContent=won(d.price);if(d.op&&d.op>d.price)pr.insertAdjacentHTML('afterbegin','<s class="op">'+won(d.op)+'</s> ');if(d.sold){a.classList.add('sold');pr.insertAdjacentHTML('beforeend',' <span class="so">Sold Out</span>')}else if(d.pre){a.classList.add('pre');pr.insertAdjacentHTML('beforeend',' <span class="so">Coming Soon</span>')}pr.classList.add('ok')}});
  }
+ function ncEl(d){var nc=NEWCARD[d.idx],a=document.createElement('a');a.className='card';a.setAttribute('data-cat',nc.cat);a.href='/shop_view/?idx='+d.idx;   /* 12-09 대표: 새 상품도 다른 상품과 같은 크기 맞춘 사진(img/N_k.jpg)·카드 모양 */
+    var ims='',dots='';for(var j=1;j<=nc.n;j++){ims+='<img class="norm" src="'+B+'img/'+d.idx+'_'+j+'.jpg" alt=""'+(j>1?' loading="lazy"':'')+'>';dots+='<i></i>'}
+    a.innerHTML='<div class="ph"><div class="phs">'+ims+'</div><div class="phd">'+dots+'</div><span class="php" aria-label="이전 사진">&larr;</span><span class="phn" aria-label="다음 사진">&rarr;</span></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div><div class="sw" aria-label="색상">'+nc.sw.map(function(c){return '<i style="background:'+c[0]+'" title="'+c[1]+'"></i>'}).join('')+'</div></div>';
+    a.querySelector('.nm').textContent=d.name||'';return a}
+ /* 12-19 대표: 모바일 메인 All 순서 — 묶음 안에서 들어올 때마다 섞음(판매량+재고 기준, 12-19 아임웹 28일 판매·재고 장부).
+    T=위(잘 팔리고 재고 넉넉), D=재고 많아 더 보여야 하는 것(위 4·8번째 자리에 돌아가며), M=중간, 그 밖=M 뒤, L=아래, 품절=맨 끝. 한 번 들어와 있는 동안(30분)은 순서 유지 */
+ var MIX={T:[40,41,80,1,24,109,55,112],D:[83,78,81],M:[103,88,104,102,31,84,26,77,79,96,73],L:[69,72,82,50,63,47,99,101,71,85]};
+ function homeMix(root){
+  if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;
+  var g=root.querySelector('.rw-all .grid');if(!g)return;var have={},ids=[];
+  g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k&&!have[k[1]]){have[k[1]]=a;ids.push(+k[1])}});
+  Object.keys(NEWCARD).forEach(function(n){if(!have[n]){have[n]=ncEl({idx:+n,name:''});ids.push(+n)}});
+  var sv=null;try{sv=JSON.parse(sessionStorage.getItem('kkc_mix')||'null')}catch(e){}
+  var ord=sv&&Date.now()-sv.t<18e5&&Array.isArray(sv.o)?sv.o.filter(function(n){return have[n]}):null;
+  if(!ord||!ord.length){
+   var sh=function(a){a=a.filter(function(n){return have[n]});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
+   var T=sh(MIX.T),D=sh(MIX.D);ord=T.splice(0,3).concat(D.splice(0,1),T.splice(0,3),D.splice(0,1),T,sh(MIX.M.concat(D)))}
+  var low=MIX.L.filter(function(n){return have[n]&&ord.indexOf(n)<0});
+  ids.forEach(function(n){if(ord.indexOf(n)<0&&low.indexOf(n)<0)ord.push(n)});
+  for(var i=low.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=low[i];low[i]=low[j];low[j]=t}
+  ord=ord.concat(low);
+  try{sessionStorage.setItem('kkc_mix',JSON.stringify({t:Date.now(),o:ord}))}catch(e){}
+  ord.forEach(function(n){g.appendChild(have[n])});
+ }
+ function soldLast(root){if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;var g=root.querySelector('.rw-all .grid');if(g)[].slice.call(g.querySelectorAll('a.card.sold')).forEach(function(a){g.appendChild(a)})}
  /* 상품 목록: 지금 보고 있는 아임웹 분류 페이지에 실제로 있는 상품만, 아임웹 순서대로. 시안에 없는 새 상품은 기본 카드로 */
  function shopBuild(root){
   var g=root.querySelector('#grid');if(!g)return;var seen={},ord=[];
@@ -112,10 +137,7 @@
   var have={};g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k)have[k[1]]=a});
   var fr=document.createDocumentFragment();
   ord.forEach(function(d){var a=have[d.idx];
-   if(!a&&NEWCARD[d.idx]){var nc=NEWCARD[d.idx];a=document.createElement('a');a.className='card';a.setAttribute('data-cat',nc.cat);a.href='/shop_view/?idx='+d.idx;   /* 12-09 대표: 새 상품도 다른 상품과 같은 크기 맞춘 사진(img/N_k.jpg)·카드 모양 */
-    var ims='',dots='';for(var j=1;j<=nc.n;j++){ims+='<img class="norm" src="'+B+'img/'+d.idx+'_'+j+'.jpg" alt=""'+(j>1?' loading="lazy"':'')+'>';dots+='<i></i>'}
-    a.innerHTML='<div class="ph"><div class="phs">'+ims+'</div><div class="phd">'+dots+'</div><span class="php" aria-label="이전 사진">&larr;</span><span class="phn" aria-label="다음 사진">&rarr;</span></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div><div class="sw" aria-label="색상">'+nc.sw.map(function(c){return '<i style="background:'+c[0]+'" title="'+c[1]+'"></i>'}).join('')+'</div></div>';
-    a.querySelector('.nm').textContent=d.name||''}
+   if(!a&&NEWCARD[d.idx])a=ncEl(d);
    if(!a){a=document.createElement('a');a.className='card';a.href='/shop_view/?idx='+d.idx;
     a.innerHTML='<div class="ph"><img loading="lazy" alt=""></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div></div>';
     a.querySelector('img').src=d.image_url||'';a.querySelector('.nm').textContent=d.name||''}
@@ -573,7 +595,7 @@ KK_READY.push(()=>{
  /* 12-10: 아임웹 스크립트(DOMContentLoaded)를 기다리지 않고 새 디자인 화면부터 먼저 그림(메인 12.7→2.3초·상세 9.2→3.7초, 4G 측정). 옵션·메뉴 버튼은 아임웹 준비 뒤 연결(그 전엔 눌림 막고 구매칸 흐리게). 화면 밖 사진은 준비 뒤에 받음(아임웹 스크립트와 다운로드 경쟁 방지) */
  var EARLY=null;
  function early(mid){if(EARLY||document.readyState!=='loading'||!document.body)return;var st=document.createElement('style');st.id='kkc-early-st';st.textContent='html.kkc-early .kkc-root button,html.kkc-early .kkc-root a[href^="#"],html.kkc-early #kkc-buy{pointer-events:none}html.kkc-early #kkc-buy{opacity:.45}html.kkc-early #grid{visibility:hidden}';document.head.appendChild(st);
-  var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);document.body.insertBefore(root,document.body.firstChild);
+  var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}document.body.insertBefore(root,document.body.firstChild);
   H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if(r.width>0&&r.top<vh)return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
  try{if(PAGE&&FRAG&&!SKIN&&document.readyState==='loading'){(PAGE==='pd'?PDF:Promise.resolve(FRAG[PAGE])).then(function(t){(function w(n){if(EARLY||document.readyState!=='loading')return;if(!document.body){if(n<200)setTimeout(function(){w(n+1)},25);return}try{early(t)}catch(e){kklog('early '+e)}})(0)})}}catch(e){}
 ready(function(){
@@ -586,7 +608,7 @@ ready(function(){
  function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));done()}}
  function build0(mid){
   var root=EARLY;if(!root){root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
-  root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);
+  root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}
   document.body.insertBefore(root,document.body.firstChild);}
   try{biz(root)}catch(e){}
   H.classList.add('kkc','kkc-p');
@@ -594,7 +616,7 @@ ready(function(){
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
   if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e);kklog('pdbuy '+(e&&e.message||e));H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}}
   cartCount(root);menu(root);
-  live(function(m){applyLive(root,m)});
+  live(function(m){applyLive(root,m);if(m)soldLast(root)});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
   [].forEach.call(root.querySelectorAll('img[data-kke]'),function(i){i.setAttribute('src',i.getAttribute('data-kke'));i.removeAttribute('data-kke')});
