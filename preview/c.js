@@ -109,8 +109,8 @@
     a.innerHTML='<div class="ph"><div class="phs">'+ims+'</div><div class="phd">'+dots+'</div><span class="php" aria-label="이전 사진">&larr;</span><span class="phn" aria-label="다음 사진">&rarr;</span></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div><div class="sw" aria-label="색상">'+nc.sw.map(function(c){return '<i style="background:'+c[0]+'" title="'+c[1]+'"></i>'}).join('')+'</div></div>';
     a.querySelector('.nm').textContent=d.name||'';return a}
  /* 12-19 대표: 모바일 메인 All 순서 — 묶음 안에서 들어올 때마다 섞음(판매량+재고 기준, 12-19 아임웹 28일 판매·재고 장부).
-    T=위(잘 팔리고 재고 넉넉), D=재고 많아 더 보여야 하는 것(위 4·8번째 자리에 돌아가며), M=중간, 그 밖=M 뒤, L=아래, 품절=맨 끝. 한 번 들어와 있는 동안(30분)은 순서 유지 */
- var MIX={T:[40,41,80,1,24,109,55,112],D:[83,78,81],M:[103,88,104,102,31,84,26,77,79,96,73],L:[69,72,82,50,63,47,99,101,71,85]};
+    T=위(잘 팔리고 재고 넉넉), W=판매 마감 있는 것(4번째 칸), D=재고 많은 것(8번째 칸), M=중간, 그 밖=M 뒤, L=아래, 품절=맨 끝. 한 번 들어와 있는 동안(30분)은 순서 유지 */
+ var MIX={"T": [40, 41, 80, 1, 24, 109, 55, 112], "W": [88, 31], "D": [83, 78, 81], "M": [103, 104, 102, 84, 26, 77, 79, 96, 73], "L": [69, 72, 82, 50, 63, 47, 99, 101, 71, 85]};   /* 정본 ~/keeki-automation/home-order/order.json (mklive 가 넣음) */
  function homeMix(root){
   if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;
   var g=root.querySelector('.rw-all .grid');if(!g)return;var have={},ids=[];
@@ -120,13 +120,29 @@
   var ord=sv&&Date.now()-sv.t<18e5&&Array.isArray(sv.o)?sv.o.filter(function(n){return have[n]}):null;
   if(!ord||!ord.length){
    var sh=function(a){a=a.filter(function(n){return have[n]});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
-   var T=sh(MIX.T),D=sh(MIX.D);ord=T.splice(0,3).concat(D.splice(0,1),T.splice(0,3),D.splice(0,1),T,sh(MIX.M.concat(D)))}
+   var T=sh(MIX.T),W=sh(MIX.W),D=sh(MIX.D);ord=T.splice(0,3).concat((W.length?W:D).splice(0,1),T.splice(0,3),(D.length?D:W).splice(0,1),T,sh(MIX.M.concat(W,D)))}
   var low=MIX.L.filter(function(n){return have[n]&&ord.indexOf(n)<0});
   ids.forEach(function(n){if(ord.indexOf(n)<0&&low.indexOf(n)<0)ord.push(n)});
   for(var i=low.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=low[i];low[i]=low[j];low[j]=t}
   ord=ord.concat(low);
   try{sessionStorage.setItem('kkc_mix',JSON.stringify({t:Date.now(),o:ord}))}catch(e){}
   ord.forEach(function(n){g.appendChild(have[n])});
+ }
+ /* 12-19 대표 승인: 메인 몇 번째 칸에 보였고(0.5초 이상) 눌렸는지 GA4 표준 이벤트로 기록(view_item_list·select_item, item_list_id=home_all). 상품번호·이름·칸 번호만, 개인정보 없음. 미리보기는 home_all_test 로 따로 */
+ function homeTrack(root){
+  if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches||!window.IntersectionObserver)return;
+  var g=root.querySelector('.rw-all .grid');if(!g)return;var id='home_all';try{if(localStorage.getItem('kkprev')==='1')id='home_all_test'}catch(e){}
+  function send(ev,its,tr){if(!its.length)return;if(typeof window.gtag!=='function'){if((tr||0)<20)setTimeout(function(){send(ev,its,(tr||0)+1)},1000);return}
+   try{window.gtag('event',ev,{item_list_id:id,item_list_name:id,items:its,transport_type:'beacon'})}catch(e){}}
+  function item(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(!k)return null;var n=NAMES[k[1]];
+   return {item_id:k[1],item_name:n?(n[0]+' '+n[1]).trim():k[1],index:[].indexOf.call(g.querySelectorAll('a.card'),a)+1,item_list_id:id,item_list_name:id}}
+  var q=[],seen={},tm=null;function flush(){clearTimeout(tm);tm=null;var x=q;q=[];send('view_item_list',x)}
+  var wait=new Map(),io=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;
+   if(e.isIntersecting){if(!wait.has(a))wait.set(a,setTimeout(function(){var t=item(a);wait.delete(a);if(!t||seen[t.item_id])return;seen[t.item_id]=1;io.unobserve(a);q.push(t);if(!tm)tm=setTimeout(flush,3000)},500))}
+   else if(wait.has(a)){clearTimeout(wait.get(a));wait.delete(a)}})},{threshold:.5});
+  g.querySelectorAll('a.card').forEach(function(a){io.observe(a)});
+  g.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target.closest&&e.target.closest('a.card');if(!a)return;var t=item(a);if(t){flush();send('select_item',[t])}});
+  window.addEventListener('pagehide',flush);
  }
  function soldLast(root){if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;var g=root.querySelector('.rw-all .grid');if(g)[].slice.call(g.querySelectorAll('a.card.sold')).forEach(function(a){g.appendChild(a)})}
  /* 상품 목록: 지금 보고 있는 아임웹 분류 페이지에 실제로 있는 상품만, 아임웹 순서대로. 시안에 없는 새 상품은 기본 카드로 */
@@ -616,7 +632,7 @@ ready(function(){
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
   if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e);kklog('pdbuy '+(e&&e.message||e));H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}}
   cartCount(root);menu(root);
-  live(function(m){applyLive(root,m);if(m)soldLast(root)});
+  live(function(m){applyLive(root,m);if(m)soldLast(root);try{homeTrack(root)}catch(e){kklog('trk '+e)}});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
   [].forEach.call(root.querySelectorAll('img[data-kke]'),function(i){i.setAttribute('src',i.getAttribute('data-kke'));i.removeAttribute('data-kke')});
