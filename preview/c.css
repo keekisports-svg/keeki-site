@@ -1025,3 +1025,5 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .kb-g.kb-one .chips{flex-wrap:nowrap!important;gap:4px!important}
 .kkc-root .kb-g.kb-one .chip{flex:0 1 auto;max-width:none;min-width:0;padding:0 clamp(2px,1.6vw,8px)!important;font-size:clamp(10.5px,3.05vw,12px)!important}
 .kkc-root .kb-g.kb-grid .chip{padding:0 2px!important;font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:-.02em!important}
+/* 12-19: 긴 한글 이름(스트릭트 라인 베이스레이어 쇼츠(남))이 왼쪽 칸을 넓혀 사진 크기가 달라지던 것 — 두 칸 폭 고정, 긴 이름은 줄바꿈 */
+@media (max-width:768px){.kkc-root .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kkc-root .grid .card .ko{white-space:normal;word-break:keep-all}}
