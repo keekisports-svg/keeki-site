@@ -955,6 +955,7 @@ html.kkc-s button.kc-paybtn{background:var(--navy)!important;color:var(--point)!
 .kkc-root .pt-care .pt-list+.pt-h{margin-top:20px!important}
 .kkc-root .pt-sym{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .kkc-root .pt-sym span{font-size:11px;line-height:1.4;padding:5px 8px;border:1px solid var(--g5);color:var(--g2)}
+.kkc-root .pt-care .pt-list:last-child{margin-bottom:16px} /* 12-22 아래 선과 간격 = 다른 탭 pt-note 와 같게 */
 /* 목록 카드: 굵기 없음 */
 .kkc-root .card .nm,.kkc-root .card .ko,.kkc-root .card .pr,.kkc-root .card .price{font-weight:400!important;letter-spacing:0!important;font-size:12px!important}
 /* ── 장바구니 창(오른쪽, UVU 실측: PC 폭 460px · 모바일 전체) ── */
