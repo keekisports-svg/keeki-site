@@ -490,6 +490,7 @@ html.kkc-p body{background:#fff}
 #kkc-page{padding-top:calc(var(--header-h) + 16px)}
 #kkc-page>.hd{position:fixed!important;top:0;left:0;right:0;z-index:1000;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
+@media (hover:hover) and (pointer:fine){html.kkc-p,html.kkc-p body{overscroll-behavior-y:auto}} /* 12-22 PC 휠 스크롤 막힘(크롬 158) — 아이폰 대책은 터치 기기에만 */
 .kkc-root .card .pr:not(.ok){visibility:hidden}
 .kkc-root .card .so{font-weight:400;color:var(--g3);margin-left:4px}
 .kkc-root .card.sold .ph{opacity:.55}
