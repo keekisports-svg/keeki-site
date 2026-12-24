@@ -131,15 +131,17 @@
   g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k&&!have[k[1]]){have[k[1]]=a;ids.push(+k[1])}});
   Object.keys(NEWCARD).forEach(function(n){if(!have[n]){have[n]=ncEl({idx:+n,name:''});ids.push(+n)}});
   var sv=null;try{sv=JSON.parse(sessionStorage.getItem('kkc_mix')||'null')}catch(e){}
-  var ord=sv&&Date.now()-sv.t<18e5&&Array.isArray(sv.o)?sv.o.filter(function(n){return have[n]}):null;
-  if(!ord||!ord.length){
+  /* 12-24 대표 '진열 순서 계속 그대로': 예전엔 들어올 때마다 30분 기한을 새로 저장해 순서가 안 풀렸음 → 새로 들어오면 매번 섞고, 상품 보고 '뒤로 가기'로 온 때(30분 안)만 보던 순서 유지 */
+  var nav='';try{nav=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type||''}catch(e){}
+  var ord=sv&&nav==='back_forward'&&Date.now()-sv.t<18e5&&Array.isArray(sv.o)?sv.o.filter(function(n){return have[n]}):null,fresh=!ord||!ord.length;
+  if(fresh){
    var sh=function(a){a=a.filter(function(n){return have[n]});for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a};
    var T=sh(MIX.T),W=sh(MIX.W),D=sh(MIX.D);ord=T.splice(0,3).concat((W.length?W:D).splice(0,1),T.splice(0,3),(D.length?D:W).splice(0,1),T,sh(MIX.M.concat(W,D)))}
   var low=MIX.L.filter(function(n){return have[n]&&ord.indexOf(n)<0});
   ids.forEach(function(n){if(ord.indexOf(n)<0&&low.indexOf(n)<0)ord.push(n)});
   for(var i=low.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=low[i];low[i]=low[j];low[j]=t}
   ord=ord.concat(low);
-  try{sessionStorage.setItem('kkc_mix',JSON.stringify({t:Date.now(),o:ord}))}catch(e){}
+  if(fresh)try{sessionStorage.setItem('kkc_mix',JSON.stringify({t:Date.now(),o:ord}))}catch(e){}
   ord.forEach(function(n){g.appendChild(have[n])});
  }
  /* 12-19 대표 승인: 메인 몇 번째 칸에 보였고(0.5초 이상) 눌렸는지 GA4 표준 이벤트로 기록(view_item_list·select_item, item_list_id=home_all). 상품번호·이름·칸 번호만, 개인정보 없음. 미리보기는 home_all_test 로 따로 */
