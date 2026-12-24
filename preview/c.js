@@ -104,9 +104,9 @@
    if(nm&&d.name){nm.innerHTML=nameHTML(k[1],d.name);var ko=a.querySelector('.ko'),q=NAMES[k[1]];if(ko&&q&&q[3])ko.textContent=q[3]}
    if(pr){pr.textContent=won(d.price);if(d.op&&d.op>d.price)pr.insertAdjacentHTML('afterbegin','<s class="op">'+won(d.op)+'</s> ');if(d.sold){a.classList.add('sold');pr.insertAdjacentHTML('beforeend',' <span class="so">Sold Out</span>')}else if(d.pre){a.classList.add('pre');pr.insertAdjacentHTML('beforeend',' <span class="so">Coming Soon</span>')}pr.classList.add('ok')}});
  }
- /* 12-24 대표 시안 ① 통과: 상세 구매 영역 바로 아래 'WEAR IT WITH · 함께 입는 조합'(목록형). 조합 정본 KEEKi/01_브랜드/CRM/함께입는조합_판매데이터_v0.2_20261224.md — 상의+하의, 같이 산 주문 11건 이상만.
+ /* 12-24 대표 시안 ① 통과: 상세 구매 영역 바로 아래 'WEAR IT WITH · 함께 입는 조합'(목록형). 근거: 판매 데이터 v0.2 + 대표 12-24 기준(컴프레션 상의→쇼츠 남·여 등), 시험하며 교체.
     품절·발매 전·사이트에 없는 상품은 빼고, 실시간 이름·가격(live)을 못 읽으면 칸을 아예 안 띄움(틀린 가격 표시 금지). 한글명은 제품명 정본표(mklive 가 넣음). 클릭은 GA4 select_item(pd_wear) */
- var WEAR={40:[112],112:[40],41:[84],84:[41],55:[31],31:[55]}, WEARKO={"31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "55": "스포츠 와플 롱슬리브", "84": "시그니처 베이스레이어 쇼츠(여)", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};
+ var WEAR={"40": [112, 84], "41": [84, 112], "1": [84, 112], "24": [112, 84], "26": [112, 84], "83": [84, 112], "103": [112, 84], "104": [112, 84], "112": [40], "84": [41], "55": [31], "31": [55, 88], "77": [55], "78": [109], "79": [96, 81], "96": [79, 31], "109": [81, 73], "88": [31], "80": [81], "81": [80, 55], "73": [40]}, WEARKO={"1": "브링잇온 긴팔 컴프레션", "24": "라바 로고 긴팔 컴프레션", "26": "넥 심볼 긴팔 컴프레션", "31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "55": "스포츠 와플 롱슬리브", "73": "시그니처 로고 쇼츠", "77": "스퀘어 자카드 롱슬리브", "78": "스퀘어 자카드 래글런 티(여)", "79": "브링잇온 슬리브리스 티", "80": "시그니처 로고 티", "81": "퍼포먼스 투인원 쇼츠", "83": "불즈아이 긴팔 컴프레션", "84": "시그니처 베이스레이어 쇼츠(여)", "88": "리얼 스포츠 후디", "96": "스트릭트 라인 슬리브리스 티", "103": "에센셜 로고 반팔 컴프레션", "104": "스탠다드 하프넥 반팔 컴프레션", "109": "리얼 스포츠 텐셀 티", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};   /* 12-24: 조합 정본 keeki-site-build/wear.json (mklive 가 넣음) */
  function pdWear(root,m){
   if(PAGE!=='pd'||!m||!PIDX)return;var slot=root.querySelector('#kkc-buy');if(!slot||root.querySelector('.kb-wear'))return;
   var L=(WEAR[PIDX]||[]).filter(function(k){var d=m[k];return d&&!d.sold&&!d.pre&&d.price>0});if(!L.length)return;
