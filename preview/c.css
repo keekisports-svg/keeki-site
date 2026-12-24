@@ -1034,3 +1034,20 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .kb-g.kb-grid .chip{padding:0 2px!important;font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:-.02em!important}
 /* 12-19: 긴 한글 이름(스트릭트 라인 베이스레이어 쇼츠(남))이 왼쪽 칸을 넓혀 사진 크기가 달라지던 것 — 두 칸 폭 고정, 긴 이름은 줄바꿈 */
 @media (max-width:768px){.kkc-root .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kkc-root .grid .card .ko{white-space:normal;word-break:keep-all}}
+/* 12-24 대표 시안 ① 통과: 상세 구매 영역 아래 'WEAR IT WITH · 함께 입는 조합' 목록(runtime pdWear). 시안 01_브랜드/자사몰디자인개편/함께입는조합_시안_v01_20261224 */
+.kkc-root .kb-wear{margin-top:40px;border-top:1px solid var(--navy);padding-top:18px}
+.kkc-root .kb-wear .kw-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.kkc-root .kb-wear .kw-h .caps{font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--navy)}
+.kkc-root .kb-wear .kw-s{font-size:11px;color:var(--g2)}
+.kkc-root .kb-wear ul{list-style:none;margin:0;padding:0}
+.kkc-root .kb-wear li{border-bottom:1px solid var(--g5)}
+.kkc-root .kb-wear .kw-a{display:flex;align-items:center;gap:16px;padding:16px 0;color:var(--navy);text-decoration:none}
+.kkc-root .kb-wear .kw-ph{flex:0 0 64px;width:64px;height:64px;display:block;background:#fff;overflow:hidden}
+.kkc-root .kb-wear .kw-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.kkc-root .kb-wear .kw-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.kkc-root .kb-wear .kw-n{font-size:13px;font-weight:600;line-height:1.35;word-break:keep-all}
+.kkc-root .kb-wear .kw-n small{font-size:.92em;font-weight:400;color:var(--g2)}
+.kkc-root .kb-wear .kw-k{font-size:12px;color:var(--g2);line-height:1.4;word-break:keep-all}
+.kkc-root .kb-wear .kw-p{font-size:13px;margin-top:3px}
+.kkc-root .kb-wear .kw-v{flex:0 0 auto;font-size:11px;letter-spacing:.12em;border-bottom:1px solid var(--navy);padding-bottom:2px;min-height:20px;display:flex;align-items:flex-end}
+.kkc-root #kkc-buy.kb-pre+.kb-wear{display:none}

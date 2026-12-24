@@ -104,6 +104,20 @@
    if(nm&&d.name){nm.innerHTML=nameHTML(k[1],d.name);var ko=a.querySelector('.ko'),q=NAMES[k[1]];if(ko&&q&&q[3])ko.textContent=q[3]}
    if(pr){pr.textContent=won(d.price);if(d.op&&d.op>d.price)pr.insertAdjacentHTML('afterbegin','<s class="op">'+won(d.op)+'</s> ');if(d.sold){a.classList.add('sold');pr.insertAdjacentHTML('beforeend',' <span class="so">Sold Out</span>')}else if(d.pre){a.classList.add('pre');pr.insertAdjacentHTML('beforeend',' <span class="so">Coming Soon</span>')}pr.classList.add('ok')}});
  }
+ /* 12-24 대표 시안 ① 통과: 상세 구매 영역 바로 아래 'WEAR IT WITH · 함께 입는 조합'(목록형). 조합 정본 KEEKi/01_브랜드/CRM/함께입는조합_판매데이터_v0.2_20261224.md — 상의+하의, 같이 산 주문 11건 이상만.
+    품절·발매 전·사이트에 없는 상품은 빼고, 실시간 이름·가격(live)을 못 읽으면 칸을 아예 안 띄움(틀린 가격 표시 금지). 한글명은 제품명 정본표(mklive 가 넣음). 클릭은 GA4 select_item(pd_wear) */
+ var WEAR={40:[112],112:[40],41:[84],84:[41],55:[31],31:[55]}, WEARKO={"31": "스트릭트 라인 트레이닝 팬츠", "40": "브링잇온 반팔 컴프레션", "41": "라바 로고 반팔 컴프레션", "55": "스포츠 와플 롱슬리브", "84": "시그니처 베이스레이어 쇼츠(여)", "112": "스트릭트 라인 베이스레이어 쇼츠(남)"};
+ function pdWear(root,m){
+  if(PAGE!=='pd'||!m||!PIDX)return;var slot=root.querySelector('#kkc-buy');if(!slot||root.querySelector('.kb-wear'))return;
+  var L=(WEAR[PIDX]||[]).filter(function(k){var d=m[k];return d&&!d.sold&&!d.pre&&d.price>0});if(!L.length)return;
+  var id='pd_wear';try{if(localStorage.getItem('kkprev')==='1')id='pd_wear_test'}catch(e){}
+  var s=document.createElement('section');s.className='kb-wear';s.setAttribute('aria-label','함께 입는 조합');
+  s.innerHTML='<div class="kw-h"><span class="caps">Wear It With</span><span class="kw-s">함께 입는 조합</span></div><ul></ul>';var ul=s.querySelector('ul');
+  L.forEach(function(k,i){var d=m[k],q=NAMES[k],en=q?esc((q[0]+' '+q[1]).trim())+(q[2]?' <small>'+esc(q[2])+'</small>':''):esc(d.name),ko=WEARKO[k]||'';
+   var li=document.createElement('li');li.innerHTML='<a class="kw-a" href="/shop_view/?idx='+k+'"><span class="kw-ph"><img src="'+B+'img/'+k+'_1.jpg" alt="" loading="lazy"></span><span class="kw-t"><span class="kw-n">'+en+'</span>'+(ko?'<span class="kw-k">'+esc(ko)+'</span>':'')+'<span class="kw-p">'+won(d.price)+'</span></span><span class="kw-v caps">View</span></a>';
+   li.querySelector('a').addEventListener('click',function(){try{if(typeof window.gtag==='function')window.gtag('event','select_item',{item_list_id:id,item_list_name:id,items:[{item_id:String(k),item_name:q?(q[0]+' '+q[1]).trim():String(k),index:i+1,item_list_id:id,item_list_name:id,item_variant:'from_'+PIDX}],transport_type:'beacon'})}catch(e){}});
+   ul.appendChild(li)});
+  slot.parentNode.insertBefore(s,slot.nextSibling)}
  function ncEl(d){var nc=NEWCARD[d.idx],a=document.createElement('a');a.className='card';a.setAttribute('data-cat',nc.cat);a.href='/shop_view/?idx='+d.idx;   /* 12-09 대표: 새 상품도 다른 상품과 같은 크기 맞춘 사진(img/N_k.jpg)·카드 모양 */
     var ims='',dots='';for(var j=1;j<=nc.n;j++){ims+='<img class="norm" src="'+B+'img/'+d.idx+'_'+j+'.jpg" alt=""'+(j>1?' loading="lazy"':'')+'>';dots+='<i></i>'}
     a.innerHTML='<div class="ph"><div class="phs">'+ims+'</div><div class="phd">'+dots+'</div><span class="php" aria-label="이전 사진">&larr;</span><span class="phn" aria-label="다음 사진">&rarr;</span></div><div class="meta"><div class="nm"></div><div class="ko"></div><div class="pr"></div><div class="sw" aria-label="색상">'+nc.sw.map(function(c){return '<i style="background:'+c[0]+'" title="'+c[1]+'"></i>'}).join('')+'</div></div>';
@@ -632,7 +646,7 @@ ready(function(){
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
   if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e);kklog('pdbuy '+(e&&e.message||e));H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}}
   cartCount(root);menu(root);
-  live(function(m){applyLive(root,m);if(m)soldLast(root);try{homeTrack(root)}catch(e){kklog('trk '+e)}});
+  live(function(m){applyLive(root,m);if(m)soldLast(root);try{homeTrack(root)}catch(e){kklog('trk '+e)}try{pdWear(root,m)}catch(e){kklog('wear '+e)}});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
   [].forEach.call(root.querySelectorAll('img[data-kke]'),function(i){i.setAttribute('src',i.getAttribute('data-kke'));i.removeAttribute('data-kke')});
