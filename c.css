@@ -1051,3 +1051,7 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .kb-wear .kw-p{font-size:13px;margin-top:3px}
 .kkc-root .kb-wear .kw-v{flex:0 0 auto;font-size:11px;letter-spacing:.12em;border-bottom:1px solid var(--navy);padding-bottom:2px;min-height:20px;display:flex;align-items:flex-end}
 .kkc-root #kkc-buy.kb-pre+.kb-wear{display:none}
+/* 12-24 대표: 함께 입는 조합 줄 사이 구분선 빼기 · 모바일은 디테일 홀로그램(Detail Program) 빼고 원단 홀로그램만 — 디테일은 상품 정보 탭 DETAILS 에 같은 내용이 있음 */
+.kkc-root .kb-wear li{border-bottom:0}
+.kkc-root .kb-wear .kw-a{padding:10px 0}
+@media (max-width:768px){.kkc-root section.ft-a{display:none!important}}
