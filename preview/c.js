@@ -132,7 +132,8 @@
  function homeMix(root){
   if(PAGE!=='main')return;
   var g=root.querySelector('.rw-all .grid');if(!g)return;
-  Object.keys(NEWCARD).forEach(function(n){if(!g.querySelector('a.card[href*="idx='+n+'"]'))g.appendChild(ncEl({idx:+n,name:''}))});
+  var hv={};g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k)hv[k[1]]=1});
+  Object.keys(NEWCARD).forEach(function(n){if(!hv[n])g.appendChild(ncEl({idx:+n,name:''}))});
   mixGrid(g,'kkc_mix');
  }
  function mixGrid(g,key){var have={},ids=[];
@@ -153,8 +154,11 @@
  }
  /* 12-19 대표 승인: 메인 몇 번째 칸에 보였고(0.5초 이상) 눌렸는지 GA4 표준 이벤트로 기록(view_item_list·select_item, item_list_id=home_all). 상품번호·이름·칸 번호만, 개인정보 없음. 미리보기는 home_all_test 로 따로 */
  function homeTrack(root){
-  if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches||!window.IntersectionObserver)return;
-  var g=root.querySelector('.rw-all .grid');if(!g)return;var id='home_all';try{if(localStorage.getItem('kkprev')==='1')id='home_all_test'}catch(e){}
+  /* 12-27 대표 '클릭 자료도 써': PC 메인(home_all_pc)·전체 상품 보기(list_all·list_all_pc)도 기록. 휴대폰 메인 home_all 은 그대로(비교 자료 유지) */
+  if(!window.IntersectionObserver)return;var mob=window.matchMedia('(max-width:768px)').matches,g=null,id='';
+  if(PAGE==='main'){g=root.querySelector('.rw-all .grid');id=mob?'home_all':'home_all_pc'}
+  else if(PAGE==='shop'&&P==='/list'){g=root.querySelector('#grid');id=mob?'list_all':'list_all_pc'}
+  if(!g)return;try{if(localStorage.getItem('kkprev')==='1')id=id+'_test'}catch(e){}
   function send(ev,its,tr){if(!its.length)return;if(typeof window.gtag!=='function'){if((tr||0)<20)setTimeout(function(){send(ev,its,(tr||0)+1)},1000);return}
    try{window.gtag('event',ev,{item_list_id:id,item_list_name:id,items:its,transport_type:'beacon'})}catch(e){}}
   function item(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(!k)return null;var n=NAMES[k[1]];
