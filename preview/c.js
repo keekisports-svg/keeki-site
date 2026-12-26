@@ -128,12 +128,16 @@
  /* 12-19 대표: 모바일 메인 All 순서 — 묶음 안에서 들어올 때마다 섞음(판매량+재고 기준, 12-19 아임웹 28일 판매·재고 장부).
     T=위(잘 팔리고 재고 넉넉), W=판매 마감 있는 것(4번째 칸), D=재고 많은 것(8번째 칸), M=중간, 그 밖=M 뒤, L=아래, 품절=맨 끝. 한 번 들어와 있는 동안(30분)은 순서 유지 */
  var MIX={"T": [40, 41, 80, 1, 24, 109, 55, 112], "W": [], "D": [83, 78, 81], "M": [88, 31, 103, 104, 102, 84, 26, 77, 79, 96, 73], "L": [69, 72, 82, 50, 63, 47, 99, 101, 71, 85]};   /* 정본 ~/keeki-automation/home-order/order.json (mklive 가 넣음) */
+ /* 12-27 대표 B안: 섞기를 PC 메인·'전체 상품 보기'(/list)까지 — 같은 묶음 규칙, 분류 페이지는 아임웹 순서 그대로. GA4 기록(homeTrack)은 비교 자료 유지 위해 모바일 메인만 */
  function homeMix(root){
-  if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;
-  var g=root.querySelector('.rw-all .grid');if(!g)return;var have={},ids=[];
+  if(PAGE!=='main')return;
+  var g=root.querySelector('.rw-all .grid');if(!g)return;
+  Object.keys(NEWCARD).forEach(function(n){if(!g.querySelector('a.card[href*="idx='+n+'"]'))g.appendChild(ncEl({idx:+n,name:''}))});
+  mixGrid(g,'kkc_mix');
+ }
+ function mixGrid(g,key){var have={},ids=[];
   g.querySelectorAll('a.card').forEach(function(a){var k=(a.getAttribute('href')||'').match(/idx=(\d+)/);if(k&&!have[k[1]]){have[k[1]]=a;ids.push(+k[1])}});
-  Object.keys(NEWCARD).forEach(function(n){if(!have[n]){have[n]=ncEl({idx:+n,name:''});ids.push(+n)}});
-  var sv=null;try{sv=JSON.parse(sessionStorage.getItem('kkc_mix')||'null')}catch(e){}
+  var sv=null;try{sv=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
   /* 12-24 대표 '진열 순서 계속 그대로': 예전엔 들어올 때마다 30분 기한을 새로 저장해 순서가 안 풀렸음 → 새로 들어오면 매번 섞고, 상품 보고 '뒤로 가기'로 온 때(30분 안)만 보던 순서 유지 */
   var nav='';try{nav=((performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}).type||''}catch(e){}
   var ord=sv&&nav==='back_forward'&&Date.now()-sv.t<18e5&&Array.isArray(sv.o)?sv.o.filter(function(n){return have[n]}):null,fresh=!ord||!ord.length;
@@ -144,7 +148,7 @@
   ids.forEach(function(n){if(ord.indexOf(n)<0&&low.indexOf(n)<0)ord.push(n)});
   for(var i=low.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=low[i];low[i]=low[j];low[j]=t}
   ord=ord.concat(low);
-  if(fresh)try{sessionStorage.setItem('kkc_mix',JSON.stringify({t:Date.now(),o:ord}))}catch(e){}
+  if(fresh)try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),o:ord}))}catch(e){}
   ord.forEach(function(n){g.appendChild(have[n])});
  }
  /* 12-19 대표 승인: 메인 몇 번째 칸에 보였고(0.5초 이상) 눌렸는지 GA4 표준 이벤트로 기록(view_item_list·select_item, item_list_id=home_all). 상품번호·이름·칸 번호만, 개인정보 없음. 미리보기는 home_all_test 로 따로 */
@@ -163,7 +167,7 @@
   g.addEventListener('click',function(e){if(e.defaultPrevented)return;var a=e.target.closest&&e.target.closest('a.card');if(!a)return;var t=item(a);if(t){flush();send('select_item',[t])}});
   window.addEventListener('pagehide',flush);
  }
- function soldLast(root){if(PAGE!=='main'||!window.matchMedia('(max-width:768px)').matches)return;var g=root.querySelector('.rw-all .grid');if(g)[].slice.call(g.querySelectorAll('a.card.sold')).forEach(function(a){g.appendChild(a)})}
+ function soldLast(root){var g=PAGE==='main'?root.querySelector('.rw-all .grid'):(PAGE==='shop'&&P==='/list'?root.querySelector('#grid'):null);if(g)[].slice.call(g.querySelectorAll('a.card.sold')).forEach(function(a){g.appendChild(a)})}
  /* 상품 목록: 지금 보고 있는 아임웹 분류 페이지에 실제로 있는 상품만, 아임웹 순서대로. 시안에 없는 새 상품은 기본 카드로 */
  function shopBuild(root){
   var g=root.querySelector('#grid');if(!g)return;var seen={},ord=[];
@@ -179,6 +183,7 @@
    fr.appendChild(a)});
   if(!ord.length)return;                               /* 못 읽으면 시안 목록 그대로(가격은 실시간 확인 후에만 표시) */
   g.innerHTML='';g.appendChild(fr);
+  if(P==='/list')try{mixGrid(g,'kkc_mix_list')}catch(e){kklog('mixl '+e)}
   var cn=root.querySelector('#cnt');if(cn)cn.textContent=ord.length;
   var lb=root.querySelector('.sec-h .caps');if(lb&&lb.firstChild&&P!=='/list')lb.firstChild.nodeValue=CATS[P]+' ';
   root.querySelectorAll('#kkc-tabs a').forEach(function(a){if(a.getAttribute('href')===P)a.classList.add('on')});
