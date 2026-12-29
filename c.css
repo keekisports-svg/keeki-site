@@ -750,6 +750,9 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 @media (max-width:768px){.kkc-root .ab-first .ab-t{bottom:44px}.kkc-root .ab-first .ab-t p{font-size:13px}.kkc-root .ab-ov{padding-bottom:18vh}}
 .kkc-root .ab-ov-t .ab-slg{display:block;width:170px;height:auto;margin-top:58px}
 @media (min-width:769px){.kkc-root .ab-ov-t .ab-slg{width:230px}}
+/* 12-29 대표: 문구 로고 위에 한 줄 '널 믿고, 덤벼' — 위 문장과 같은 크기, 로고와 간격 넓게 */
+.kkc-root .ab-ov-t .ab-ko{font-family:var(--f-ko-title);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.4;color:#FAF5EC;margin:58px 0 28px}
+.kkc-root .ab-ov-t .ab-ko+.ab-slg{margin-top:0}
 /* 12-06 대표: 컴뱃클럽 맨 위 = 가로 사진 한 장씩(3:2) */
 @media (min-width:769px){.kkc-root .cc-s.hero-full .trk{grid-auto-columns:calc((100% - 2*var(--grid-gap))/3);gap:var(--grid-gap)}}
 /* 12-06 대표: 썸네일 크기 개별 조정(목록·메인·추천 카드) — 가방 많이, 후드 3종 아주 조금 키움, 하프넥·스트릭트 라인 나시 살짝 줄임 */
