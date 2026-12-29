@@ -1034,7 +1034,7 @@ html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;bord
 .kkc-root .kb-g.kb-grid .chip{padding:0 2px!important;font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:-.02em!important}
 /* 12-19: 긴 한글 이름(스트릭트 라인 베이스레이어 쇼츠(남))이 왼쪽 칸을 넓혀 사진 크기가 달라지던 것 — 두 칸 폭 고정, 긴 이름은 줄바꿈 */
 @media (max-width:768px){.kkc-root .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kkc-root .grid .card .ko{white-space:normal;word-break:keep-all}}
-/* 12-29 대표 시안 v02: 'WEAR IT WITH · 함께 입는 조합' 큰 사진 2칸(runtime pdWear). 시안 01_브랜드/자사몰디자인개편/함께입는조합_시안_v02_20261229. 아래쪽 선은 Features 선과 겹쳐 안 넣음 */
+/* 12-29 대표 시안 v02: 'YOU MAY ALSO LIKE · 함께 보면 좋은 상품'(옛 이름 함께 입는 조합) 큰 사진 2칸(runtime pdWear). 시안 01_브랜드/자사몰디자인개편/함께입는조합_시안_v02_20261229. 아래쪽 선은 Features 선과 겹쳐 안 넣음 */
 .kkc-root .kb-wear{margin:44px 0 22px;border-top:1px solid var(--navy);padding-top:18px;color:var(--navy)}
 .kkc-root>.kb-wear{margin-left:var(--page-pad);margin-right:var(--page-pad)}
 .kkc-root .kb-wear .kw-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px}
