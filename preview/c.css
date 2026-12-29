@@ -741,6 +741,15 @@ html.kkc-s .shop-mypage,html.kkc-s #shop_mypage,html.kkc-s [class*=mypage]{font-
 
 /* 12-06 대표: About 노란 글씨 아래 Back yourself. BRING IT ON! (영문 제목 글꼴, 왼쪽 정렬, 같은 노랑) */
 .kkc-root .ab-ov .ab-byb{font-family:var(--f-ko-title);font-weight:700;text-transform:none;font-size:clamp(18px,1.8vw,22px);line-height:1.5;letter-spacing:0;text-align:left;margin:4px 0 0;color:var(--point)}
+/* 12-29 About 새 문구: 두 문장 같은 크기, '우린 돌파합니다.'는 제목 뜻풀이로 작게, 폰 제목은 문의 버튼 위로 */
+.kkc-root .ab-ov-t .lead{margin-bottom:var(--sp5)}
+.kkc-root .ab-ov-t .em{font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin-top:0;margin-bottom:var(--sp5)}
+.kkc-root .ab-ov{padding-bottom:22vh}
+.kkc-root .ab-first .ab-t p{font-weight:500;font-size:16px}
+@media (min-width:769px){.kkc-root .ab-ov-t .ab-br{display:none}}
+@media (max-width:768px){.kkc-root .ab-first .ab-t{bottom:44px}.kkc-root .ab-first .ab-t p{font-size:13px}.kkc-root .ab-ov{padding-bottom:18vh}}
+.kkc-root .ab-ov-t .ab-slg{display:block;width:170px;height:auto;margin-top:58px}
+@media (min-width:769px){.kkc-root .ab-ov-t .ab-slg{width:230px}}
 /* 12-06 대표: 컴뱃클럽 맨 위 = 가로 사진 한 장씩(3:2) */
 @media (min-width:769px){.kkc-root .cc-s.hero-full .trk{grid-auto-columns:calc((100% - 2*var(--grid-gap))/3);gap:var(--grid-gap)}}
 /* 12-06 대표: 썸네일 크기 개별 조정(목록·메인·추천 카드) — 가방 많이, 후드 3종 아주 조금 키움, 하프넥·스트릭트 라인 나시 살짝 줄임 */
