@@ -638,9 +638,25 @@ KK_READY.push(()=>{
  function done(fail){H.classList.remove('kkc-early');if(fail&&window.KKH)KKH.restore();if(!fail)H.classList.add('kkc');H.dataset.kkcOk='1';H.classList.remove('kkc-wait')}  /* 12-09: 느린 폰에서 5초 넘게 걸려 헤더가 아임웹 원래 화면으로 돌려 놔도, 다 불러오면 새 디자인으로 다시 바꿈(대표 폰에서 옛 화면 보임) */
  /* 12-10: 아임웹 스크립트(DOMContentLoaded)를 기다리지 않고 새 디자인 화면부터 먼저 그림(메인 12.7→2.3초·상세 9.2→3.7초, 4G 측정). 옵션·메뉴 버튼은 아임웹 준비 뒤 연결(그 전엔 눌림 막고 구매칸 흐리게). 화면 밖 사진은 준비 뒤에 받음(아임웹 스크립트와 다운로드 경쟁 방지) */
  var EARLY=null;
+ /* 12-29 대표 '업로드'(시안 keeki-site-build/loading_sian_20261229): 휴대폰만. ①사진 오기 전 상품 칸(.kkw) ②상세 옵션 자리 미리 비움 ③상품·SHOP 을 누르는 순간 다음 화면 모양을 먼저 보여 줌 ④로고 늦게 뜨던 것(early 가 미룸).
+    첫 진입 흰 화면엔 칸을 깔지 않음 — 머리말에서 일찍 그리면 브라우저가 다른 파일을 같이 받아 c.js 가 1.4~1.9초 늦어짐(실측) */
+ function kkMob(){return window.matchMedia&&matchMedia('(max-width:768px)').matches}
+ function kkWait(root){[].forEach.call(root.querySelectorAll('.card .ph'),function(p){if(p.kkw)return;p.kkw=1;var f=p.querySelector('img');if(!f)return;var ok=function(){if(f.naturalWidth>1)p.classList.remove('kkw')};
+  if(!(f.complete&&f.naturalWidth>1)){p.classList.add('kkw');f.addEventListener('load',ok);f.addEventListener('error',function(){p.classList.remove('kkw')})}})}
+ function kkBuyWait(root){if(PAGE!=='pd'||!kkMob())return;var b=root.querySelector('#kkc-buy');if(!b||b.offsetHeight>60)return;var s=document.createElement('div');s.className='kksk';s.setAttribute('aria-hidden','true');
+  s.innerHTML='<i style="width:39px"></i><p><i style="width:39px"></i><i style="width:49px"></i><i style="width:39px"></i></p><i style="width:30px"></i><p><i style="width:52px"></i><i style="width:52px"></i><i style="width:52px"></i><i style="width:56px"></i></p><i class="kb"></i><i class="kb"></i>';
+  b.parentNode.insertBefore(s,b);var t0=Date.now();(function w(){if(b.offsetHeight>60||Date.now()-t0>10000||!H.classList.contains('kkc-p'))s.remove();else (window.requestAnimationFrame||setTimeout)(w)})()}
+ var TAP=null;function tapOff(){if(TAP){TAP.remove();TAP=null}}
+ function tapShow(e){try{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!kkMob()||SKIN)return;var a=e.target.closest&&e.target.closest('.kkc-root a[href]');if(!a||a.target==='_blank')return;
+  var u=a.getAttribute('href'),m=/^\/shop_view\/\?idx=(\d+)$/.exec(u),o=document.createElement('div'),h='<span class="l">Menu</span><img class="g" alt=""><span class="r">Cart ('+((document.querySelector('.kkc-root .hd .cc')||{}).textContent||0).toString().replace(/\D/g,'')+')</span>';
+  if(m){if(!a.classList.contains('card')||PDN.map(Number).indexOf(+m[1])<0)return;var im=a.querySelector('.ph img');if(!im||!(im.naturalWidth>1))return;var g=function(c){var x=a.querySelector(c);if(!x)return '';x=x.cloneNode(true);[].forEach.call(x.querySelectorAll('small'),function(y){y.remove()});[].forEach.call(x.querySelectorAll('br'),function(y){y.replaceWith(' ')});return x.textContent.replace(/\s+/g,' ').trim()};
+   o.innerHTML=h+'<img class="f" alt="" decoding="sync"><div class="d"><b></b><em></em><i style="width:39px;height:10px;margin-top:27px"></i><p><i style="width:39px"></i><i style="width:49px"></i><i style="width:39px"></i></p></div>';o.querySelector('.f').src=im.currentSrc||im.src;o.querySelector('b').textContent=g('.nm');o.querySelector('em').textContent=g('.ko')}
+  else if(u==='/list'){o.innerHTML=h+'<span class="s">Shop</span><div class="q"><i></i><i></i><i></i><i></i></div>'}else return;
+  var lg=document.querySelector('.kkc-root .hd .logo img');if(lg)o.querySelector('.g').src=lg.currentSrc||lg.src;o.id='kktap';o.setAttribute('aria-hidden','true');tapOff();TAP=o;document.documentElement.appendChild(o);setTimeout(tapOff,8000)}catch(x){tapOff()}}
+ document.addEventListener('click',tapShow);window.addEventListener('pageshow',function(e){if(e.persisted)tapOff()});
  function early(mid){if(EARLY||document.readyState!=='loading'||!document.body)return;var st=document.createElement('style');st.id='kkc-early-st';st.textContent='html.kkc-early .kkc-root button,html.kkc-early .kkc-root a[href^="#"],html.kkc-early #kkc-buy{pointer-events:none}html.kkc-early #kkc-buy{opacity:.45}html.kkc-early #grid{visibility:hidden}';document.head.appendChild(st);
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}document.body.insertBefore(root,document.body.firstChild);
-  H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if(r.width>0&&r.top<vh)return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
+  H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if((r.width>0&&r.top<vh)||i.closest('.hd .logo'))return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});try{kkWait(root);kkBuyWait(root)}catch(e){kklog('kkw '+e)}H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
  try{if(PAGE&&FRAG&&!SKIN&&document.readyState==='loading'){(PAGE==='pd'?PDF:Promise.resolve(FRAG[PAGE])).then(function(t){(function w(n){if(EARLY||document.readyState!=='loading')return;if(!document.body){if(n<200)setTimeout(function(){w(n+1)},25);return}try{early(t)}catch(e){kklog('early '+e)}})(0)})}}catch(e){}
 ready(function(){
   try{szWatch()}catch(e){}
@@ -655,7 +671,7 @@ ready(function(){
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}
   document.body.insertBefore(root,document.body.firstChild);}
   try{biz(root)}catch(e){}
-  H.classList.add('kkc','kkc-p');
+  H.classList.add('kkc','kkc-p');if(!EARLY)try{kkBuyWait(root)}catch(e){}
   if(PAGE==='shop')shopBuild(root);
   if(PAGE==='combat'){try{ccLbx(root)}catch(e){console.warn('kkc cc',e)}}
   if(PAGE==='pd'){try{pdMisc(root);pdBuy(root)}catch(e){console.warn('kkc pd',e);kklog('pdbuy '+(e&&e.message||e));H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}}
@@ -663,6 +679,7 @@ ready(function(){
   live(function(m){applyLive(root,m);if(m)soldLast(root);try{homeTrack(root)}catch(e){kklog('trk '+e)}try{pdWear(root,m)}catch(e){kklog('wear '+e)}});
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
+  try{kkWait(root)}catch(e){}
   [].forEach.call(root.querySelectorAll('img[data-kke]'),function(i){i.setAttribute('src',i.getAttribute('data-kke'));i.removeAttribute('data-kke')});
   H.classList.remove('kkc-early');
   done();
