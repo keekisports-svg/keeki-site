@@ -544,6 +544,45 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .ntbk{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--page-pad);font-size:13px;color:#464249}
 .kkc-root .nt.ntm{padding-top:var(--sp4)}
 @media (max-width:768px){.kkc-root .ntl{padding-top:var(--sp4)}.kkc-root .ntl h1{font-size:12px}.kkc-root .ntl .two{grid-template-columns:1fr}.kkc-root .ntl .two a{min-height:230px;padding:20px 16px}.kkc-root .ntl .two .en{font-size:44px}}
+.kkc-root main.kcs{width:auto;transition:none;padding:var(--sp6) var(--page-pad) var(--sp7);font-size:15px;line-height:1.7;color:#100B18;word-break:keep-all;max-width:none}
+.kkc-root .kcs a{color:inherit}
+.kkc-root .kcs h2{margin:0;font-weight:400}
+.kkc-root .kcs .en{display:block;font-family:"Clash Grotesk",sans-serif;font-weight:500;letter-spacing:-.03em;text-transform:none}
+.kkc-root .kcs .bd{max-width:600px}
+.kkc-root .kcs .bd p{margin:0 0 12px}
+.kkc-root .kcs h3{font-size:15px;font-weight:600;margin:36px 0 8px}
+.kkc-root .kcs .bd>h3:first-child{margin-top:0}
+.kkc-root .kcs ul{margin:0 0 12px;padding:0;list-style:none}
+.kkc-root .kcs li{padding-left:14px;position:relative;margin-bottom:4px}
+.kkc-root .kcs li:before{content:"•";position:absolute;left:0}
+.kkc-root .kcs .kv{display:grid;grid-template-columns:170px 1fr;gap:12px 16px;margin:0 0 16px}
+.kkc-root .kcs dt{color:#464249}
+.kkc-root .kcs dd{margin:0}
+.kkc-root .kcs dd span{display:block;font-size:14px;color:#464249}
+.kkc-root .kcs .s{font-size:14px;color:#464249}
+.kkc-root .kcs .s a,.kkc-root .kcs .ln{text-decoration:underline;text-underline-offset:4px}
+.kkc-root .kcs .ln{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.kkc-root .kcs .kv a{display:inline-block;min-height:26px}
+.kkc-root .kcs .lb{display:block;font-weight:600;margin:28px 0 8px}
+.kkc-root .kcs select{width:100%;max-width:420px;height:52px;padding:0 40px 0 14px;border:1px solid #100B18;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23100B18' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center/12px no-repeat;font:400 16px Pretendard,sans-serif;color:#100B18;appearance:none;-webkit-appearance:none}
+.kkc-root .kcs .sz{margin:20px 0 12px;overflow-x:auto}
+.kkc-root .kcs table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.kkc-root .kcs th,.kkc-root .kcs td{padding:9px 6px;text-align:left;font-weight:400;border-bottom:1px solid #EDE8E1;white-space:nowrap}
+.kkc-root .kcs th{color:#464249;font-size:13px}
+.kkc-root .kcs td:first-child{font-weight:600}
+.kkc-root .kcs a:focus-visible,.kkc-root .kcs select:focus-visible{outline:2px solid #100B18;outline-offset:3px}
+.kkc-root .kcs h1{font:500 clamp(44px,8vw,124px)/.92 "Clash Grotesk",sans-serif;letter-spacing:-.04em;margin:0;text-transform:none}
+.kkc-root .kcs nav{display:flex;flex-wrap:wrap;gap:0 24px;margin:32px 0 0;font-size:16px}
+.kkc-root .kcs nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.kkc-root .kcs section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-top:112px;scroll-margin-top:0}
+.kkc-root .kcs h2 .en{font-size:clamp(32px,3.6vw,56px);line-height:1}
+.kkc-root .kcs h2 .ko{display:block;margin-top:10px;font-size:15px}
+@media(max-width:768px){.kkc-root main.kcs{padding-top:var(--sp5)}.kkc-root .kcs .kv{grid-template-columns:112px 1fr}.kkc-root .kcs h1{font-size:56px}.kkc-root .kcs nav{margin-top:20px;gap:0 18px}.kkc-root .kcs section{display:block;padding-top:72px}.kkc-root .kcs h2{margin-bottom:20px}.kkc-root .kcs h2 .en{font-size:38px}.kkc-root .kcs h2 .en br{display:none}}
+.kkc-root .kcs [hidden]{display:none!important}
+.kkc-root .kcs dl.kv dt,.kkc-root .kcs dl.kv dd{font-weight:400;line-height:1.7;margin:0;padding:0}
+.kkc-root .kcs dl.kv dd span{line-height:1.7}
+.kkc-root .kcs h2 .en,.kkc-root .kcs h2 .ko{line-height:1.7}
+.kkc-root .kcs h2 .en{line-height:1}
 .kkc-root .ft-a,.kkc-root .ft-b{padding:var(--sp7) var(--page-pad)}
 .kkc-root .ft-lab{font-family:var(--f-en-title);font-size:var(--fs-label);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--g3)}
 .kkc-root .ft-h{font-family:var(--f-ko-title);font-size:var(--fs-name);letter-spacing:var(--ls-name);margin:var(--sp2) 0 var(--sp5)}
