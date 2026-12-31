@@ -289,6 +289,8 @@
       setTimeout(function(){if(rows()>before)sel={};draw();if(gi===0&&pend!=null)setTimeout(function(){pickPend(1)},250)},350)};cw.appendChild(c)});
     ob.appendChild(w)});
   }
+  /* 12-31 대표: 입고 전 판매 상품 발송 안내(사이즈 칩 아래 한 줄). 발송 시작하면 그 상품 줄을 지움 */
+  var SHIPN={31:'M·2XL은 1월 4일(월) 입고 후 순차 발송됩니다.'}[PIDX];if(SHIPN)ob.insertAdjacentHTML('afterend','<p class="kb-ship">'+SHIPN+'</p>');
   /* 함께 사면 좋은 상품(선택 옵션) — 12-08: 버튼 위 작은 줄. ADD 누르면 아임웹 선택 옵션에 들어가 본 상품과 함께 담김 */
   var og=groups().filter(function(g){return !isReq(g)}),ADDN=[];
   function buildAdd(){var w=slot.querySelector('.kb-add');if(!w)return;og=groups().filter(function(g){return !isReq(g)});ADDN.length=0;var L=[];
