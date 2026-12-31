@@ -1006,7 +1006,8 @@ html.kkc-s fo-shopping-cart aside p.text-center:after{content:"네이버페이�
 html.kkc-s fo-shopping-cart aside p.text-center{text-align:center!important;border-top:0!important;padding-top:0!important;margin-top:6px!important}
 .kkc-root .kb-note.on span{color:var(--g2)}
 .kkc-root .kb-login{text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--navy)}
-.kkc-root .kb-g .chip.x{pointer-events:none}
+/* 12-31 품절 칩이 안 눌려 재입고 알림을 신청 못 하던 것(12-08 등급 제한 안내 때 생김) — 안 눌리게 하는 건 등급 제한 상품에만 */
+.kkc-root .kb-g:has(>.kb-note.on) .chip.x{pointer-events:none}
 .kkc-root .mcc-more{display:none}
 /* 12-08 대표: 모바일 메인 — New & Best 빼기, 컴뱃클럽 지난 회차 2칸 + 아래 '지난 회차 더 보기' → 컴뱃클럽 페이지 */
 @media (max-width:768px){
