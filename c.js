@@ -675,6 +675,11 @@ KK_READY.push(()=>{
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}document.body.insertBefore(root,document.body.firstChild);
   H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if((r.width>0&&r.top<vh)||i.closest('.hd .logo'))return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});try{kkWait(root);kkBuyWait(root)}catch(e){kklog('kkw '+e)}H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
  try{if(PAGE&&FRAG&&!SKIN&&document.readyState==='loading'){(PAGE==='pd'?PDF:Promise.resolve(FRAG[PAGE])).then(function(t){(function w(n){if(EARLY||document.readyState!=='loading')return;if(!document.body){if(n<200)setTimeout(function(){w(n+1)},25);return}try{early(t)}catch(e){kklog('early '+e)}})(0)})}}catch(e){}
+/* 12-31 대표 '상단바가 중간에 고정되는 오류': 아이폰 사파리가 고정 막대 위치를 놓치면 스크롤이 멈춘 뒤 다시 계산하게 함(눈에 안 보이는 0.02px) */
+ try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+  var hdT=0,hdN=0,hdFix=function(){clearTimeout(hdT);hdT=setTimeout(function(){var h=document.querySelector('#kkc-page>.hd');if(h){hdN^=1;h.style.top=hdN?'0.02px':'0px'}},140)};
+  ['scroll','scrollend','touchend','pageshow','resize'].forEach(function(n){window.addEventListener(n,hdFix,{passive:true})});
+  if(window.visualViewport)['resize','scroll'].forEach(function(n){visualViewport.addEventListener(n,hdFix,{passive:true})})}}catch(e){}
 ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}

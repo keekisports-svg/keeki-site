@@ -489,6 +489,7 @@ html.kkc-p body{background:#fff}
 /* 12-06 아이폰 스크롤 때 상단바 떨림·위 틈: 따라붙기(sticky) 대신 화면 고정(fixed) + 그만큼 위 여백 */
 #kkc-page{padding-top:calc(var(--header-h) + 16px)}
 #kkc-page>.hd{position:fixed!important;top:0;left:0;right:0;z-index:1000;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#kkc-page{animation-fill-mode:backwards!important} /* 12-31 상단바가 화면 중간에 멈춤(아이폰): 끝난 페이드가 상단바 부모에 계속 걸려 있던 것 풀기 */
 html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 @media (hover:hover) and (pointer:fine){html.kkc-p,html.kkc-p body{overscroll-behavior-y:auto}} /* 12-22 PC 휠 스크롤 막힘(크롬 158) — 아이폰 대책은 터치 기기에만 */
 .kkc-root .card .pr:not(.ok){visibility:hidden}
