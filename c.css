@@ -532,6 +532,17 @@ html.kkc-p,html.kkc-p body{overscroll-behavior-y:none}
 .kkc-root .sig img{width:180px;display:block;margin-top:var(--sp3)}
 .kkc-root .nt{word-break:keep-all;overflow-wrap:break-word}
 .kkc-root .back{display:inline-block;margin-top:var(--sp6);font-size:var(--fs-label);text-transform:uppercase;letter-spacing:var(--ls-caps);color:var(--g2);text-decoration:none}
+.kkc-root .ntl{padding:var(--sp5) var(--page-pad) var(--sp7)}
+.kkc-root .ntl h1{display:block;font-size:13px;font-weight:400;line-height:1.65;margin:0 0 var(--sp4)}
+.kkc-root .ntl .two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.kkc-root .ntl .two a{display:flex;flex-direction:column;justify-content:space-between;min-height:min(62vh,560px);padding:var(--sp4);background:#100B18;color:#FAF5EC}
+.kkc-root .ntl .two a:last-child{background:#E9A220;color:#100B18}
+.kkc-root .ntl .two .en{font-family:"Clash Grotesk",sans-serif;font-weight:500;font-size:clamp(38px,5.4vw,84px);line-height:.95;letter-spacing:-.03em}
+.kkc-root .ntl .two .ko{font-size:16px;line-height:1.5}
+.kkc-root .ntl .two a:focus-visible{outline:2px solid #100B18;outline-offset:3px}
+.kkc-root .ntbk{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--page-pad);font-size:13px;color:#464249}
+.kkc-root .nt.ntm{padding-top:var(--sp4)}
+@media (max-width:768px){.kkc-root .ntl{padding-top:var(--sp4)}.kkc-root .ntl h1{font-size:12px}.kkc-root .ntl .two{grid-template-columns:1fr}.kkc-root .ntl .two a{min-height:230px;padding:20px 16px}.kkc-root .ntl .two .en{font-size:44px}}
 .kkc-root .ft-a,.kkc-root .ft-b{padding:var(--sp7) var(--page-pad)}
 .kkc-root .ft-lab{font-family:var(--f-en-title);font-size:var(--fs-label);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--g3)}
 .kkc-root .ft-h{font-family:var(--f-ko-title);font-size:var(--fs-name);letter-spacing:var(--ls-name);margin:var(--sp2) 0 var(--sp5)}
