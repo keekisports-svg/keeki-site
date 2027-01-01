@@ -60,7 +60,10 @@
    while((x=re.exec(t)))all.push([x.index,x[1]]);
    all.forEach(function(a,i){var seg=t.slice(a[0],i+1<all.length?all[i+1][0]:a[0]+6000);
     var tx=document.createElement('textarea');tx.innerHTML=a[1];var d;try{d=JSON.parse(tx.value)}catch(e){return}
-    if(!d||!d.idx)return;m[d.idx]={name:d.name,price:d.price,op:d.original_price||0,sold:seg.indexOf('prod_icon sold_out')>-1,pre:seg.indexOf('wait item badge')>-1,img:d.image_url}});
+    if(!d||!d.idx)return;
+    /* 01-01: 세트 하의(112·84)는 혜택가 63,000이 목록 값으로 와도 혼자 살 땐 69,900 — 정가로 되돌려 읽음(세일처럼 보이거나 세트 칸이 사라지지 않게) */
+    try{if(typeof SETBOT==='object'&&SETBOT&&SETBOT[d.idx]&&d.price===SETPAY&&d.original_price===SETLOW){d.price=SETLOW;d.original_price=0}}catch(e){}
+    m[d.idx]={name:d.name,price:d.price,op:d.original_price||0,sold:seg.indexOf('prod_icon sold_out')>-1,pre:seg.indexOf('wait item badge')>-1,img:d.image_url}});
    if(!Object.keys(m).length)throw 0;
    try{sessionStorage.setItem('kkc_list2',JSON.stringify({t:Date.now(),m:m}))}catch(e){}
    cb(m)}).catch(function(){cb(null)});
@@ -115,12 +118,12 @@
  function pdWear(root,m){
   if(PAGE!=='pd'||!m||!PIDX)return;var slot=root.querySelector('#kkc-buy');if(!slot||root.querySelector('.kb-wear'))return;
   if(m[PIDX]&&m[PIDX].pre)return;   /* 보고 있는 상품이 발매 전이면 안 띄움 */
-  var L=(WEAR[PIDX]||[]).filter(function(k){var d=m[k];return d&&!d.sold&&!d.pre&&d.price>0}).slice(0,6);if(!L.length)return;
+  var L=(WEAR[PIDX]||[]).filter(function(k){var d=m[k];return d&&!d.sold&&!d.pre&&d.price>0}).slice(0,setOn()&&SETTOP[PIDX]?8:6);if(!L.length)return;
   var id='pd_wear';try{if(localStorage.getItem('kkprev')==='1')id='pd_wear_test'}catch(e){}
   var s=document.createElement('section');s.className='kb-wear';s.setAttribute('aria-label','함께 보면 좋은 상품');
   s.innerHTML='<div class="kw-h"><span class="caps">You May Also Like</span><span class="kw-s">함께 보면 좋은 상품<span class="kw-b"><button type="button" aria-label="이전 상품">&larr;</button><button type="button" aria-label="다음 상품">&rarr;</button></span></span></div><ul></ul>';var ul=s.querySelector('ul'),IT=[],Q=[],tm=null;
   L.forEach(function(k,i){var d=m[k],q=NAMES[k],en=q?esc((q[0]+' '+q[1]).trim())+(q[2]?' <small>'+esc(q[2])+'</small>':''):esc(d.name),ko=WEARKO[k]||'';
-   var li=document.createElement('li');li.innerHTML='<a class="kw-a" href="/shop_view/?idx='+k+'"><span class="kw-ph"><img src="'+B+'img/'+k+'_1.jpg" alt="" loading="lazy"></span><span class="kw-n">'+en+'</span>'+(ko?'<span class="kw-k">'+esc(ko)+'</span>':'')+'<span class="kw-p">'+won(d.price)+'</span></a>';
+   var li=document.createElement('li');if(i>5)li.className='kw-x';if(SETBOT[k])li.className+=' kw-sb';li.innerHTML='<a class="kw-a" href="/shop_view/?idx='+k+'"><span class="kw-ph"><img src="'+B+'img/'+k+'_1.jpg" alt="" loading="lazy"></span><span class="kw-n">'+en+'</span>'+(ko?'<span class="kw-k">'+esc(ko)+'</span>':'')+'<span class="kw-p">'+won(d.price)+'</span></a>';
    var it={item_id:String(k),item_name:q?(q[0]+' '+q[1]).trim():String(k),index:i+1,item_list_id:id,item_list_name:id,item_variant:'from_'+PIDX};IT.push(it);
    li.querySelector('a').addEventListener('click',function(){flush();wsend('select_item',id,[it]);try{localStorage.setItem('kkwear',JSON.stringify({k:+k,i:i+1,t:Date.now()}))}catch(e){}});
    ul.appendChild(li)});
@@ -232,7 +235,7 @@
     if((l.pathname.replace(/\/+$/,'')||'/')!=='/shop_cart'){location.href=l.href;return}
     BG.classList.add('ld');var k=0;(function cn(){var n=bagN();if(n!=null){BG.querySelector('.bg-n').textContent='('+n+')';[].slice.call(document.querySelectorAll('.cc')).forEach(function(e){e.textContent=n})}if(++k<20)setTimeout(cn,500)})()})}
   var f=BG.querySelector('iframe');
-  if(o){BG.classList.remove('ld');BG.querySelector('.bg-n').textContent='';f.src='/shop_cart?kkd=1';BG.classList.add('on');H.classList.add('kkc-bagon');BG.setAttribute('aria-hidden','false');H.style.overflow='hidden'}
+  if(o){var bn=BG.querySelector('.bg-note');if(bn)bn.parentNode.removeChild(bn);BG.classList.remove('ld');BG.querySelector('.bg-n').textContent='';f.src='/shop_cart?kkd=1';BG.classList.add('on');H.classList.add('kkc-bagon');BG.setAttribute('aria-hidden','false');H.style.overflow='hidden'}
   else{var n=bagN();BG.classList.remove('on');H.classList.remove('kkc-bagon');BG.setAttribute('aria-hidden','true');H.style.overflow='';if(n!=null)[].slice.call(document.querySelectorAll('.cc')).forEach(function(e){e.textContent=n})}
  }
  /* ── 상세: 아임웹 옵션·구매 기능을 새 디자인 버튼으로 움직임(주문·결제·네이버페이는 아임웹 그대로) ── */
@@ -372,7 +375,251 @@
     _mo.observe(document.getElementById('prod_goods_form')||document.body,{childList:true,subtree:true});setTimeout(function(){_mo.disconnect()},20000);
     setTimeout(function(){if(!ob.querySelector('.chip')&&groups().length){kklog('noopt g'+groups().length+' r'+groups().filter(isReq).length+' po'+(po?1:0));draw()}},2500);
     setTimeout(function(){if(!ob.querySelector('.chip,.kb-wait')&&groups().filter(isReq).length){kklog('fallback native');H.classList.remove('kkc','kkc-p');window.KKH&&KKH.restore()}},6000)}catch(e){kklog('optw '+(e&&e.message))}
+   /* 12-31 상의+하의 세트(set_add.js) — 실패해도 위 단품 구매는 그대로 */
+   try{pdSet(root,slot,{so:so,BLK:BLK,need:need,nat:nat,mainRows:mainRows,sel:function(){return sel},pend:function(){return pend!=null&&sel[0]!=null}})}catch(e){kklog('set '+(e&&e.message))}
  }
+/* 12-31 대표: 컴프레션 상의+하의 세트(시안 v0.10). 할인은 아임웹 혜택 '상의+하의 세트 5%'(하의 고정가 63,000)가 하고, 여기는 고르기·담기·보이는 모양만.
+   지킬 것: ① 합계는 장바구니·주문서의 아임웹 숫자 그대로 ② '5%'는 딱 한 벌일 때만 ③ 하의가 담긴 걸 확인한 뒤 상의를 담음 ④ 세트 코드가 고장 나도 상의만 사는 길은 그대로 */
+var SETLIVE=false;   /* 손님에게 켜는 스위치. false 면 미리보기(?kkprev=1)에서만 보임 */
+var SETPROMO='';   /* 아임웹 혜택 코드(pr…). 적어 두면 상품 화면의 혜택 표시를 이 코드로 확인하고, 비워 두면 표시 안의 '63,000' 글자로 확인 */
+var SETTOP={1:{b:1,n:3,r:5},24:{n:1,b:3},26:{b:1,n:3,r:5},40:{b:1,n:3,r:5},41:{n:1,b:3},83:{},103:{},104:{}},SETBOT={112:'남성 스트릭트 라인',84:'여성 시그니처'},SETLOW=69900,SETPAY=63000;
+var SETBOX={"40_1": [0.124, 0.265, 0.751, 0.719], "40_2": [0.126, 0.247, 0.748, 0.755], "40_3": [0.114, 0.247, 0.771, 0.757], "40_4": [0.122, 0.255, 0.755, 0.741], "40_5": [0.109, 0.262, 0.782, 0.727], "40_6": [0.11, 0.268, 0.779, 0.715], "41_1": [0.118, 0.253, 0.762, 0.744], "41_2": [0.122, 0.25, 0.757, 0.75], "41_3": [0.107, 0.263, 0.784, 0.723], "41_4": [0.109, 0.256, 0.781, 0.738], "103_1": [0.113, 0.26, 0.774, 0.73], "103_2": [0.108, 0.252, 0.783, 0.747], "104_1": [0.126, 0.237, 0.748, 0.777], "104_2": [0.116, 0.235, 0.768, 0.779], "1_1": [0.118, 0.281, 0.762, 0.689], "1_2": [0.128, 0.288, 0.743, 0.673], "1_3": [0.145, 0.271, 0.71, 0.708], "1_4": [0.157, 0.268, 0.687, 0.715], "1_5": [0.152, 0.273, 0.696, 0.704], "1_6": [0.146, 0.287, 0.708, 0.674], "24_1": [0.167, 0.277, 0.666, 0.697], "24_2": [0.163, 0.278, 0.675, 0.694], "24_3": [0.14, 0.273, 0.72, 0.705], "24_4": [0.136, 0.268, 0.728, 0.713], "83_1": [0.161, 0.287, 0.677, 0.675], "83_2": [0.157, 0.281, 0.687, 0.688], "26_1": [0.157, 0.273, 0.687, 0.703], "26_2": [0.164, 0.278, 0.671, 0.693], "26_3": [0.158, 0.258, 0.684, 0.733], "26_4": [0.133, 0.283, 0.733, 0.682], "26_5": [0.132, 0.283, 0.736, 0.683], "26_6": [0.122, 0.268, 0.755, 0.714], "112_1": [0.203, 0.294, 0.618, 0.661], "112_2": [0.22, 0.292, 0.56, 0.666], "84_1": [0.21, 0.27, 0.579, 0.709], "84_2": [0.214, 0.273, 0.572, 0.705]};   /* 옷이 사진에서 차지하는 자리(사진 너비=1): x,y,w,h — mklive 가 넣음 */
+function setOn(){try{return SETLIVE||localStorage.getItem('kkprev')==='1'}catch(e){return SETLIVE}}
+/* 요청마다 15초 제한(멈춘 요청 때문에 '담는 중'에서 안 풀리는 일 방지 · AbortController 가 없는 옛 기기도 15초 뒤 끝냄) */
+function setPost(u,d){return new Promise(function(ok,no){var dn=0,c=window.AbortController?new AbortController():null,o={method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest'},body:d};if(c)o.signal=c.signal;
+ var tm=setTimeout(function(){if(dn)return;dn=1;try{if(c)c.abort()}catch(e){}no(Error('timeout'))},15000);
+ fetch(u,o).then(function(r){if(!r.ok)throw Error('http '+r.status);return r.json()}).then(function(j){if(dn)return;dn=1;clearTimeout(tm);ok(j)},function(e){if(dn)return;dn=1;clearTimeout(tm);no(e)})})}
+/* 아임웹 장바구니 자료: {items:[…]} · 못 받으면 {e:'net'}(연결·6초 초과) · {e:'http'}(서버 오류·끊긴 답) · {e:'fmt'}(답은 왔는데 모양이 다름) */
+function setCart(){return new Promise(function(ok){var dn=0,fin=function(v){if(!dn){dn=1;ok(v)}};setTimeout(function(){fin({e:'net'})},6000);
+ fetch('/shop/cart/get_cart_content.cm?cart_type=normal',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)return fin({e:'http'});return r.json().then(function(j){var d=j&&j.msg==='SUCCESS'&&j.data,it=d&&d.cart&&d.cart.items,n=d&&d.meta?+d.meta.total_normal_cart_item_count:0,v=function(x){return !!x&&!!x.item_code&&x.count!=null&&!!x.product&&x.product.prod_idx!=null};
+   if(!Array.isArray(it)||(!it.length&&n>0)||(it.length&&!it.some(v)))return fin({e:'fmt'});fin({items:it})   /* 알아볼 수 있는 줄이 하나도 없을 때만 '모양이 다름'. 모양이 다른 줄이 섞여 있으면 그 줄만 건너뜀 */},function(){fin({e:'http'})})},function(){fin({e:'net'})})})}
+/* 장바구니 창 맨 위 안내(창이 폰 화면을 다 덮어, 구매 칸에 쓴 글은 안 보임) */
+function bagNote(s){try{var p=document.querySelector('.kkc-bag .bg-p');if(!p)return;var n=p.querySelector('.bg-note');if(!s){if(n)n.parentNode.removeChild(n);return}if(!n){n=document.createElement('p');n.className='bg-note';p.insertBefore(n,p.querySelector('.bg-w'))}n.textContent=s}catch(e){}}
+function setForm(o,k,out){out=out||[];Object.keys(o).forEach(function(x){var v=o[x],n=k?k+'['+x+']':x;if(v&&typeof v==='object')setForm(v,n,out);else out.push(encodeURIComponent(n)+'='+encodeURIComponent(v==null?'':v))});return out.join('&')}
+/* 01-01: 아임웹 혜택이 이 상품에 실제로 켜져 있는지 — 아임웹이 상품 화면에 넣는 혜택 표시로 확인(상의=condition, 하의=target · 하의 혜택가 63,000이 적혀 있어야 함). 꺼져 있으면 세트를 숨겨 없는 할인을 약속하지 않음 */
+function setBenefit(role){try{var w=String(SETPAY).replace(/\B(?=(\d{3})+$)/g,',');return [].slice.call(document.querySelectorAll('[data-bs-promotion]')).some(function(e){var d={};try{d=JSON.parse(e.getAttribute('data-bs-promotion'))||{}}catch(x){}return d.promotion_type==='bogo'&&d.promotion_product_role===role&&(SETPROMO?d.promotion_code===SETPROMO:e.textContent.indexOf(w)>-1)})}catch(e){return false}}
+/* 01-01 대표: 한 벌만 반품하면 남은 한 벌은 정가로 계산 — 사기 전에 보이게(세트 고르는 칸·배송·교환 탭) */
+var SETNOTE='세트 중 한 벌만 반품하면 남은 한 벌은 정가로 계산돼요.';
+function setShip(root){try{var u=root.querySelector('.pt-pane[data-t=ship] ul');if(!u||u.querySelector('.ks-li'))return;var li=document.createElement('li');li.className='ks-li';li.textContent='상의+하의 '+SETNOTE;u.appendChild(li)}catch(e){}}
+function pdSet(root,slot,Q){
+ if(!setOn())return;
+ if(SETBOT[PIDX]){if(setBenefit('target'))setShip(root);return}
+ if(!SETTOP[PIDX])return;
+ var BEN=setBenefit('condition');if(!BEN){if(SETLIVE){wsend('set_off');return}kklog('set off')}   /* 켠 뒤 혜택이 꺼져 있으면 세트를 숨기고 GA 'set_off'로만 남김 */
+ live(function(m){try{
+  var me=m&&m[PIDX];if(!me||me.sold||me.pre||!me.price||(me.op&&me.op>me.price)||Q.BLK())return;
+  var bots=['112','84'].filter(function(k){var d=m[k];return d&&!d.sold&&!d.pre&&d.price===SETLOW});if(!bots.length)return;
+  var P=me.price,S={on:0,bot:null,size:null,part:'t'},OPT={},FR={},busy=false,inBag=null,base=null,cyc=0,unkB=null,unkT=0,late=0,flyT=0,shT=0,tryT=0,reT=0,hadT=0,bT=null,myX=null,pendT=0,sgN=0,qOn='',qT=0,qT2=0,q0=[0,0],sigT='',endF=null,LOCK=function(){return inBag?'하의는 이미 장바구니에 담겨 있어요. 이대로 다시 눌러 주세요.':'하의가 담겼는지 아직 확인하지 못했어요. 이대로 다시 눌러 주세요.'},NET={u:'연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.'},CHK={u:'담겼는지 확인하지 못했어요. 장바구니에서 확인해 주세요.',bag:1},ob=slot.querySelector('.kb-opts'),er=slot.querySelector('#kb-err');
+  var pct=(SETLOW-SETPAY)/(P+SETLOW)>=.05?'5%':'';   /* 5% 미만이면 숫자를 안 씀(반올림 없이) */
+  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+  var pk=el('<div class="ks-two ks-pick"><button type="button" aria-pressed="true" class="on"><span>상의만</span><span>'+won(P)+'</span></button><button type="button" aria-pressed="false"><span>하의와 세트'+(pct?'<b>'+pct+'</b>':'')+'</span><span>'+won(P+SETPAY)+'</span></button></div>');
+  slot.insertBefore(pk,slot.firstChild);
+  var bx=el('<div class="ks-bot" hidden><div class="kb-g"><div class="lab"><span class="caps">Shorts</span><span class="muted"></span></div><div class="ks-two ks-sh">'+bots.map(function(k){return '<button type="button" aria-pressed="false" data-k="'+k+'"><span class="im"><img src="'+B+'img/'+k+'_1.jpg" alt=""></span>'+SETBOT[k]+'</button>'}).join('')+'</div></div><div class="kb-g kb-one ks-sz" hidden><div class="lab"><span class="caps">Shorts Size</span><span class="muted"></span></div><div class="chips"></div></div><p class="ks-note">'+SETNOTE+'</p>'+(BEN?'':'<p class="ks-note ks-pv">미리보기 — 실제 상품에는 아직 세트 할인을 켜지 않아, 장바구니에는 정가로 담겨요.</p>')+'</div>');
+  (slot.querySelector('.kb-ship')||ob).insertAdjacentElement('afterend',bx);setShip(root);
+  var sum=el('<div class="ks-sum" hidden></div>');slot.querySelector('.kb-selw').appendChild(sum);
+  var pr=root.querySelector('.pd .price'),pr2=el('<div class="price ks-price"><s class="op">'+won(P+SETLOW)+'</s>'+won(P+SETPAY)+'</div>');pr2.style.visibility='visible';if(pr)pr.insertAdjacentElement('afterend',pr2);
+  function err(t){er.textContent=t||'';er.classList.toggle('on',!!t)}
+  /* 아임웹 '장바구니에 담았습니다' 창과 어두운 막 치우기(v: 그 창이 떠 있을 때만 — 아임웹 원본에서 이 창은 처음부터 class 'in' 이라, 떠 있는지는 display 로만 앎) */
+  function shut(v){var m=document.getElementById('shop_detail_add_cart_alarm');if(v&&!(m&&getComputedStyle(m).display!=='none'))return;
+   if(m){var c=[].slice.call(m.querySelectorAll('a,button')).filter(function(e){return /계속/.test(e.textContent)})[0];if(c)c.click()}setTimeout(function(){document.body.classList.remove('modal-open');[].slice.call(document.querySelectorAll('.modal-backdrop')).forEach(function(e){e.remove()})},150)}
+  /* 상의 담기의 답 듣기를 끔. 답을 아직 못 본 요청(myX)이 있으면 그 요청의 답에만 붙어, 늦게 와서 뜬 아임웹 창과 어두운 막을 치움.
+     담기 요청이 나간 흔적조차 없었으면(pendT) 90초 동안 뒤늦게 나가는 담기 요청 하나를 지켜보다 그 답 1.5초 뒤에 치움(그 창이 떠 있을 때만 → 상의만 담기의 창 처리와 부딪히지 않음. 다음 세트 담기가 시작되면 그만둠) */
+  function tidy(x,ms){try{x.always(function(){setTimeout(function(){shut(1)},ms)})}catch(e){}}
+  function hush(){try{var J=window.jQuery;if(!J)return;J(document).off('.kkset');var x=myX,w=pendT;myX=null;pendT=0;if(x)return tidy(x,400);if(!w)return;var g=++sgN;
+   J(document).off('.kksg').on('ajaxSend.kksg',function(e,x2,o){if(!/\/shop\/add_cart\.cm/.test(o&&o.url||''))return;J(document).off('.kksg');tidy(x2,1500)});setTimeout(function(){if(g===sgN)J(document).off('.kksg')},90000)}catch(e){}}
+  function clr(){inBag=null;base=null;bT=null;cyc=0;unkB=null;unkT=0;late=0;flyT=0;shT=0;tryT=0;reT=0;hadT=0;hush()}
+  function say(s){qOn='';err(s);bag(true);bagNote(s)}   /* 장바구니 창을 열면서 그 창 맨 위에도 같은 글 */
+  /* 수량 안내는 손님이 장바구니 창 안에서 수량을 바꾸면(누름·입력) 다시 세어 고치거나 지움(고친 뒤에도 옛 숫자가 남지 않게). 수량이 그대로면 그대로 두고, 할인·확인 안내는 건드리지 않음 */
+  function cnt2(it,M){var k=0;it.forEach(function(x){if(x&&x.product&&x.selected!==false&&M[x.product.prod_idx])k+=+x.count||0});return k}   /* 체크를 풀어 둔 줄은 주문에 안 들어가므로 세지 않음(실측 01-01: 담으면 그 줄은 다시 체크됨) */
+  function qtyTx(a,b){return '장바구니에 상의 '+a+'벌, 하의 '+b+'벌이 담겨 있어요. 수량을 확인해 주세요.'}
+  function qRe(){var was=qOn;if(!was)return;setCart().then(function(r){if(qOn!==was||!r.items)return;var a=cnt2(r.items,SETTOP),b=cnt2(r.items,SETBOT);if(a===q0[0]&&b===q0[1])return;   /* 수량이 그대로면 안내도 그대로 */
+    var s=a!==b?qtyTx(a,b):'',n=document.querySelector('.kkc-bag.on .bg-note');if(er.textContent===was)err(s);if(n&&n.textContent===was)bagNote(s);qOn=s;q0=[a,b]})}
+  function qSoon(){if(!qOn)return;clearTimeout(qT);clearTimeout(qT2);qT=setTimeout(qRe,1500);qT2=setTimeout(qRe,4500)}   /* 아임웹 반영이 늦을 수 있어 두 번 봄 */
+  function sayQty(s,a,b){say(s);qOn=s;q0=[a,b];try{var g=document.querySelector('.kkc-bag'),f=g&&g.querySelector('iframe');if(f&&!f._kq){f._kq=1;
+    f.addEventListener('load',function(){try{['click','change','input'].forEach(function(ev){f.contentDocument.addEventListener(ev,qSoon,true)})}catch(e){}});
+    new MutationObserver(function(){if(!g.classList.contains('on'))qSoon()}).observe(g,{attributes:true,attributeFilter:['class']})}}catch(e){}}   /* 창을 닫을 때도 다시 세어, 구매 칸에 옛 숫자가 남지 않게 */
+  /* 합계: 상의 쪽은 아임웹이 계산한 금액을 읽고 하의 한 벌만 더함 */
+  function topSum(){var t=Q.so&&Q.so.querySelector('.opt_block.total');var a=t&&t.textContent.match(/(?:₩\s*([\d,]+))|(?:([\d,]+)\s*(?:원|KRW))/g);return a?+a[a.length-1].replace(/\D/g,''):0}
+  function drawSum(){var pb=pk.querySelector('b');if(pb)pb.style.display=topQty()>1?'none':'';   /* '5%'는 딱 한 벌일 때만 — 상의를 두 벌 이상 고르면 고르기 단추의 5%도 숨김 */
+   var t=S.on&&Q.mainRows()&&S.size?topSum():0;sum.hidden=!t;H.classList.toggle('kkset-sum',!!t);if(!t)return;
+   sum.innerHTML='<div><span>'+(S.bot==='112'?'남성':'여성')+' 쇼츠 / '+esc(SZ(S.size.n))+'</span><span>'+won(SETLOW)+'</span></div><div class="tt"><span class="caps">Total</span><span>'+(t===P&&pct?'<b>'+pct+'</b>':'')+'<s>'+won(t+SETLOW)+'</s>'+won(t+SETPAY)+'</span></div>'}
+  /* 사진: 상의 위·하의 아래(시안 자리 계산 그대로) */
+  function color(){var x='';if(Q.so)[].forEach.call(Q.so.querySelectorAll('.opt_block'),function(o){if(!x&&!o.classList.contains('total'))x=o.textContent});x=(Q.sel()[0]||'')+' '+x;var c=SETTOP[PIDX];return /네이비|navy/i.test(x)?c.n:/레드|red/i.test(x)?c.r:/블랙|black/i.test(x)?c.b:0}
+  var gal=root.querySelector('.pd .gal'),gn=gal&&gal.querySelector('.gal-n'),own=gal?[].slice.call(gal.querySelectorAll('figure')):[],gk='';
+  function one(n,c,h){var b=SETBOX[n];if(!b)return '';var q=h/b[3];return '<img src="'+B+'img/'+n+'.jpg" alt="" style="width:'+(q*100).toFixed(2)+'%;left:'+((.5-(b[0]+b[2]/2)*q)*100).toFixed(2)+'%;top:'+((c-(b[1]+b[3]/2)*q)/1.25*100).toFixed(2)+'%">'}
+  function photos(){if(!gal)return;var c=color()||1,b=S.bot||bots[0],k=S.on?c+'/'+b:'';if(k===gk)return;var was=!!gk;gk=k;
+   [].forEach.call(gal.querySelectorAll('.ks-f'),function(f){f.remove()});
+   if(k){var f0=own[0];[0,1].forEach(function(i){var t=PIDX+'_'+(c+i),o=b+'_'+(1+i),a=SETBOX[t],th=Math.min(.48,.56*a[3]/a[2]),bh=.38*(b==='84'?1.09:1),g=.075,y=(1.25-th-g-bh)/2;
+     var f=document.createElement('figure');f.className='ks-f ks-pair';f.innerHTML=one(t,y+th/2,th)+one(o,y+th+g+bh/2,bh);gal.insertBefore(f,f0)});
+    [1,2].forEach(function(i){var f=document.createElement('figure');f.className='ks-f';f.innerHTML='<img src="'+B+'img/'+b+'_'+i+'.jpg" alt="" loading="lazy">';gal.insertBefore(f,gn||null)})}
+   if(gn)gn.lastChild.nodeValue=' / '+gal.querySelectorAll('figure').length;if(!was||!k)gal.scrollLeft=0}
+  /* 아래 설명: 하의 상세(pd/번호.html)에서 상품 정보·사이즈·특징 사진·원단을 가져와 '상의/하의'로 바꿔 봄 */
+  function frag(b,cb,no){if(FR[b])return cb(FR[b]);fetch(B+'pd/'+b+'.html').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=document.createElement('div');d.innerHTML=t.split('%%'+'B%%').join(B);[].forEach.call(d.querySelectorAll('.sf-open'),function(x){var n=x.nextElementSibling;if(n&&n.classList.contains('pt-note'))n.remove();x.remove()});FR[b]=d;cb(d)}).catch(function(){if(!FR['x'+b]){FR['x'+b]=1;kklog('set frag '+b)}if(no)no()})}
+  var tabs=root.querySelector('.ptabs'),part=el('<div class="ks-part" hidden><a class="chip on" role="button">상의</a><a class="chip" role="button">하의</a></div>'),MY={};if(tabs)tabs.insertAdjacentElement('afterend',part);
+  ['info','size'].forEach(function(t){var p=root.querySelector('.pt-pane[data-t='+t+']');if(p){MY[t]={p:p,n:[].slice.call(p.childNodes)}}});
+  function low(){var b=S.bot||bots[0],on=root.querySelector('.ptabs a.on'),t=on&&on.getAttribute('data-t');if(!S.bot)S.part='t';part.hidden=!S.on||!MY[t]||!S.bot;   /* 하의를 고른 뒤에만 '상의/하의' 칸 — 안 고른 하의의 실측표를 보여 주지 않음 */
+   
+   [].forEach.call(part.children,function(a,i){a.classList.toggle('on',(i?'b':'t')===S.part)});
+   function put(d){Object.keys(MY).forEach(function(k){var x=MY[k],src=d&&d.querySelector('.pt-pane[data-t='+k+']'),ns=src?[].slice.call(src.cloneNode(true).childNodes):x.n;while(x.p.firstChild)x.p.removeChild(x.p.firstChild);ns.forEach(function(n){x.p.appendChild(n)})})}
+   if(S.on&&S.part==='b')frag(b,function(d){if(S.on&&S.part==='b'&&(S.bot||bots[0])===b)put(d)},function(){if(S.on&&S.part==='b'){S.part='t';part.hidden=true;put(null)}});else put(null);   /* 하의 설명을 못 불러오면 '하의' 칸을 접고 상의 설명으로 — 상의 실측표를 하의 것으로 잘못 보지 않게 */
+   var g=root.querySelector('.fx3-g'),n=root.querySelector('.fx3-h .muted');if(g){[].forEach.call(g.querySelectorAll('.ks-fx'),function(x){x.remove()});var cnt=function(){if(n)n.textContent=g.children.length};cnt();
+    if(S.on)frag(b,function(d){if(!S.on||(S.bot||bots[0])!==b||g.querySelector('.ks-fx'))return;[].forEach.call(d.querySelectorAll('.fx3-g figure'),function(x){var c=x.cloneNode(true);c.classList.add('ks-fx');g.appendChild(c)});cnt()})}}
+  if(tabs)tabs.addEventListener('click',function(){setTimeout(low,0)});
+  [].forEach.call(part.children,function(a,i){a.onclick=function(){S.part=i?'b':'t';low()}});
+  /* 하의 사이즈: 아임웹에서 실시간으로(품절 포함) */
+  var RQ=/selectRequireOption\(\s*'prod'\s*,\s*\d+\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'/;
+  function rq(i,o){return setForm({selected_require_options:(function(x){x[i]={value_type:'SELECT',option_code:o.o,value_code:o.v,value_name:o.n};return x})({})})}
+  function opts(h){var d=document.createElement('div');d.innerHTML=h||'';return [].slice.call(d.querySelectorAll('.dropdown-item,label[data-opttype]')).map(function(i){var a=i.matches('[onclick*=selectRequireOption]')?i:i.querySelector('[onclick*=selectRequireOption]'),k=a&&a.getAttribute('onclick').match(RQ);
+    var t=i.textContent.replace(/\s+/g,' ').trim();return {o:k&&k[1],v:k&&k[2],n:k?k[3]:((t.match(/\b(?:[SML]|\d?X+L)\s*\(\d+\)/)||[])[0]||''),x:/품절/.test(t)||!!i.querySelector('.btn-restock')}}).filter(function(x){return x.n})}
+  function load(b){var q='type=prod&prod_idx='+b+'&discount_result_version=1&discount_row_key=display-1';
+   return setPost('/shop/load_option.cm',q).then(function(j){var d=document.createElement('div');d.innerHTML=j.option_html||'';var as=[].slice.call(d.querySelectorAll('[onclick*=selectRequireOption]')).map(function(e){return e.getAttribute('onclick').match(RQ)}).filter(Boolean),a=as[0];if(!a)throw Error('color');
+    if(as.filter(function(m,i){return m[1]===a[1]&&as.findIndex(function(n){return n[2]===m[2]})===i}).length>1)throw Error('colors');   /* 색이 둘 이상이면 색 고르는 칸이 없어 세트로 못 담음(지금은 두 하의 모두 블랙 하나) */
+    var c={o:a[1],v:a[2],n:a[3]};return setPost('/shop/load_option.cm',q+'&'+rq(0,c)).then(function(k){var s=opts(k.option_html).filter(function(x){return /^(?:[SML]|\d?X+L)\b/.test(x.n)&&x.o!==c.o});if(!s.length)throw Error('size');return OPT[b]={c:c,s:s}})})}
+  function sizes(){var w=bx.querySelector('.ks-sz'),c=w.querySelector('.chips'),b=S.bot;w.hidden=!b;if(!b)return;var o=OPT[b];w.querySelector('.muted').textContent=S.size?SZ(S.size.n):'';
+   if(!o){c.innerHTML='<span class="muted kb-wait">Loading</span>';load(b).then(function(){if(S.bot===b)sizes()}).catch(function(e){kklog('set opt '+b+' '+(e&&e.message));if(S.bot===b){if(e&&e.message==='colors'){c.innerHTML='<span class="muted">이 하의는 지금 세트로 담을 수 없어요.</span>';return}c.innerHTML='<a class="chip">사이즈 다시 불러오기</a>';c.firstChild.onclick=sizes}});return}
+   c.innerHTML='';o.s.forEach(function(z){var a=document.createElement('a');a.className='chip'+(z.x||!z.v?' x':'')+(S.size===z?' on':'');a.textContent=SZ(z.n);a.setAttribute('role','button');a.onclick=function(){if(z.x||!z.v||busy)return;if((inBag||unkB)&&S.size!==z)return err(LOCK());err();S.size=z;sizes();drawSum()};c.appendChild(a)})}
+  [].forEach.call(bx.querySelectorAll('.ks-sh button'),function(b){b.onclick=function(){if(busy)return;var k=b.getAttribute('data-k');if(S.bot===k)return;if(inBag||unkB)return err(LOCK());err();S.bot=k;S.size=null;   /* 남·여 하의는 실측이 달라 사이즈를 넘겨받지 않음 */
+    [].forEach.call(bx.querySelectorAll('.ks-sh button'),function(x){var y=x===b;x.classList.toggle('on',y);x.setAttribute('aria-pressed',y)});sizes();photos();low();drawSum()}});
+  function mode(v){if(busy||S.on===v)return;if(!v&&unkT&&!shT&&late!==1)return err('상의가 담겼는지 확인하고 있어요. 이대로 다시 눌러 주세요.');   /* 장바구니를 못 읽어 창을 보여 준 뒤(shT)나 늦게라도 담긴 걸 안 뒤(late)에는 '상의만'으로 바꿀 수 있음 */
+   var BOTH='상의와 하의가 장바구니에 담겨 있어요. 빼려면 장바구니에서 지워 주세요.',left=v?'':late===1?BOTH:unkT?'하의는 장바구니에 담겨 있어요. 상의도 담겼는지 장바구니에서 확인해 주세요.':hadT?BOTH:inBag?'하의는 장바구니에 담겨 있어요. 빼려면 장바구니에서 지워 주세요.':unkB?'하의가 담겼는지 확인하지 못했어요. 장바구니에서 확인해 주세요.':'';
+   S.on=v;err(left);if(!v){clr();S.bot=S.size=null;S.part='t';[].forEach.call(bx.querySelectorAll('.ks-sh button'),function(x){x.classList.remove('on');x.setAttribute('aria-pressed',false)})}
+   H.classList.toggle('kkset',!!v);bx.hidden=!v;[].forEach.call(pk.children,function(x,i){var y=i===v;x.classList.toggle('on',y);x.setAttribute('aria-pressed',y)});sizes();photos();low();drawSum();if(v)wsend('set_open')}
+  [].forEach.call(pk.children,function(x,i){x.onclick=function(){mode(i)}});
+  if(Q.so)new MutationObserver(function(){drawSum();photos()}).observe(Q.so,{childList:true,subtree:true,characterData:true});
+  ob.addEventListener('click',function(){[100,500,1200].forEach(function(t){setTimeout(photos,t)})});
+  /* 담기: 시작 전 장바구니 적어 두기 → 하의 담기(서버 답 확인) → 상의 담기(아임웹 버튼, 서버 답 확인) → 세트 혜택·수량 확인.
+     01-01: 답을 못 받은 담기(연결 끊김·시간 초과)는 '담겼는지 모름'으로 두고, 다시 누르면 장바구니부터 봐서 이미 담겼으면 또 담지 않음(같은 옷 두 벌 방지).
+     장바구니를 못 읽으면 또 담지 않고 장바구니를 보여 줌 */
+  function snap(it){var m={};it.forEach(function(x){if(x&&x.item_code&&x.product)m[x.item_code]={p:+x.product.prod_idx,c:+x.count||0}});return m}
+  function grew(it,idx,f){return it.some(function(x){if(!x||!x.product||+x.product.prod_idx!==+idx)return false;var c=base[x.item_code];return (!c||(+x.count||0)>c.c)&&(!f||f(x))})}
+  function has(it,idx,f){return it.some(function(x){return !!x&&!!x.product&&+x.product.prod_idx===+idx&&(!f||f(x))})}
+  function qn(it,idx){var n=0;it.forEach(function(x){if(x&&x.product&&+x.product.prod_idx===+idx)n+=+x.count||0});return n}
+  function qb(idx){var n=0;Object.keys(base).forEach(function(k){if(base[k].p===+idx)n+=base[k].c});return n}
+  /* 상의 기준(bT: 줄마다 수량)은 하의 기준(base)과 따로 둠 — 먼저 담긴 상의가 있는 걸 안 뒤에는 보내기 직전의 장바구니로 다시 적고, 처음에 장바구니를 못 읽었어도(base 없음) 그때부터는 기준이 생김(01-01 새 눈 검토 5차) */
+  function snapT(it){var m=Object.create(null);it.forEach(function(x){if(x&&x.item_code&&x.product&&+x.product.prod_idx===+PIDX)m[x.item_code]=+x.count||0});return m}
+  function grewT(it){return it.some(function(x){if(!x||!x.product||+x.product.prod_idx!==+PIDX)return false;var c=bT[x.item_code];return c==null||(+x.count||0)>c})}
+  function qbT(){var n=0;Object.keys(bT).forEach(function(k){n+=bT[k]});return n}
+  function topSel(){var s='';if(Q.so)[].forEach.call(Q.so.querySelectorAll('.opt_block'),function(o){s+=' | '+o.textContent});return s.replace(/\s+/g,' ')}   /* 고른 상의 줄 전부 + 합계 줄(수량이 바뀌어도 달라짐) */
+  function topQty(){var e=Q.so&&Q.so.querySelector('.opt_block.total'),m=e&&e.textContent.match(/\(\s*(\d+)\s*\)/);return m?+m[1]:0}
+  function addBot(){var b=S.bot,z=S.size,c=OPT[b].c,key=b+'/'+z.v;if(inBag===key)return Promise.resolve();
+   function mine(x){return JSON.stringify(x.options||'').indexOf(z.v)>-1}
+   var pre=!unkB?Promise.resolve(false):setCart().then(function(r){if(!r.items)throw r.e==='fmt'?CHK:NET;return base?grew(r.items,b,mine):has(r.items,b,mine)});
+   return pre.then(function(got){unkB=null;if(got){kklog('set bot found');inBag=key;return}
+    return setPost('/shop/select_option.cm',setForm({prod_idx:b,options:[{value_type:'SELECT',option_code:c.o,value_code:c.v,value_name:c.n},{value_type:'SELECT',option_code:z.o,value_code:z.v,value_name:z.n}],require:'Y',count:1,idx:0,skip_quantity_validation:false,discount_result_version:1,discount_row_key:'display-3'})).then(function(j){
+     var o=j&&j.selected_option;if(!j||j.msg!=='SUCCESS'||!o||!o.option_detail_code)throw {u:(j&&j.msg!=='SUCCESS'&&/[가-힣]/.test(j.msg||''))?j.msg:'하의 사이즈를 다시 골라 주세요.',re:1};
+     if(+o.price!==SETLOW&&+o.price!==SETPAY)throw {u:'하의 가격이 바뀌었어요. 화면을 새로 고쳐 주세요.'};   /* 상의가 이미 장바구니에 있으면 혜택가(63,000)로 올 수 있어 둘 다 받음 */
+     var t='';try{t=SITE_SHOP_DETAIL.getShippingTemplateCode()||''}catch(e){}
+     return setPost('/shop/add_cart.cm',setForm({prodIdx:b,options:[o],orderCount:0,deliv_type:'parcel',deliv_pay_type:'price',deliv_country:'KR',shipping_template_code:t})).then(function(j){
+      if(j&&j.msg==='SUCCESS'){inBag=key;return}
+      throw {u:(j&&/[가-힣]/.test(j.msg||''))?j.msg:'하의가 담기지 않았어요. 다시 눌러 주세요.'}},function(e){unkB=key;kklog('set bot ? '+(e&&e.message));throw {u:'하의가 담겼는지 확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.'}})})})}
+  /* ⚠ 아임웹은 담기에 실패해도 '담았습니다' 창을 띄움 → 창이 아니라 서버 답(add_cart.cm)으로 확인 */
+  function addTop(){var J=window.jQuery;if(!J)return Promise.reject({u:'상의가 담기지 않았어요. 화면을 새로 고친 뒤 다시 눌러 주세요.'});
+   if(unkT&&flyT&&Date.now()-flyT<30000)return Promise.reject({u:'상의가 담겼는지 아직 확인하고 있어요. 잠시 뒤 다시 눌러 주세요.'});   /* 먼저 보낸 담기의 답이 아직 안 옴 — 또 보내면 두 벌이 될 수 있음 */
+   var OTH={u:'먼저 고른 상의가 장바구니에 담겨 있어요. 장바구니에서 확인해 주세요.',bag:1};
+   /* 장바구니는 상품마다 한 줄이고 그 안에 색·사이즈별로 나뉨(실측 01-01) → 지금 고른 줄마다 같은 색·사이즈가 그 안에 있는지 봄(전에 담아 둔 다른 색이 있어도 됨) */
+   function sameTop(x){var rows=[],ops=Array.isArray(x.options)?x.options:[];if(Q.so)[].forEach.call(Q.so.querySelectorAll('.opt_block'),function(o){if(!o.classList.contains('total'))rows.push(SZ(o.textContent))});
+    function inRow(s,n){n=SZ(n);var i=s.indexOf(n);while(i>-1){if(!/[A-Za-z0-9]/.test(s.charAt(i-1)))return true;i=s.indexOf(n,i+1)}return false}   /* 화면 글자는 XXL→2XL 로 바뀌어 있어 같은 식으로 바꿔 보고, 'XL'이 '2XL' 안에서 맞지 않게 앞 글자를 봄 */
+    return rows.length>0&&rows.every(function(s){return ops.some(function(o){var ns=o&&Array.isArray(o.value_name_list)?o.value_name_list:[];return ns.length>0&&ns.every(function(n){return inRow(s,n)})})})}
+   /* 답을 못 받은 뒤 다시 누름: 그때 고른 그대로면 담긴 것으로 보고, 그 사이 상의 선택을 바꿨으면 더 담지 않고 장바구니를 보여 줌 */
+   function known(keep){unkT=0;late=0;flyT=0;shT=0;tryT=0;if(!keep)hush()}   /* 상의가 담겼는지 알게 됨 → '모름'을 풂('상의만'으로도 바꿀 수 있음) */
+   function inT(it){return bT?grewT(it):has(it,PIDX,sameTop)}   /* 이번에 보낸 상의가 장바구니에 들어왔나 */
+   /* 그 사이 상의 선택을 바꿈 → 더 담지 않고 장바구니를 보여 줌. 손님이 그 창에서 상의를 지우거나 수량을 바꿀 수 있으므로, 기준은 여기서 적지 않고 다음에 보내기 직전에 다시 읽어 적음(reT) */
+   function same(){if(sigT===topSel())return true;reT=1;hadT=1;throw OTH}
+   var pre=!unkT?Promise.resolve(false):late===1?Promise.resolve().then(function(){known();kklog('set top late');return same()}):setCart().then(function(r){
+     if(late===1){known();kklog('set top late in read');return same()}   /* 읽는 사이에 늦은 성공 답이 옴 = 담김(또 보내지 않음) */
+     if(!r.items){tryT++;if(r.e==='fmt'||tryT>1){shT=1;throw CHK}throw NET}   /* 장바구니를 못 읽음: 모양이 다르거나 두 번째부터는 장바구니를 보여 주고 '상의만'으로 바꿀 수 있게 함 */
+     if(!inT(r.items))return false;known();return same()});
+   function send(){return new Promise(function(ok,no){var t0=Date.now(),res=0,msg='',fin=0,my=null,dn=0;sigT=topSel();J(document).off('.kksg');
+     function isAdd(o){return /\/shop\/add_cart\.cm/.test(o&&o.url||'')}
+     J(document).on('ajaxSend.kkset',function(e,x,o){if(!isAdd(o)||my)return;my=x;myX=x;
+       if(fin){unkT=1;flyT=Date.now();if(/상의가 담기지 않았어요/.test(er.textContent))err('상의가 담겼는지 아직 확인하고 있어요. 잠시 뒤 다시 눌러 주세요.')}   /* 포기한 뒤에야 요청이 나감 → 다시 '모름'으로 두고 답을 기다림 */
+      }).on('ajaxComplete.kkset',function(e,x,o){if(!isAdd(o)||x!==my)return;dn=1;pendT=0;if(myX===x)myX=null;   /* 이번에 보낸 담기의 답만 봄 */
+      var r=null;try{r=x.responseJSON||JSON.parse(x.responseText)}catch(_){}
+      if(fin){J(document).off('.kkset');flyT=0;setTimeout(shut,400);   /* 기다리다 포기한 뒤에 온 답 */
+       if(r&&r.msg==='SUCCESS'){unkT=1;late=1;if(/확인하지 못했어요|확인하고 있어요|상의가 담기지 않았어요/.test(er.textContent))err('상의도 담겼어요. 다시 눌러 주세요.')}else if(r)unkT=0;return}
+      res=r?(r.msg==='SUCCESS'?1:-1):-2;msg=r&&/[가-힣]/.test(r.msg||'')?r.msg:''});
+     pendT=1;Q.nat('_btn_cart');(function wt(){if(!res&&Date.now()-t0<12000)return setTimeout(wt,120);if(fin)return;fin=1;
+      if(res===1||res===-1)J(document).off('.kkset');else{unkT=1;if(!res&&my)flyT=Date.now();if(res)J(document).off('.kkset')}   /* 답이 없거나 못 읽음 = 모름. 보낸 요청의 답은 30초까지 기다림 */
+      setTimeout(function(){shut();
+       if(res===1||(!res&&late===1)){unkT=0;late=0;flyT=0;J(document).off('.kkset');wearCart();return setTimeout(ok,200)}
+       if(res===-1||(!res&&!unkT))return no({u:(msg?msg+' ':'상의가 담기지 않았어요. ')+'하의는 장바구니에 담겨 있어요. 다시 눌러 주세요.'});
+       var UNK={u:'상의가 담겼는지 확인하지 못했어요. 하의는 장바구니에 담겨 있어요. 잠시 뒤 다시 눌러 주세요.'};kklog('set top ? '+res+(my?'':' nosend'));if(res||my)return no(UNK);
+       /* 담기 요청이 나간 흔적이 없음(아임웹이 담기 전에 막았을 수 있음) → 장바구니로 바로 확인해, 안 담겼으면 '모름'으로 두지 않음.
+          읽는 사이 요청이 나갔으면 모름으로 두고 답을 기다리고, 안 담긴 것으로 본 뒤에도 늦게 나가는 요청을 알아보게 계속 들음 */
+       setCart().then(function(r){try{
+         if(late===1){known();wearCart();return ok()}
+         if(!r.items)return no(UNK);
+         if(my&&!dn){if(!flyT)flyT=Date.now();unkT=1;return no(UNK)}
+         if(inT(r.items)){known();wearCart();return ok()}
+         known(1);no({u:'상의가 담기지 않았어요. 하의는 장바구니에 담겨 있어요. 다시 눌러 주세요.'})}catch(e){kklog('set top chk '+(e&&e.message));no(UNK)}})},350)})()})}
+   return pre.then(function(got){var lt=late===1;known();if(lt&&!got)got=same();if(got){kklog('set top found'+(lt?' late':''));return}
+    if(!reT)return send();
+    /* 먼저 담긴 상의가 있는 걸 안 뒤의 담기: 지금 장바구니를 읽어 기준을 다시 적고 나서 보냄(못 읽으면 보내지 않음).
+       고른 것을 처음 보낸 그대로 되돌렸고 그 상의가 장바구니에 있으면 이미 담긴 것이라 또 보내지 않음 */
+    return setCart().then(function(r){if(!r.items)throw r.e==='fmt'?CHK:NET;
+     if(sigT===topSel()&&has(r.items,PIDX,sameTop)){reT=0;kklog('set top found same');return}
+     bT=snapT(r.items);reT=0;return send()})})}
+  /* 담은 뒤 아임웹 장바구니 자료에서 하의에 세트 혜택이 실제로 붙었는지: 0 안 붙음 · 1 맞음 · 2 붙었지만 혜택가가 63,000이 아님. 자료 모양을 못 알아보면 막지 않고 기록만 */
+  function setOk(d){return !!d&&d.is_applied===true&&(d.discount_value==null||+d.discount_value===SETPAY)}
+  function applied(it){var b=S.bot,z=S.size,kn=it.some(function(x){return x&&x.product&&('prod_idx' in x.product)&&('bogo_discount' in x)}),st=0;if(!kn){kklog('set chk?');wsend('set_nochk');return 1}
+   var rows=it.filter(function(x){return x&&x.product&&+x.product.prod_idx===+b}),mine=rows.filter(function(x){return !!z&&!!z.v&&JSON.stringify(x.options||'').indexOf(z.v)>-1});
+   if(mine.length){   /* 방금 담은 사이즈의 줄: 모두 붙어 있어야 함 */
+    if(!mine.every(function(x){var d=x.bogo_discount;return !!d&&d.is_applied===true}))return 0;return mine.every(function(x){return setOk(x.bogo_discount)})?1:2}
+   rows.forEach(function(x){var d=x.bogo_discount;if(!d||d.is_applied!==true)return;if(!setOk(d))st=2;else if(!st)st=1});return st}
+  function go(kind,bt){if(busy)return;err();if(Q.need())return;
+   if(!S.bot)return err('하의를 골라 주세요');if(!S.size)return err('하의 사이즈를 골라 주세요');
+   busy=true;var tx=bt.textContent,nT=topQty();bt.textContent='담는 중';slot.classList.add('ks-busy');
+   function end(){busy=false;endF=null;bt.textContent=tx;slot.classList.remove('ks-busy')}endF=end;
+   /* 시작 전 장바구니를 한 번 적어 둠. 연결이 안 좋으면 아무것도 담지 않고 멈춤. 답 모양이 달라 못 읽으면 기준 없이 가되, 모르는 담기는 다시 보내지 않음 */
+   var st=cyc?Promise.resolve():setCart().then(function(r){if(r.e==='net'||r.e==='http'){if(r.e==='http')wsend('set_nocart');throw NET}cyc=1;base=r.items?snap(r.items):null;bT=r.items?snapT(r.items):null;if(!r.items){kklog('set nobase');wsend('set_nobase')}});
+   st.then(addBot).then(addTop).then(setCart).then(function(r){try{var it=r.items,ap=it?applied(it):1,ok=ap===1,note='';if(!it){kklog('set nochk '+r.e);wsend('set_nochk')}   /* 담은 뒤 확인을 못 함 — GA 로 남겨 켠 뒤에 볼 수 있게 */
+     if(it&&ok){var dB=base?qn(it,S.bot)-qb(S.bot):1,dT=bT&&nT?qn(it,PIDX)-qbT():nT,nt=cnt2(it,SETTOP),nb=cnt2(it,SETBOT);
+      if(dB>1)note='하의가 '+dB+'벌 담겼어요. 장바구니에서 수량을 확인해 주세요.';   /* 이번에 늘어난 수가 고른 것보다 많음 */
+      else if(nT&&dT>nT)note='상의가 '+dT+'벌 담겼어요. 장바구니에서 수량을 확인해 주세요.';
+      else if(nt!==nb||(nT&&nt>dT)||nb>dB)note=qtyTx(nt,nb);   /* 전에 담아 둔 옷이 있음(새로 고친 뒤 다시 담았거나, 회원이 예전에 담아 둔 경우 포함) */
+      if(note)kklog('set qty '+dB+'/'+dT+' '+nt+'/'+nb)}
+     clr();cartCount(document);
+     if(!ok){end();kklog('set nodisc '+ap);wsend('set_nodisc');say(ap===2?'세트 금액이 바뀌었어요. 장바구니에서 금액을 확인해 주세요.':'세트 할인이 적용되지 않았어요. 장바구니에서 금액을 확인해 주세요.');return}
+     wsend(kind==='gift'?'set_gift':'set_cart');
+     if(kind==='gift'){try{sessionStorage.setItem('kkgift',String(Date.now()))}catch(e){}setTimeout(function(){if(endF===end)end()},8000);location.href='/shop_cart?kkgift=1';return}   /* 넘어가는 동안 단추를 풀지 않음(또 누르면 한 번 더 담김) */
+     end();if(note)sayQty(note,nt,nb);else bag(true)}catch(x){kklog('set done '+(x&&x.message));end()}},
+    function(e){end();kklog('set '+(e&&(e.u||e.message)));if(e&&e.re){delete OPT[S.bot];S.size=null;sizes();drawSum()}
+     var s=e&&e.u||(inBag?'상의가 담기지 않았어요. 하의는 장바구니에 담겨 있어요. 다시 눌러 주세요.':'담기지 않았어요. 잠시 뒤 다시 눌러 주세요.');if(e&&e.bag)say(s);else err(s)})}
+  [['#kb-cart','cart'],['#kb-gift','gift']].forEach(function(x){var b=slot.querySelector(x[0]);if(!b||!b.onclick)return;var f=b.onclick;b.onclick=function(ev){if(!S.on)return f.call(b,ev);var t1=Date.now();(function w(){if(Q.pend()&&Date.now()-t1<6000)return setTimeout(w,150);go(x[1],b)})()}});
+  /* 주문서에서 뒤로 돌아오면 세트 선택을 처음으로 */
+  window.addEventListener('pageshow',function(e){if(e.persisted){if(endF)endF();busy=false;clr();slot.classList.remove('ks-busy');mode(0)}});
+  if(/[?&]set=1(&|$)/.test(location.search))mode(1);
+ }catch(e){kklog('set err '+(e&&e.message));H.classList.remove('kkset','kkset-sum')}});
+}
+/* 장바구니·주문서: 두 옷은 정가, 5%는 합계에만(대표 12-31). 금액은 아임웹이 쓴 글자를 그대로 두고 줄 긋기·혜택가만 가림.
+   01-01: 혜택 이름은 앞부분(SETNM)만 맞춰 봄 · 가리는 범위에 상한(큰 덩어리는 안 가림) */
+var SETNM='상의+하의 세트';
+function setWon(v){return String(v).replace(/\B(?=(\d{3})+$)/g,',')}
+function setPrice(){try{
+ var seen=[],put=function(e,c,y){if(y){e.classList.add(c);seen.push(e,c)}};   /* 붙인 표시를 적어 두고, 끝에 이번에 해당하지 않은 것은 지움 */
+ var n=function(e){return +(e.textContent.replace(/\D/g,''))||0},hit=function(o,d){return o>0&&o%SETLOW===0&&d===o/SETLOW*SETPAY};
+ var nm=SETNM.replace(/[+]/g,'\\+'),reRow=new RegExp('^(상품 할인금액|'+nm+'.{0,12})$'),reHead=new RegExp('^'+nm),reHint=new RegExp('^혜택 적용 시\\s*₩?\\s*'+setWon(SETPAY)+'\\s*원?$');
+ [].forEach.call(document.querySelectorAll('fo-shopping-cart [part=item-original-price]'),function(o){var p=o.parentNode,d=p.querySelector('[part=item-price]');if(!d)return;put(p,'kks-line',hit(n(o),n(d)))});
+ /* 폰 장바구니: '주문금액 69,900 63,000' 과 그 옷 줄의 할인 줄 */
+ function up(e,re){var k=0;while(k++<10&&e.parentElement&&e.parentElement.tagName!=='FO-SHOPPING-CART'&&!re.test(e.parentElement.textContent))e=e.parentElement;return e}
+ [].forEach.call(document.querySelectorAll('fo-shopping-cart li span.line-through'),function(o){if(o.hasAttribute('part'))return;var d=o.nextElementSibling;if(!d||d.tagName!=='SPAN')return;var y=hit(n(o),n(d));put(o.parentNode,'kks-ln2',y);var li=o.closest('li');if(!li)return;
+  [].forEach.call(li.querySelectorAll('span,p'),function(s){if(s.children.length||!reRow.test(s.textContent.trim()))return;var r=up(s,/상품금액|배송비/);if(r!==li&&li.contains(r)&&r.textContent.length<120)put(r,'kks-hide',y)})});
+ [].forEach.call(document.querySelectorAll('fo-shopping-cart h3,fo-shopping-cart p'),function(h){if(h.closest('li')||!reHead.test(h.textContent.trim()))return;var e=up(h,/총 상품 금액|주문금액|상품금액/);put(e,'kks-hide',/(구매하면|담으면) 혜택/.test(e.textContent)&&e.textContent.length<600)});
+ [].forEach.call(document.querySelectorAll('fo-shopping-cart span,fo-shopping-cart button,fo-shopping-cart p'),function(s){put(s,'kks-hide',reHint.test(s.textContent.replace(/\s+/g,' ').trim()))});
+ [].forEach.call(document.querySelectorAll('#oms-shop-payment a[href*="shop_view"] p,#oms-shop-payment li p'),function(p){var c=p.children;if(c.length===2&&c[0].tagName==='SPAN'&&c[1].tagName==='SPAN'&&/^₩?[\d,]+원?$/.test(c[0].textContent.trim())&&/^₩?[\d,]+원?$/.test(c[1].textContent.trim()))put(p,'kks-pay',hit(n(c[1]),n(c[0])))});
+ /* 상의를 지워 혜택이 빠진 뒤에도 옛 표시가 남아 금액 칸이 숨는 일 방지 */
+ ['kks-line','kks-ln2','kks-pay','kks-hide'].forEach(function(c){[].forEach.call(document.querySelectorAll('fo-shopping-cart .'+c+',#oms-shop-payment .'+c),function(e){for(var i=0;i<seen.length;i+=2)if(seen[i]===e&&seen[i+1]===c)return;e.classList.remove(c)})});
+}catch(e){kklog('set price '+(e&&e.message))}}
+/* 세트 선물하기: 세트를 방금 담고 온 바로 그 한 번만, 장바구니에 상의 1벌·하의 1벌 두 줄만 있고 혜택이 붙었을 때만 아임웹 '선물하기'를 눌러 줌.
+   그 밖(수량이 다름·다른 상품이 있음·뒤로 가기·새로 고침·확인 못 함)은 손님이 보고 직접 누르게 함. 01-01 새 눈 검토: 전엔 줄 수만 봐서 두 세트가 넘어갈 수 있었음 */
+function setGift(){if(DRW||!/[?&]kkgift=1/.test(location.search))return;H.classList.add('kks-gift');if(window._kkg)return;
+ var g=[].slice.call(document.querySelectorAll('fo-shopping-cart button')).filter(function(b){return /^선물하기/.test(b.textContent.trim())})[0];if(!g)return;window._kkg=1;
+ function note(s){var p=document.createElement('p');p.className='kks-gnote';p.textContent=s;var c=document.querySelector('fo-shopping-cart');c.parentNode.insertBefore(p,c)}
+ var tok=0;try{tok=+sessionStorage.getItem('kkgift')||0;sessionStorage.removeItem('kkgift')}catch(e){}
+ if(!tok||Date.now()-tok>120000)return note('선물할 상품과 수량을 확인한 뒤 선물하기를 눌러 주세요.');
+ setCart().then(function(r){var it=r.items,ok=!!it&&it.length===2&&it.every(function(x){return !!x&&!!x.product&&+x.count===1&&x.selected!==false})&&it.some(function(x){return !!SETTOP[x.product.prod_idx]})&&it.some(function(x){var d=x.bogo_discount;return !!SETBOT[x.product.prod_idx]&&!!d&&d.is_applied===true&&(d.discount_value==null||+d.discount_value===SETPAY)});
+  if(ok)setTimeout(function(){g.click()},300);else note(it?'장바구니에 다른 상품이나 수량이 함께 있어요. 선물할 상품과 수량을 확인한 뒤 선물하기를 눌러 주세요.':'선물할 상품과 수량을 확인한 뒤 선물하기를 눌러 주세요.')})}
+
  /* 아임웹 알림창(장바구니 담김·재입고 알림 등)이 숨긴 영역 안에 있으면 화면 맨 위로 꺼냄 */
  function liftModals(){[].slice.call(document.querySelectorAll('[doz_type=section] .modal, [doz_type=section] [id^=restock], [doz_type=section] [class*=restock-noti], [doz_type=section] [class*=restock_noti]')).forEach(function(e){if(!e.closest('#kkc-page'))document.body.appendChild(e)})}
  /* 사이즈 파인더(지금 사이트 것) 안 모델 체형: 근육형 → 보통, 여자 모델도 보통 (미리보기에서만) */
@@ -622,6 +869,7 @@ KK_READY.push(()=>{
    [].slice.call(document.querySelectorAll('button')).forEach(function(b){if(/^결제하기$/.test(b.textContent.trim())&&!b.classList.contains('kc-paybtn')){b.classList.add('kc-paybtn');if(b.parentNode)b.parentNode.classList.add('kc-paybar')}})}
   var busy=false;function fixAll(){if(busy)return;busy=true;try{var c=document.querySelector('fo-shopping-cart')||document.body;won2(c);
    if(SKIN==='shop_payment')payDeco();
+   if(setOn()){setPrice();if(SKIN==='shop_cart')try{setGift()}catch(e){kklog('set gift '+(e&&e.message))}}
    if(SKIN==='shop_cart')try{cartRec()}catch(x){}
    /* 12-08: 장바구니 창에서 넘어온 경우(?kkorder=1) 주문하기를 한 번 눌러 로그인 창을 띄움 */
    if(SKIN==='shop_cart'&&!DRW&&/[?&]kkorder=1/.test(location.search)&&!window._kkord){var ob=[].slice.call(document.querySelectorAll('fo-shopping-cart button')).filter(function(x){return /주문하기/.test(x.textContent)})[0];if(ob&&document.querySelector('fo-shopping-cart ul>li')){window._kkord=1;setTimeout(function(){ob.click()},400)}}
