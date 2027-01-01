@@ -4,7 +4,7 @@
    ⚠ 원단 무늬는 코드로 만든 임시 모양. 원단 접사 사진이 오면 그 밝기로 높이를 만든다. 늘어난 정도 숫자는 표시하지 않음(신축률로 오해 방지). */
 (function(){
   /* ── A v3: 점으로 그린 옷 — 상품 사진(40_3 누끼)에서 뽑은 점. 부위 고르면 그 자리로 확대·주변 흐리게 ── */
-  var A=document.querySelector('.ft-a'); if(A&&window.KK_DOTS&&!(window.matchMedia&&window.matchMedia('(max-width:768px)').matches)){   /* 12-24: 모바일은 디테일 홀로그램 숨김(c.css) → 그리기도 안 돌림 */(function(){
+  function iA(A){ if(A&&window.KK_DOTS&&!(window.matchMedia&&window.matchMedia('(max-width:768px)').matches)){   /* 12-24: 모바일은 디테일 홀로그램 숨김(c.css) → 그리기도 안 돌림 */(function(){
     var NO=+A.getAttribute('data-no'), spots=JSON.parse(A.getAttribute('data-s')), D=window.KK_DOTS[NO]||[], AR=(window.KK_AR&&window.KK_AR[NO])||1, SX=AR>1?1:AR, SY=AR>1?1/AR:1;
     function side(b){var k=b?NO+'b':NO; if(b&&!window.KK_DOTS[k])k=NO; D=window.KK_DOTS[k]||[]; AR=(window.KK_AR&&window.KK_AR[k])||1; SX=AR>1?1:AR; SY=AR>1?1/AR:1}
     var lis=[].slice.call(A.querySelectorAll('li')), st=A.querySelector('.st'), cur=0;
@@ -19,6 +19,7 @@
     box.addEventListener('pointerleave',function(){mx=0;my=0});
     pick(0);
     function frame(now){
+      if(!A.isConnected)return; if(!A.offsetParent){requestAnimationFrame(frame);return}   /* 01-01: 세트에서 상의/하의를 바꿔 볼 때 숨긴 쪽은 그리지 않음 */
       var t=(now-t0)/1000; cx.clearRect(0,0,W,H);
       cam.z+=(goal.z-cam.z)*.07; cam.u+=(goal.u-cam.u)*.07; cam.v+=(goal.v-cam.v)*.07;
       var base=W<560?Math.min(W*0.66/SX, H*0.66/SY):Math.min(W*0.72/SX, H*0.72/SY, Math.min(W,H)*0.78), s=base*cam.z, ox=W*.5-(cam.u-.5)*s*SX, oy=H*.5-(cam.v-.5)*s*SY;
@@ -74,7 +75,8 @@
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-  })()}
+  })()}}
+  window.KK_FA=iA; iA(document.querySelector('.ft-a'));   /* 01-01: 세트 화면이 하의 디테일에도 같은 그림을 쓰게 */
   var B=document.querySelector('.ft-b'); if(!B)return;
   var lis=[].slice.call(B.querySelectorAll('li')), st=B.querySelector('.st'), mode=0;
   var selFx=''; function pick(i){mode=+lis[i].getAttribute('data-m');selFx=lis[i].getAttribute('data-fx')||'';lis.forEach(function(x,k){x.classList.toggle('on',k===i);x.querySelector('.pm').textContent=k===i?'–':'+'});
