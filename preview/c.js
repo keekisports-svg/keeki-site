@@ -55,7 +55,11 @@
  /* 실시간 상품 정보: 아임웹 전체 상품 목록(/list)의 상품 데이터(이름·가격·품절)를 읽음. 5분 보관 */
  function live(cb){
   try{var c=JSON.parse(sessionStorage.getItem('kkc_list2')||'null');if(c&&Date.now()-c.t<3e5)return cb(c.m)}catch(e){}
-  fetch('/list',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+  liveGet().then(function(s){cb(JSON.parse(s))}).catch(function(){cb(null)});
+ }
+ /* 01-01: 목록을 세 번 따로 받던 것 → 한 번만 받아 나눠 씀. 상세는 문서가 다 읽히기 전에 미리 받기 시작(구매 칸이 이 답을 기다려 늦게 나오던 것) */
+ var LIVEP=null;
+ function liveGet(){return LIVEP||(LIVEP=fetch('/list',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
    var m={},re=/data-product-properties='([^']+)'/g,x,all=[];
    while((x=re.exec(t)))all.push([x.index,x[1]]);
    all.forEach(function(a,i){var seg=t.slice(a[0],i+1<all.length?all[i+1][0]:a[0]+6000);
@@ -65,9 +69,9 @@
     try{if(typeof SETBOT==='object'&&SETBOT&&SETBOT[d.idx]&&d.price===SETPAY&&d.original_price===SETLOW){d.price=SETLOW;d.original_price=0}}catch(e){}
     m[d.idx]={name:d.name,price:d.price,op:d.original_price||0,sold:seg.indexOf('prod_icon sold_out')>-1,pre:seg.indexOf('wait item badge')>-1,img:d.image_url}});
    if(!Object.keys(m).length)throw 0;
-   try{sessionStorage.setItem('kkc_list2',JSON.stringify({t:Date.now(),m:m}))}catch(e){}
-   cb(m)}).catch(function(){cb(null)});
- }
+   var s=JSON.stringify(m);
+   try{sessionStorage.setItem('kkc_list2','{"t":'+Date.now()+',"m":'+s+'}')}catch(e){}
+   setTimeout(function(){LIVEP=null},3e5);return s}).catch(function(e){LIVEP=null;throw e}))}
  /* 12-06 대표: 상품명 뒤 '(3color)'·'(Black)'·'- for Women's' 같은 꼬리는 이름에서 떼어 아래 줄(.vr)로 */
  function splitName(n){
   n=String(n).replace(/\s+/g,' ').trim();var sub='',m;
@@ -648,7 +652,9 @@ function setGift(){if(DRW||!/[?&]kkgift=1/.test(location.search))return;H.classL
   if(root.querySelector('.ft-a,.ft-b')){var q2=[B+'feat/'+PIDX+'_dots.js'];if(FEATB.indexOf(+PIDX)>-1)q2.push(B+'feat/'+PIDX+'b_dots.js');
    (function nx(){if(q2.length)js(q2.shift(),nx);else js(B+'feat/feature.js',function(){})})()}
  }
- function cartCount(root){var src=document.querySelector('._shop_cart_badge_cnt_wrap');var n=src?parseInt(src.textContent,10)||0:0;root.querySelectorAll('.cc').forEach(function(e){e.textContent=n})}
+ function cartCount(root){var src=document.querySelector('._shop_cart_badge_cnt_wrap');var n=src?parseInt(src.textContent,10)||0:0;[root,root.kkTop].forEach(function(r){if(r)r.querySelectorAll('.cc').forEach(function(e){e.textContent=n})})}
+ /* 01-01 상단바가 화면 중간에 멈춤(대표 폰 영상): 읽는 중에 내리면 구매 칸이 그려지는 순간 상단바만 내린 만큼 밀림. 바깥(body 바로 아래)에 있는 문의 버튼은 멀쩡 → 상단바도 바깥으로 뺌 */
+ function hdOut(root){var h=root.firstElementChild;if(!h||!h.classList.contains('hd'))return;var t=document.createElement('div');t.className='kkc-root';t.id='kkc-top';t.appendChild(h);root.parentNode.insertBefore(t,root);root.kkTop=t}
  function menu(root){
   var ov=document.createElement('div');ov.className='kkc-root kkc-mnu';document.body.appendChild(ov);
   function show(k){ov.innerHTML=fx(FRAG[k]);ov.classList.add('on');H.style.overflow='hidden';cartCount(ov);
@@ -657,8 +663,8 @@ function setGift(){if(DRW||!/[?&]kkgift=1/.test(location.search))return;H.classL
     if(h==='#kkc-menu'){a.addEventListener('click',function(e){e.preventDefault();show('menu')})}
     if(h==='#kkc-menu-shop'){a.addEventListener('click',function(e){e.preventDefault();show('menu_shop')})}})}
   function hide(){ov.classList.remove('on');H.style.overflow=''}
-  root.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href');
-   if(h==='#kkc-menu'||h==='#kkc-menu-shop'){e.preventDefault();show(h==='#kkc-menu'?'menu':'menu_shop')}});
+  [root,root.kkTop].forEach(function(r){if(r)r.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href');
+   if(h==='#kkc-menu'||h==='#kkc-menu-shop'){e.preventDefault();show(h==='#kkc-menu'?'menu':'menu_shop')}})});
  }
  // 12-06 슬라이드: 한 화면(데스크톱 2장·폰 1장)씩 넘김, 4.5초 자동, 손대면 잠시 멈춤
 KK_READY.push(()=>{
@@ -845,7 +851,7 @@ KK_READY.push(()=>{
   ch.forEach(function(t){var v=t.nodeValue;if(v.indexOf('KRW')<0)return;var n=v.replace(/(-?)([\d,]+)\s*KRW/g,'$1₩$2');if(n!==v)t.nodeValue=n})}
  function skin(){
   H.classList.add('kkc-s');
-  var top=document.createElement('div');top.className='kkc-root';top.id='kkc-page';top.innerHTML=fx(FRAG.hd);document.body.insertBefore(top,document.body.firstChild);
+  var top=document.createElement('div');top.className='kkc-root';top.id='kkc-page';top.innerHTML=fx(FRAG.hd);document.body.insertBefore(top,document.body.firstChild);hdOut(top);
   var bot=document.createElement('div');bot.className='kkc-root';bot.innerHTML=fx(FRAG.ft);var nf=document.getElementById('doz_footer_wrap');if(nf)nf.parentNode.insertBefore(bot,nf);else document.body.appendChild(bot);
   cartCount(top);menu(top);
   var RS='*{font-family:"Pretendard",-apple-system,sans-serif!important;border-radius:0!important}h2{font-size:12px!important;font-weight:500!important;letter-spacing:.08em;color:#100B18!important}section{background:#fff!important}button{border-color:#C8C3BF!important;font-weight:400!important;font-size:12px!important;color:#100B18!important}';
@@ -891,7 +897,7 @@ KK_READY.push(()=>{
   var srcs=figs.map(function(f){var i=f.querySelector('img');return i?i.getAttribute('src'):''});
   var lb=document.createElement('div');lb.className='cclb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','현장 사진');
   lb.innerHTML='<div class="cclb-t">'+srcs.map(function(u){return '<figure><img data-src="'+u+'" alt=""></figure>'}).join('')+'</div><a class="cclb-x">Close</a><a class="cclb-a p" aria-label="이전">←</a><a class="cclb-a n" aria-label="다음">→</a><div class="cclb-c"></div>';
-  root.appendChild(lb);var t=lb.querySelector('.cclb-t'),c=lb.querySelector('.cclb-c'),N=srcs.length;
+  var lw=document.createElement('div');lw.className='kkc-root';lw.style.display='contents';lw.appendChild(lb);document.body.appendChild(lw);var t=lb.querySelector('.cclb-t'),c=lb.querySelector('.cclb-c'),N=srcs.length;
   function cur(){return Math.round(t.scrollLeft/(t.clientWidth||1))}
   function load(k){[k-1,k,k+1].forEach(function(j){var im=t.children[j]&&t.children[j].querySelector('img');if(im&&!im.src)im.src=im.dataset.src})}
   function mark(){var k=cur();c.textContent=('0'+(k+1)).slice(-2)+' / '+('0'+N).slice(-2);load(k)}
@@ -926,14 +932,10 @@ KK_READY.push(()=>{
   var lg=document.querySelector('.kkc-root .hd .logo img');if(lg)o.querySelector('.g').src=lg.currentSrc||lg.src;o.id='kktap';o.setAttribute('aria-hidden','true');tapOff();TAP=o;document.documentElement.appendChild(o);setTimeout(tapOff,8000)}catch(x){tapOff()}}
  document.addEventListener('click',tapShow);window.addEventListener('pageshow',function(e){if(e.persisted)tapOff()});
  function early(mid){if(EARLY||document.readyState!=='loading'||!document.body)return;var st=document.createElement('style');st.id='kkc-early-st';st.textContent='html.kkc-early .kkc-root button,html.kkc-early .kkc-root a[href^="#"],html.kkc-early #kkc-buy{pointer-events:none}html.kkc-early #kkc-buy{opacity:.45}html.kkc-early #grid{visibility:hidden}';document.head.appendChild(st);
-  var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}document.body.insertBefore(root,document.body.firstChild);
+  var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}document.body.insertBefore(root,document.body.firstChild);hdOut(root);
   H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if((r.width>0&&r.top<vh)||i.closest('.hd .logo'))return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});try{kkWait(root);kkBuyWait(root)}catch(e){kklog('kkw '+e)}H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
  try{if(PAGE&&FRAG&&!SKIN&&document.readyState==='loading'){(PAGE==='pd'?PDF:Promise.resolve(FRAG[PAGE])).then(function(t){(function w(n){if(EARLY||document.readyState!=='loading')return;if(!document.body){if(n<200)setTimeout(function(){w(n+1)},25);return}try{early(t)}catch(e){kklog('early '+e)}})(0)})}}catch(e){}
-/* 12-31 대표 '상단바가 중간에 고정되는 오류': 아이폰 사파리가 고정 막대 위치를 놓치면 스크롤이 멈춘 뒤 다시 계산하게 함(눈에 안 보이는 0.02px) */
- try{if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
-  var hdT=0,hdN=0,hdFix=function(){clearTimeout(hdT);hdT=setTimeout(function(){var h=document.querySelector('#kkc-page>.hd');if(h){hdN^=1;h.style.top=hdN?'0.02px':'0px'}},140)};
-  ['scroll','scrollend','touchend','pageshow','resize'].forEach(function(n){window.addEventListener(n,hdFix,{passive:true})});
-  if(window.visualViewport)['resize','scroll'].forEach(function(n){visualViewport.addEventListener(n,hdFix,{passive:true})})}}catch(e){}
+try{if(PAGE==='pd'&&FRAG&&!SKIN)live(function(){})}catch(e){}
 ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
@@ -945,10 +947,10 @@ ready(function(){
  function build0(mid){
   var root=EARLY;if(!root){root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}
-  document.body.insertBefore(root,document.body.firstChild);}
+  document.body.insertBefore(root,document.body.firstChild);hdOut(root);}
   try{biz(root)}catch(e){}
   H.classList.add('kkc','kkc-p');if(!EARLY)try{kkBuyWait(root)}catch(e){}
-  if(PAGE==='calendar'){var _kc=document.getElementById('kkcal'),_ks=root.querySelector('#kkc-cal');if(_kc&&_ks)_ks.appendChild(_kc);else{H.classList.remove('kkc','kkc-p','kkc-early');root.remove();window.KKH&&KKH.restore();done();return}}
+  if(PAGE==='calendar'){var _kc=document.getElementById('kkcal'),_ks=root.querySelector('#kkc-cal');if(_kc&&_ks)_ks.appendChild(_kc);else{H.classList.remove('kkc','kkc-p','kkc-early');if(root.kkTop)root.kkTop.remove();root.remove();window.KKH&&KKH.restore();done();return}}
   if(PAGE==='service'){try{document.title='고객센터 | KEEKi';var _sv=root.querySelector('#kcs-szs');_sv.onchange=function(){[].forEach.call(root.querySelectorAll('.kcs .sz'),function(e){e.hidden=e.getAttribute('data-n')!==_sv.value});root.querySelector('#kcs-szl').href='/shop_view/?idx='+_sv.value};
    root.querySelector('.kcs nav').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();root.querySelector(a.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}catch(e){kklog('svc '+e)}}
   if(PAGE==='shop')shopBuild(root);
