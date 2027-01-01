@@ -1137,6 +1137,10 @@ html.kkc-early #grid .card .nm{background:linear-gradient(#EDE8E1,#EDE8E1) 50% 3
 html.kkc-early #grid .card .ko{background:linear-gradient(#EDE8E1,#EDE8E1) 50% 3px/52% 10px no-repeat}
 html.kkc-early #grid .card .pr{background:linear-gradient(#EDE8E1,#EDE8E1) 50% 3px/34% 10px no-repeat}
 }
+html.kkc-early #kkc-buy.kbp{opacity:1!important;pointer-events:auto!important}
+html.kkc-early .kkc-root #kkc-buy.kbp .ks-pick button{pointer-events:auto!important}
+html.kbpv .kkc-root .pd .info>.rv{opacity:1!important;transform:none!important;transition:none!important} /* 먼저 그려 둔 칸이 다시 흐려졌다 나타나며 16px 밀리던 것 막기 */
+.kkc-root #kkc-buy.kbp .btns,.kkc-root #kkc-buy.kbp .kb-paynote{opacity:.45;pointer-events:none!important}
 .kksk{display:flow-root;margin-top:24px;height:398px;overflow:hidden;animation:kkfade .9s ease-in-out infinite alternate}
 .kksk i{display:block;background:#EDE8E1}
 .kksk>i{height:10px;margin:3px 0 13px}
