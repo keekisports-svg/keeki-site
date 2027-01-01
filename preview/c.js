@@ -894,7 +894,7 @@ KK_READY.push(()=>{
   if(!sec)return;var w=document.createElement('div');w.id='kkc-biz';w.appendChild(sec);host.appendChild(w)}
  /* 12-06 대표: 컴뱃클럽 지난 회차 사진 — 누르면 크게, 옆으로 밀어 다음 사진 */
  function ccLbx(root){var figs=[].slice.call(root.querySelectorAll('.cc-gal .g figure'));if(!figs.length)return;
-  var srcs=figs.map(function(f){var i=f.querySelector('img');return i?i.getAttribute('src'):''});
+  var srcs=figs.map(function(f){var i=f.querySelector('img');return i?i.getAttribute('data-kke')||i.getAttribute('src'):''});
   var lb=document.createElement('div');lb.className='cclb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','현장 사진');
   lb.innerHTML='<div class="cclb-t">'+srcs.map(function(u){return '<figure><img data-src="'+u+'" alt=""></figure>'}).join('')+'</div><a class="cclb-x">Close</a><a class="cclb-a p" aria-label="이전">←</a><a class="cclb-a n" aria-label="다음">→</a><div class="cclb-c"></div>';
   var lw=document.createElement('div');lw.className='kkc-root';lw.style.display='contents';lw.appendChild(lb);document.body.appendChild(lw);var t=lb.querySelector('.cclb-t'),c=lb.querySelector('.cclb-c'),N=srcs.length;
@@ -918,6 +918,16 @@ KK_READY.push(()=>{
  /* 12-29 대표 '업로드'(시안 keeki-site-build/loading_sian_20261229): 휴대폰만. ①사진 오기 전 상품 칸(.kkw) ②상세 옵션 자리 미리 비움 ③상품·SHOP 을 누르는 순간 다음 화면 모양을 먼저 보여 줌 ④로고 늦게 뜨던 것(early 가 미룸).
     첫 진입 흰 화면엔 칸을 깔지 않음 — 머리말에서 일찍 그리면 브라우저가 다른 파일을 같이 받아 c.js 가 1.4~1.9초 늦어짐(실측) */
  function kkMob(){return window.matchMedia&&matchMedia('(max-width:768px)').matches}
+ /* 01-01 속도: 메인이 사진 260여 장을 한꺼번에 받던 것 → 그 칸이 화면 가까이(1000px) 오면 받음. 카드의 두 번째 사진부터는 카드가 실제로 보일 때. 확인 장치가 없는 옛 기기는 예전처럼 한 번에 */
+ function kkPut(i){var u=i.getAttribute('data-kke');if(u==null)return;i.removeAttribute('data-kke');i.setAttribute('src',u)}
+ function kkNear(root){var L=[].slice.call(root.querySelectorAll('img[data-kke]'));
+  if(!window.IntersectionObserver||!(PAGE==='main'||PAGE==='shop'||PAGE==='combat')){L.forEach(kkPut);return}
+  var M=new Map(),add=function(io,el,i){var a=M.get(el);if(!a){a={};M.set(el,a)}var k=io===far?'f':'n';if(!a[k]){a[k]=[];io.observe(el)}a[k].push(i)},
+   run=function(k){return function(es,io){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var a=M.get(e.target);if(a&&a[k]){a[k].forEach(kkPut);a[k]=null}})}},
+   far=new IntersectionObserver(run('f'),{rootMargin:'1000px 0px'}),near=new IntersectionObserver(run('n'));
+  L.forEach(function(i){try{var c=i.closest('.card'),ph=c&&i.closest('.phs');
+   if(ph&&ph.firstElementChild!==i)add(near,c,i);
+   else add(far,(c&&c.closest('.grid')?c:null)||i.closest('.rw-t,.trk,.cc-past-t,section')||i.parentNode,i)}catch(e){kkPut(i)}})}
  function kkWait(root){[].forEach.call(root.querySelectorAll('.card .ph'),function(p){if(p.kkw)return;p.kkw=1;var f=p.querySelector('img');if(!f)return;var ok=function(){if(f.naturalWidth>1)p.classList.remove('kkw')};
   if(!(f.complete&&f.naturalWidth>1)){p.classList.add('kkw');f.addEventListener('load',ok);f.addEventListener('error',function(){p.classList.remove('kkw')})}})}
  function kkBuyWait(root){if(PAGE!=='pd'||!kkMob())return;var b=root.querySelector('#kkc-buy');if(!b||b.offsetHeight>60)return;var s=document.createElement('div');s.className='kksk';s.setAttribute('aria-hidden','true');
@@ -935,7 +945,7 @@ KK_READY.push(()=>{
   var root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}document.body.insertBefore(root,document.body.firstChild);hdOut(root);
   H.classList.add('kkc','kkc-p','kkc-early');var vh=window.innerHeight*1.3;[].forEach.call(root.querySelectorAll('img[src]'),function(i){var r=i.getBoundingClientRect();if((r.width>0&&r.top<vh)||i.closest('.hd .logo'))return;i.setAttribute('data-kke',i.getAttribute('src'));i.setAttribute('src','data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==')});try{kkWait(root);kkBuyWait(root)}catch(e){kklog('kkw '+e)}H.dataset.kkcOk='1';H.classList.remove('kkc-wait');EARLY=root;kklog('early '+(Date.now()-(window.performance&&performance.timing?performance.timing.navigationStart:0)))}
  try{if(PAGE&&FRAG&&!SKIN&&document.readyState==='loading'){(PAGE==='pd'?PDF:Promise.resolve(FRAG[PAGE])).then(function(t){(function w(n){if(EARLY||document.readyState!=='loading')return;if(!document.body){if(n<200)setTimeout(function(){w(n+1)},25);return}try{early(t)}catch(e){kklog('early '+e)}})(0)})}}catch(e){}
-try{if(PAGE==='pd'&&FRAG&&!SKIN)live(function(){})}catch(e){}
+try{if(PAGE&&PAGE!=='calendar'&&FRAG&&!SKIN)live(function(){})}catch(e){}
 ready(function(){
   try{szWatch()}catch(e){}
   if(SKIN&&FRAG){skin();done();return}
@@ -943,7 +953,7 @@ ready(function(){
   if(PAGE==='pd'){PDF.then(function(t){build(t)}).catch(function(e){kklog('pd2 '+e);H.classList.remove('kkc','kkc-early');done(1)});return}
   build(FRAG[PAGE]);
  });
- function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));done()}}
+ function build(mid){try{build0(mid)}catch(e){kklog('build '+(e&&e.message||e));if(!H.classList.contains('kkc-p'))H.classList.remove('kkh0');done()}}
  function build0(mid){
   var root=EARLY;if(!root){root=document.createElement('div');root.className='kkc-root';root.id='kkc-page';
   root.innerHTML=fx(FRAG.hd+mid+FRAG.ft);try{homeMix(root)}catch(e){kklog('mix '+e)}
@@ -962,7 +972,7 @@ ready(function(){
   KK_READY.forEach(function(f){try{f()}catch(e){console.warn('kkc',e)}});
   try{cardSwipe(root)}catch(e){}
   try{kkWait(root)}catch(e){}
-  [].forEach.call(root.querySelectorAll('img[data-kke]'),function(i){i.setAttribute('src',i.getAttribute('data-kke'));i.removeAttribute('data-kke')});
+  kkNear(root);
   H.classList.remove('kkc-early');
   done();
  }
